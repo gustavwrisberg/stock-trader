@@ -45,6 +45,9 @@ def load(extra=()):
     close, opn = raw["Close"], raw["Open"]
     for df in (close, opn):
         df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
+    from trader.data import clean_prices
+    fx_ccy = {s: "FX" for s in fx_syms}
+    close, opn = clean_prices(close, opn, {**ccy, **fx_ccy})
     fxs = {c: close[s].ffill() for c, s in markets.FX_SYMBOL.items() if s in close}
     fx = fxs["USD"]
     for t, c in ccy.items():

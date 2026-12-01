@@ -96,6 +96,7 @@ def main() -> None:
     mkt = feed.demo_market(want) if args.demo else feed.fetch_market(want)
     if args.demo and args.demo_offset:
         mkt = {k: v.iloc[:-args.demo_offset] for k, v in mkt.items()}
+    mkt["Close"], mkt["Open"] = feed.clean_prices(mkt["Close"], mkt["Open"], ccy)
     close_all = mkt["Close"]
     cov = close_all[tickers].notna().sum(axis=1)
     print("Stocks with a close, last 4 days: " + ", ".join(f"{d.date()} {int(n)}" for d, n in cov.tail(4).items()))

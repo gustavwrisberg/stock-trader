@@ -113,3 +113,51 @@ def demo_statements(ticker: str, seed: int) -> Dict[str, Any]:
     return {"frames": {"income": income, "balance": balance, "cashflow": cashflow},
             "info": {"sharesOutstanding": 1e9, "currentPrice": 100.0, "trailingPE": float(100e9 / ni[0]),
                      "enterpriseToEbitda": float(100e9 / (rev[0] * (opm + 0.05))), "priceToBook": 4.0}}
+
+
+# ── Cleaning Yahoo's price glitches ──────────────────────────────────────────
+
+def clean_prices(close: pd.DataFrame, opn: pd.DataFrame | None, ccy: Dict[str, str], log=print):
+    """Fix the two Yahoo errors that matter for a multi-currency universe, in place-safe copies:
+    1. London prices that jump between pence and pounds for a stretch (a 100x step) are put back in pence.
+    2. Isolated bad prints (a close or open far from the surrounding prices, e.g. an open of 0) become gaps.
+    A stock's own big moves survive: only prices more than 3x away from the 11-day median are touched,
+    and opens more than 2x away from that day's surroundings."""
+    close = close.copy()
+    opn = opn.copy() if opn is not None else None
+    fixed = {}
+    for t in close.columns:
+        s = close[t]
+        if s.dropna().empty:
+            continue
+        n = 0
+        if ccy.get(t) == "GBp":
+            # a step of ~100x between two trading days is a units switch, not a price move:
+            # count the switches and scale every stretch to the units of the latest price
+            v = s.dropna()
+            step = np.log10(v / v.shift(1))
+            k = (-(step / 2).round()).where(step.abs() > 1.5, 0).fillna(0).cumsum()
+            if (k != 0).any():
+                factor = (100.0 ** (k - k.iloc[-1])).reindex(s.index).ffill().bfill()
+                n += int((factor != 1).sum())
+                s = s * factor
+                if opn is not None and t in opn:
+                    opn[t] = opn[t] * factor
+        med = s.rolling(11, center=True, min_periods=3).median()
+        bad = (s <= 0) | (s / med > 3) | (s / med < 1 / 3)
+        if bad.any():
+            n += int(bad.sum())
+            s = s.mask(bad)
+        close[t] = s
+        if opn is not None and t in opn:
+            ref = s.ffill().rolling(5, center=True, min_periods=1).median()
+            o = opn[t]
+            bad_o = (o <= 0) | (o / ref > 2) | (o / ref < 0.5)
+            if bad_o.any():
+                n += int(bad_o.sum())
+                opn[t] = o.mask(bad_o)
+        if n:
+            fixed[t] = n
+    if fixed:
+        log("Cleaned price glitches (count per ticker): " + ", ".join(f"{k} {v}" for k, v in sorted(fixed.items())))
+    return close, opn
