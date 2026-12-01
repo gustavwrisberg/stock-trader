@@ -129,6 +129,11 @@ KNOWN_CIK = {
 }
 
 
+def cik_source(ticker: str) -> str:
+    t = ticker.upper()
+    return "sec" if _cik and (_cik.get(t) or _cik.get(t.replace("-", ".")) or _cik.get(t.replace("-", ""))) else "fallback"
+
+
 def cik_for(ticker: str) -> Optional[int]:
     global _cik
     t = ticker.upper()
@@ -225,10 +230,17 @@ class Company:
             facts = _raw_facts(cik)
         except KeyError:
             return None
-        if expect_name and not _same_company(expect_name, facts.get("entityName", "")):
+        if expect_name and cik_source(ticker) != "sec" and not _same_company(expect_name, facts.get("entityName", "")):
             print(f"  {ticker}: EDGAR ID {cik} is '{facts.get('entityName')}', not '{expect_name}' -- skipped")
             return None
-        return cls(ticker, facts)
+        co = cls(ticker, facts)
+        if not co.first_filed:  # say why, so a gap in the tag list can be fixed
+            f = facts.get("facts", {})
+            ni = f.get("us-gaap", {}).get("NetIncomeLoss", {}).get("units", {})
+            forms = sorted({x.get("form") for xs in ni.values() for x in xs})
+            print(f"  {ticker}: no usable annual figures; namespaces {list(f)}, currency {co.currency}, "
+                  f"NetIncomeLoss units {list(ni)} forms {forms[:8]}")
+        return co
 
     def _value(self, label: str, end: str, as_of: str, with_tag: bool = False):
         for tag, ends in self.rows.get(label, {}).items():

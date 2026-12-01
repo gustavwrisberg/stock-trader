@@ -128,7 +128,14 @@ def load_usd(tickers):
     from trader.data import clean_prices
 
     raw = yf.download(list(tickers) + ["SPY", "DKK=X"], start="2011-01-01", auto_adjust=True, progress=False, threads=True)
-    close, opn = raw["Close"], raw["Open"]
+    close, opn = raw["Close"].copy(), raw["Open"].copy()
+    # yfinance's threaded download sometimes drops a ticker ("database is locked"): retry those one by one
+    for t in [t for t in tickers if t not in close.columns or close[t].notna().sum() < 300]:
+        one = yf.download(t, start="2011-01-01", auto_adjust=True, progress=False, threads=False)
+        if len(one):
+            c, o = one["Close"], one["Open"]
+            close[t] = (c.iloc[:, 0] if hasattr(c, "columns") else c).reindex(close.index)
+            opn[t] = (o.iloc[:, 0] if hasattr(o, "columns") else o).reindex(opn.index)
     for df in (close, opn):
         df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
     close, opn = clean_prices(close, opn, {**{t: "USD" for t in close.columns}, "DKK=X": "FX"})
