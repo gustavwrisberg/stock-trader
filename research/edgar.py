@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
 import time
 from bisect import bisect_right
 from pathlib import Path
@@ -25,7 +26,8 @@ import pandas as pd
 
 CACHE = Path(__file__).resolve().parent / ".cache" / "edgar"
 # SEC asks every automated client to identify itself as "Name email" and refuses (403) anything else.
-UA = "Gustav Wrisberg 71879432+gustavwrisberg@users.noreply.github.com"
+# The contact comes from the SEC_USER_AGENT repo secret, e.g. "Your Name you@example.com".
+UA = os.getenv("SEC_USER_AGENT") or "Gustav Wrisberg 71879432+gustavwrisberg@users.noreply.github.com"
 ANNUAL_FORMS = {"10-K", "10-K/A", "10-KT", "20-F", "20-F/A", "40-F", "40-F/A"}
 YEARS = 4  # the live bot sees about four fiscal years from Yahoo; give the backtest the same depth
 
