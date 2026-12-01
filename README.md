@@ -12,7 +12,7 @@ This repo runs that experiment every weekday with paper money. Three portfolios 
 
 | Portfolio | How it picks |
 |---|---|
-| **Skill-scored** | Scores 38 large US-listed companies with the [stock-analysis skill](https://github.com/alirezarezvani/claude-skills/tree/main/finance/skills/stock-analysis), which grades each company's fundamentals against its own sector. Ranks them half on that score and half on 12-month price momentum, and holds the top 4. |
+| **Skill-scored** | Scores 113 large companies from the US, Europe and Asia with the [stock-analysis skill](https://github.com/alirezarezvani/claude-skills/tree/main/finance/skills/stock-analysis), which grades each company's fundamentals against its own sector. Ranks them half on that score and half on 12-month price momentum, and holds the top 4. |
 | **Momentum only** | The same rules without the skill. If Skill-scored doesn't beat this one, the skill isn't adding anything. |
 | **S&P 500 index fund** | Buys Vanguard S&P 500 UCITS ETF once and holds it. This is the "do nothing" alternative every strategy has to beat. |
 
@@ -20,7 +20,7 @@ This repo runs that experiment every weekday with paper money. Three portfolios 
 
 Every weekday at 22:40 Danish time, after the US market closes, GitHub Actions runs `run.py`:
 
-1. Downloads prices, dividends, stock splits and the USD/DKK rate.
+1. Downloads prices, dividends, stock splits and the dollar, euro, pound and Swiss franc rates against the krone.
 2. Fills yesterday's orders at **today's opening price**, never at the price the decision was made on.
 3. Once a week, refreshes each company's financial statements and scores them with the skill's own `score.py`.
 4. Once a **quarter**, decides what to buy and sell for the next open. On other days it only sells if a company hits a red flag.
@@ -30,14 +30,25 @@ Every weekday at 22:40 Danish time, after the US market closes, GitHub Actions r
 
 | | Modelled as |
 |---|---|
-| Commission | Saxo: 0.08%, minimum $1 per US stock trade and €3 per fund trade |
-| Currency exchange | 0.25% each time kroner become dollars or back |
+| Commission | Saxo: 0.08%, with a minimum per trade of $1 in the US, €3 in the euro markets and for the fund, £3 in London and CHF 3 in Switzerland |
+| Currency exchange | 0.25% each time kroner become dollars, euros, pounds or francs, or back |
 | Spread | 0.05% on every market order |
 | Whole shares only | No fractional shares; a stock is skipped if one share costs more than its slot |
-| Dividends | 15% kept by the US tax authority, not refundable on an aktiesparekonto |
+| Dividends | Tax kept by the company's home country (US 15%, Germany 26.4%, France 12.8%, Switzerland 35%, UK 0%, and so on), not refundable on an aktiesparekonto |
 | Tax | 17% of each year's gain, unsold shares included; losses carry forward |
 
 All of these settings are in [`config/broker.json`](config/broker.json).
+
+### Which stocks it can buy
+
+[`config/universe.json`](config/universe.json) lists 113 companies:
+
+- **63 trading in US dollars:** large US companies, plus Asian and other foreign companies through their US listings (ADRs), such as Alibaba, PDD, Sony, Mitsubishi UFJ, HDFC Bank, TSMC and Shopify. Hong Kong and Tokyo trade in lots of 100 shares, which a 10,000 kr account can't afford, so the US listing is the realistic way in.
+- **29 in euros:** Xetra, Paris, Amsterdam, Milan, Madrid and Brussels, for example SAP, Siemens, LVMH, Airbus, Inditex and Ferrari.
+- **12 in pounds:** London, for example AstraZeneca, HSBC, Unilever and RELX. London prices are in pence.
+- **9 in Swiss francs:** for example Nestlé, Novartis, Roche and ABB.
+
+The code works out the currency from the Yahoo Finance suffix (`.DE`, `.PA`, `.L`, `.SW` and so on). To add a company, add a line with its Yahoo symbol, name and skill sector. Then run Actions → **Check universe**, which confirms Yahoo has its prices, currency and financial statements.
 
 ### Why these rules
 
