@@ -3384,5 +3384,5897 @@
    "period": "FY2026",
    "sector": "people-businesses"
   }
+ },
+ "SAP.DE": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "it-saas",
+  "metrics": {
+   "roe_pct": {
+    "value": 15.91,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": 0.0,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 20.33,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 26.14,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 72.86,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.25,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 22.87,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -2.76,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 28.67,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": -0.19,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 21.87,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 7.63,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 46.25,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 192.36,
+   "pe0": 28.246696,
+   "pb0": 4.814416,
+   "ev_ebitda0": 18.061,
+   "mcap_to_ev": 1.0031842189831806,
+   "fcf_to_ni": 1.1753944979751432,
+   "period": "FY2025",
+   "sector": "it-saas"
+  }
+ },
+ "SIE.DE": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "infra-capitalgoods",
+  "metrics": {
+   "roe_pct": {
+    "value": 12.91,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": -1.89,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 11.52,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 13.49,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "gross_margin_pct": {
+    "value": 39.57,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.5,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "fcf_margin_pct": {
+    "value": 14.51,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "accruals_ratio_pct": {
+    "value": -3.68,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "effective_tax_rate_pct": {
+    "value": 24.79,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "net_debt_to_ebitda": {
+    "value": 1.35,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "interest_coverage_x": {
+    "value": 8.85,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "current_ratio": {
+    "value": 1.45,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 3.64,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 38.18,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 252.9,
+   "pe0": 23.591417,
+   "pb0": 2.816227,
+   "ev_ebitda0": 16.031,
+   "mcap_to_ev": 0.81717259226172,
+   "fcf_to_ni": 1.4250706880301602,
+   "period": "FY2026",
+   "sector": "infra-capitalgoods"
+  }
+ },
+ "ALV.DE": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "insurance",
+  "metrics": {
+   "roe_pct": {
+    "value": 17.24,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -5.74,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 1.03,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": 4.85,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 466.8,
+   "pe0": 15.405941,
+   "pb0": 2.8811967,
+   "ev_ebitda0": 7.64,
+   "mcap_to_ev": 1.1439763061485746,
+   "fcf_to_ni": 2.918419315288126,
+   "period": "FY2025",
+   "sector": "insurance"
+  }
+ },
+ "MUV2.DE": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "insurance",
+  "metrics": {
+   "roe_pct": {
+    "value": 18.65,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -6.9,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 2.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": 10.02,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "2-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 583.4,
+   "pe0": 10.849916,
+   "pb0": 2.1995008,
+   "ev_ebitda0": null,
+   "mcap_to_ev": 0.9847996510988123,
+   "fcf_to_ni": 0.7528604118993135,
+   "period": "FY2025",
+   "sector": "insurance"
+  }
+ },
+ "DTE.DE": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "telecom-media",
+  "metrics": {
+   "roe_pct": {
+    "value": 15.32,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -2.03,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 10.3,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 21.64,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 61.08,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 3.05,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 18.06,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -10.43,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 23.45,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 2.66,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 3.98,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.12,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 1.37,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 6.96,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 27.07,
+   "pe0": 14.398936,
+   "pb0": 2.0770352,
+   "ev_ebitda0": 6.739,
+   "mcap_to_ev": 0.4379500360250513,
+   "fcf_to_ni": 2.2240607763555,
+   "period": "FY2025",
+   "sector": "telecom-media"
+  }
+ },
+ "DB1.DE": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "exchanges-payments",
+  "metrics": {
+   "roe_pct": {
+    "value": 18.07,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -0.48,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 11.5,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 40.35,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 56.96,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.37,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 32.92,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -0.31,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 26.36,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": -55.49,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 15.88,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.01,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 12.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 10.31,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 318.9,
+   "pe0": 26.246914,
+   "pb0": 5.218971,
+   "ev_ebitda0": null,
+   "mcap_to_ev": null,
+   "fcf_to_ni": 1.218045112781955,
+   "period": "FY2025",
+   "sector": "exchanges-payments"
+  }
+ },
+ "IFX.DE": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "semiconductors",
+  "metrics": {
+   "dilution_5y_pct": {
+    "value": 0.69,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "current_ratio": {
+    "value": 1.7,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 1.03,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": -21.76,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 44.42,
+   "pe0": 39.660713,
+   "pb0": 3.2146475,
+   "ev_ebitda0": 15.852,
+   "mcap_to_ev": 0.9176024570621084,
+   "fcf_to_ni": null,
+   "period": "FY2026",
+   "sector": "semiconductors"
+  }
+ },
+ "MC.PA": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "fmcg-consumer",
+  "metrics": {
+   "roe_pct": {
+    "value": 16.12,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -0.9,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 15.99,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 21.86,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 66.24,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.46,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 17.58,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -5.49,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 32.79,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 0.9,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 15.51,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.58,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 0.68,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": -7.97,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 395.75,
+   "pe0": 18.03783,
+   "pb0": 2.86576,
+   "ev_ebitda0": 11.054,
+   "mcap_to_ev": 0.8758881101825351,
+   "fcf_to_ni": 1.3058466629895202,
+   "period": "FY2025",
+   "sector": "fmcg-consumer"
+  }
+ },
+ "OR.PA": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "fmcg-consumer",
+  "metrics": {
+   "roe_pct": {
+    "value": 18.0,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -0.43,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 19.11,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 20.19,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 74.32,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.31,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 16.26,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -4.28,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 27.79,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 0.19,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 23.68,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.44,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 4.81,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 2.54,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 446.1,
+   "pe0": 37.74112,
+   "pb0": 7.018234,
+   "ev_ebitda0": 24.176,
+   "mcap_to_ev": 0.9508487746833125,
+   "fcf_to_ni": 1.1688209949079513,
+   "period": "FY2025",
+   "sector": "fmcg-consumer"
+  }
+ },
+ "SU.PA": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "infra-capitalgoods",
+  "metrics": {
+   "roe_pct": {
+    "value": 15.22,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -0.53,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 15.27,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 17.46,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 42.08,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.42,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 11.43,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -3.06,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 23.54,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 1.58,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 12.44,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.19,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 5.52,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 6.03,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 225.35,
+   "pe0": 27.718328,
+   "pb0": 5.180103,
+   "ev_ebitda0": 16.815,
+   "mcap_to_ev": 0.9241970600978138,
+   "fcf_to_ni": 1.1020898390583713,
+   "period": "FY2025",
+   "sector": "infra-capitalgoods"
+  }
+ },
+ "AI.PA": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "chemicals-cement",
+  "metrics": {
+   "roe_pct": {
+    "value": 13.26,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -8.73,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 11.53,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 19.43,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 64.18,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.93,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 9.93,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -5.78,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 25.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 1.32,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 60.04,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.17,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": -3.45,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 11.76,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 192.28,
+   "pe0": 34.70758,
+   "pb0": 4.615126,
+   "ev_ebitda0": 18.142,
+   "mcap_to_ev": 0.887100342879668,
+   "fcf_to_ni": 0.7603968276528611,
+   "period": "FY2025",
+   "sector": "chemicals-cement"
+  }
+ },
+ "AIR.PA": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "infra-capitalgoods",
+  "metrics": {
+   "roe_pct": {
+    "value": 22.84,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": 0.4,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 9.97,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 7.13,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 14.94,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.64,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 5.49,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -2.1,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 21.89,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": -0.71,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 9.25,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 7.71,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 6.98,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 193.54,
+   "pe0": 24.529783,
+   "pb0": 5.711334,
+   "ev_ebitda0": 17.249,
+   "mcap_to_ev": 0.9870104665055306,
+   "fcf_to_ni": 0.7720743152652748,
+   "period": "FY2025",
+   "sector": "infra-capitalgoods"
+  }
+ },
+ "SAF.PA": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "infra-capitalgoods",
+  "metrics": {
+   "roe_pct": {
+    "value": 57.38,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -5.06,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 50.67,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 14.72,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 46.92,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.48,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 12.57,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": 2.49,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 29.05,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": -0.13,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 77.07,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 0.93,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 16.9,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 304.2,
+   "pe0": 32.569595,
+   "pb0": 8.690187,
+   "ev_ebitda0": 20.438,
+   "mcap_to_ev": 1.00412744088128,
+   "fcf_to_ni": 0.5463285495332312,
+   "period": "FY2025",
+   "sector": "infra-capitalgoods"
+  }
+ },
+ "TTE.PA": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "oil-gas",
+  "metrics": {
+   "roe_pct": {
+    "value": 11.28,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -13.38,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 12.6,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 10.93,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 28.43,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.97,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 5.7,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -4.93,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 40.5,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 0.85,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 9.78,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 0.97,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": -11.53,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": -9.7,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 79.14,
+   "pe0": 9.180975,
+   "pb0": 1.4784645,
+   "ev_ebitda0": 4.202,
+   "mcap_to_ev": 0.8486791036958982,
+   "fcf_to_ni": 0.7914984383332063,
+   "period": "FY2025",
+   "sector": "oil-gas"
+  }
+ },
+ "SAN.PA": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "pharma-healthcare",
+  "metrics": {
+   "roe_pct": {
+    "value": 10.5,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -2.52,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 6.91,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 20.54,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 72.07,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.6,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 15.44,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -2.26,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 16.89,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 0.95,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 10.86,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.09,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 4.82,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 6.02,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 97.95,
+   "pe0": 28.309248,
+   "pb0": 1.6127969,
+   "ev_ebitda0": 8.92,
+   "mcap_to_ev": 0.8923849914848108,
+   "fcf_to_ni": 0.9230769230769231,
+   "period": "FY2025",
+   "sector": "pharma-healthcare"
+  }
+ },
+ "EL.PA": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "pharma-healthcare",
+  "metrics": {
+   "roe_pct": {
+    "value": 5.84,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": 4.27,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 6.62,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 11.85,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 60.56,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 2.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 13.22,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -4.64,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 23.54,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 1.64,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 11.18,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.1,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 5.17,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 1.02,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 168.0,
+   "pe0": 31.81818,
+   "pb0": 1.9688269,
+   "ev_ebitda0": 15.6,
+   "mcap_to_ev": 0.8433840505418978,
+   "fcf_to_ni": 1.626781857451404,
+   "period": "FY2025",
+   "sector": "pharma-healthcare"
+  }
+ },
+ "DG.PA": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "infra-capitalgoods",
+  "metrics": {
+   "roe_pct": {
+    "value": 16.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -0.65,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 12.6,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 11.89,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 60.01,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 2.36,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 10.58,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -5.32,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 1.4,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 6.26,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 0.85,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 6.59,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 5.01,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 115.05,
+   "pe0": 12.72677,
+   "pb0": 2.0841637,
+   "ev_ebitda0": 7.292,
+   "mcap_to_ev": 0.6791280861043519,
+   "fcf_to_ni": 1.6343055272282276,
+   "period": "FY2025",
+   "sector": "infra-capitalgoods"
+  }
+ },
+ "BNP.PA": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "banks",
+  "metrics": {
+   "roe_pct": {
+    "value": 9.08,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -3.65,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 0.42,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": 1.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 91.34,
+   "pe0": 7.9357076,
+   "pb0": 0.82488185,
+   "ev_ebitda0": null,
+   "mcap_to_ev": null,
+   "fcf_to_ni": 3.7930555555555556,
+   "period": "FY2025",
+   "sector": "banks"
+  }
+ },
+ "ITX.MC": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "retail-ecommerce",
+  "metrics": {
+   "roe_pct": {
+    "value": 31.04,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": 0.1,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 32.95,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 20.23,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "gross_margin_pct": {
+    "value": 58.25,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.56,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "fcf_margin_pct": {
+    "value": 16.36,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "accruals_ratio_pct": {
+    "value": -8.56,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "effective_tax_rate_pct": {
+    "value": 22.44,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "net_debt_to_ebitda": {
+    "value": -0.42,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "interest_coverage_x": {
+    "value": 22.68,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "current_ratio": {
+    "value": 1.54,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 6.97,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 14.59,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 57.84,
+   "pe0": 28.077671,
+   "pb0": 10.090719,
+   "ev_ebitda0": 18.008,
+   "mcap_to_ev": 1.0238732616378532,
+   "fcf_to_ni": 1.0482315112540193,
+   "period": "FY2026",
+   "sector": "retail-ecommerce"
+  }
+ },
+ "IBE.MC": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "utilities-power",
+  "metrics": {
+   "roe_pct": {
+    "value": 12.93,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": 1.13,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 8.06,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 24.22,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 54.56,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 2.14,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 7.53,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -3.35,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 20.64,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 3.09,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 4.91,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 0.87,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": -6.52,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 12.88,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 23.51,
+   "pe0": 31.77027,
+   "pb0": 3.0386455,
+   "ev_ebitda0": 15.312,
+   "mcap_to_ev": 0.7032160828505112,
+   "fcf_to_ni": 0.5277645186953063,
+   "period": "FY2025",
+   "sector": "utilities-power"
+  }
+ },
+ "SAN.MC": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "banks",
+  "metrics": {
+   "roe_pct": {
+    "value": 14.59,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -11.41,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 0.79,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": 5.01,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 10.848,
+   "pe0": 11.920878,
+   "pb0": 1.3789246,
+   "ev_ebitda0": null,
+   "mcap_to_ev": 0.6567818253605276,
+   "fcf_to_ni": -1.5278136249405692,
+   "period": "FY2025",
+   "sector": "banks"
+  }
+ },
+ "ENEL.MI": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "utilities-power",
+  "metrics": {
+   "roe_pct": {
+    "value": 12.03,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -0.39,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 8.54,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 5.29,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 46.84,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 2.99,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 6.37,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -5.45,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 33.05,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 2.98,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 3.95,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 0.73,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": -13.07,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 37.51,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 9.668,
+   "pe0": 21.972729,
+   "pb0": 4.2366347,
+   "ev_ebitda0": 9.407,
+   "mcap_to_ev": 0.48288984910392074,
+   "fcf_to_ni": 1.0848699166456175,
+   "period": "FY2025",
+   "sector": "utilities-power"
+  }
+ },
+ "ISP.MI": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "banks",
+  "metrics": {
+   "roe_pct": {
+    "value": 14.3,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -9.98,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 0.98,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": 2.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 5.696,
+   "pe0": 9.82069,
+   "pb0": 1.4501019,
+   "ev_ebitda0": null,
+   "mcap_to_ev": 1.3076735270583322,
+   "fcf_to_ni": 0.7064692629546186,
+   "period": "FY2025",
+   "sector": "banks"
+  }
+ },
+ "RACE.MI": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "auto",
+  "metrics": {
+   "roe_pct": {
+    "value": 42.92,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -2.62,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 29.08,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 29.35,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 51.68,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.37,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 19.68,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -7.87,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 22.49,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 0.67,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 51.13,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 2.02,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 11.93,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 20.74,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 369.5,
+   "pe0": 38.7723,
+   "pb0": 16.57248,
+   "ev_ebitda0": 26.109,
+   "mcap_to_ev": 0.976811093322386,
+   "fcf_to_ni": 0.8805205523886934,
+   "period": "FY2025",
+   "sector": "auto"
+  }
+ },
+ "PRX.AS": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "holdco-assetmgr",
+  "metrics": {
+   "roe_pct": {
+    "value": 22.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": -26.77,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 17.48,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 3.13,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "gross_margin_pct": {
+    "value": 46.44,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "cfo_to_pat_3y": {
+    "value": 0.15,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "fcf_margin_pct": {
+    "value": 14.44,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "accruals_ratio_pct": {
+    "value": 13.23,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "effective_tax_rate_pct": {
+    "value": 0.99,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "net_debt_to_ebitda": {
+    "value": 0.14,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "interest_coverage_x": {
+    "value": 19.26,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "current_ratio": {
+    "value": 2.43,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 25.18,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": -3.31,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {
+   "cashflow_profit_divergence": {
+    "present": true,
+    "evidence": "3y cumulative operating cash flow is 15% of net income (Yahoo Finance via yfinance (aggregator, unverified))"
+   }
+  },
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 30.98,
+   "pe0": 6.8691792,
+   "pb0": 1.389197,
+   "ev_ebitda0": 133.278,
+   "mcap_to_ev": 0.9597975315058955,
+   "fcf_to_ni": 0.12038150885031793,
+   "period": "FY2026",
+   "sector": "holdco-assetmgr"
+  }
+ },
+ "WKL.AS": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "generic",
+  "metrics": {
+   "roe_pct": {
+    "value": 111.65,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -9.38,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 31.96,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 27.54,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 73.47,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.43,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 22.25,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -3.77,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 20.68,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 1.79,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 15.09,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 0.65,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 3.95,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 12.04,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 87.94,
+   "pe0": 14.905085,
+   "pb0": 20.883402,
+   "ev_ebitda0": 12.163,
+   "mcap_to_ev": 0.825970646801535,
+   "fcf_to_ni": 1.0420489296636086,
+   "period": "FY2025",
+   "sector": "generic"
+  }
+ },
+ "HEIA.AS": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "fmcg-consumer",
+  "metrics": {
+   "roe_pct": {
+    "value": 10.04,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -3.3,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 9.14,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 11.59,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 35.78,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 2.89,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 9.08,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -5.82,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 28.61,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 2.32,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 5.65,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 0.93,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 0.04,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": -10.09,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 84.72,
+   "pe0": 20.663416,
+   "pb0": 2.4298046,
+   "ev_ebitda0": 12.084,
+   "mcap_to_ev": 0.7069077100608,
+   "fcf_to_ni": 1.3846153846153846,
+   "period": "FY2025",
+   "sector": "fmcg-consumer"
+  }
+ },
+ "INGA.AS": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "banks",
+  "metrics": {
+   "roe_pct": {
+    "value": 12.65,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -17.51,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 0.61,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": -0.14,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 27.465,
+   "pe0": 11.787554,
+   "pb0": 1.5626422,
+   "ev_ebitda0": null,
+   "mcap_to_ev": 0.3107275550323555,
+   "fcf_to_ni": -1.0638533270112218,
+   "period": "FY2025",
+   "sector": "banks"
+  }
+ },
+ "ABI.BR": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "fmcg-consumer",
+  "metrics": {
+   "roe_pct": {
+    "value": 8.26,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -1.56,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 8.24,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 26.38,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 55.93,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 2.4,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 18.93,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -3.78,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 25.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 2.94,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 3.93,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 0.72,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 0.88,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 5.22,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 71.32,
+   "pe0": 16.663551,
+   "pb0": 1.6894886,
+   "ev_ebitda0": 10.513,
+   "mcap_to_ev": 0.6592788004604668,
+   "fcf_to_ni": 1.6420944858856223,
+   "period": "FY2025",
+   "sector": "fmcg-consumer"
+  }
+ },
+ "AZN.L": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "pharma-healthcare",
+  "metrics": {
+   "roe_pct": {
+    "value": 22.86,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": 0.13,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 16.79,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 22.69,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 81.9,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.58,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 14.76,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -3.99,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 17.49,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 1.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 8.68,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 0.94,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 9.82,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 45.8,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 13854.0,
+   "pe0": 25.992495,
+   "pb0": 5.563948,
+   "ev_ebitda0": 11.331,
+   "mcap_to_ev": 0.8911070522660111,
+   "fcf_to_ni": 0.847921760391198,
+   "period": "FY2025",
+   "sector": "pharma-healthcare"
+  }
+ },
+ "HSBA.L": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "banks",
+  "metrics": {
+   "roe_pct": {
+    "value": 11.01,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -12.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 0.68,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": 3.68,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 1259.4,
+   "pe0": 11.047368,
+   "pb0": 1.6639037,
+   "ev_ebitda0": null,
+   "mcap_to_ev": null,
+   "fcf_to_ni": 1.1896976589896693,
+   "period": "FY2025",
+   "sector": "banks"
+  }
+ },
+ "ULVR.L": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "fmcg-consumer",
+  "metrics": {
+   "roe_pct": {
+    "value": 53.32,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -3.52,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 20.06,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 20.05,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 46.95,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.26,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 13.38,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": 1.49,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 28.54,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 2.03,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 8.92,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 0.79,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": -5.62,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 8.7,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 4976.5,
+   "pe0": 13.341823,
+   "pb0": 7.88902,
+   "ev_ebitda0": 12.453,
+   "mcap_to_ev": 0.7912220579858149,
+   "fcf_to_ni": 0.7138029358960819,
+   "period": "FY2025",
+   "sector": "fmcg-consumer"
+  }
+ },
+ "REL.L": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "generic",
+  "metrics": {
+   "roe_pct": {
+    "value": 70.63,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -4.87,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 34.52,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 31.11,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 66.29,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.37,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 24.1,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -5.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 24.44,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 1.94,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 11.07,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 0.49,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 3.89,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 9.76,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 3068.0,
+   "pe0": 24.544,
+   "pb0": 43.333336,
+   "ev_ebitda0": 18.951,
+   "mcap_to_ev": 0.8524189346476908,
+   "fcf_to_ni": 1.119128329297821,
+   "period": "FY2025",
+   "sector": "generic"
+  }
+ },
+ "RIO.L": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "metals-mining",
+  "metrics": {
+   "roe_pct": {
+    "value": 16.97,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": 0.51,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 14.49,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 26.8,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 57.43,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.51,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 7.8,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -5.95,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 29.65,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 0.7,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 8.97,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.44,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 1.24,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": -7.23,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 5894.0,
+   "pe0": 10.89464,
+   "pb0": 1.9606949,
+   "ev_ebitda0": 5.037,
+   "mcap_to_ev": 0.8306634667734244,
+   "fcf_to_ni": 0.4512341962673089,
+   "period": "FY2025",
+   "sector": "metals-mining"
+  }
+ },
+ "GSK.L": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "pharma-healthcare",
+  "metrics": {
+   "roe_pct": {
+    "value": 38.05,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": 0.81,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 20.36,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 25.52,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 72.4,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.59,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 14.56,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -3.36,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 15.02,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 1.4,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 11.77,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 0.82,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 3.66,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": -27.63,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 1946.0,
+   "pe0": 18.186914,
+   "pb0": 4.1598973,
+   "ev_ebitda0": 8.568,
+   "mcap_to_ev": 0.7966667459827117,
+   "fcf_to_ni": 0.8320503848845346,
+   "period": "FY2025",
+   "sector": "pharma-healthcare"
+  }
+ },
+ "DGE.L": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "fmcg-consumer",
+  "metrics": {
+   "roe_pct": {
+    "value": 15.82,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": -1.76,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 10.07,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 16.07,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "gross_margin_pct": {
+    "value": 59.47,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.61,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "fcf_margin_pct": {
+    "value": 16.27,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "accruals_ratio_pct": {
+    "value": -5.52,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "effective_tax_rate_pct": {
+    "value": 23.63,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "net_debt_to_ebitda": {
+    "value": 3.34,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "interest_coverage_x": {
+    "value": 3.39,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "current_ratio": {
+    "value": 1.6,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": -1.5,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": -27.84,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 1917.5,
+   "pe0": 33.060345,
+   "pb0": 5.255449,
+   "ev_ebitda0": 10.134,
+   "mcap_to_ev": 0.655618355910718,
+   "fcf_to_ni": 1.839378238341969,
+   "period": "FY2026",
+   "sector": "fmcg-consumer"
+  }
+ },
+ "LSEG.L": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "exchanges-payments",
+  "metrics": {
+   "roe_pct": {
+    "value": 5.84,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -5.89,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 6.91,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 23.22,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 88.09,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 3.7,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 18.36,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -0.31,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 23.51,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 1.95,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 7.08,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.0,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 6.47,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 0.64,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 10530.0,
+   "pe0": 37.8777,
+   "pb0": 2.798448,
+   "ev_ebitda0": 20.359,
+   "mcap_to_ev": 0.7851804370604065,
+   "fcf_to_ni": 1.3738991192954364,
+   "period": "FY2025",
+   "sector": "exchanges-payments"
+  }
+ },
+ "BA.L": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "infra-capitalgoods",
+  "metrics": {
+   "roe_pct": {
+    "value": 17.62,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -2.6,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 12.12,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 9.46,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 65.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.89,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 8.22,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -3.61,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 16.37,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 1.28,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 6.1,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 0.99,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 10.05,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 10.43,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 1925.0,
+   "pe0": 27.5,
+   "pb0": 4.6553807,
+   "ev_ebitda0": 16.717,
+   "mcap_to_ev": 0.8966226349513665,
+   "fcf_to_ni": 1.129485935984481,
+   "period": "FY2025",
+   "sector": "infra-capitalgoods"
+  }
+ },
+ "RR.L": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "infra-capitalgoods",
+  "metrics": {
+   "roe_pct": {
+    "value": 643.99,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": 1.19,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 38.44,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 20.8,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 29.12,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.01,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 16.88,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": 3.46,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 15.85,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": -0.22,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 23.96,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 16.19,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 1320.4,
+   "pe0": 36.677776,
+   "pb0": 38.49563,
+   "ev_ebitda0": 21.136,
+   "mcap_to_ev": 1.0013034844370026,
+   "fcf_to_ni": 0.6129087485019689,
+   "period": "FY2025",
+   "sector": "infra-capitalgoods"
+  }
+ },
+ "EXPN.L": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "generic",
+  "metrics": {
+   "roe_pct": {
+    "value": 28.34,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": -0.22,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 19.65,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 24.22,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "gross_margin_pct": {
+    "value": 55.48,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.55,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "fcf_margin_pct": {
+    "value": 17.92,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "accruals_ratio_pct": {
+    "value": -5.42,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "effective_tax_rate_pct": {
+    "value": 22.71,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "net_debt_to_ebitda": {
+    "value": 1.71,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "interest_coverage_x": {
+    "value": 9.59,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "current_ratio": {
+    "value": 0.85,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 8.46,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 25.03,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 3125.0,
+   "pe0": 24.6063,
+   "pb0": 6.970337,
+   "ev_ebitda0": 12.478,
+   "mcap_to_ev": 0.8159294166850491,
+   "fcf_to_ni": 1.007323568575233,
+   "period": "FY2026",
+   "sector": "generic"
+  }
+ },
+ "NG.L": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "utilities-power",
+  "metrics": {
+   "roe_pct": {
+    "value": 8.41,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": 24.29,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 5.92,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 32.17,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "gross_margin_pct": {
+    "value": 79.76,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "cfo_to_pat_3y": {
+    "value": 2.56,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "fcf_margin_pct": {
+    "value": -15.53,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "accruals_ratio_pct": {
+    "value": -4.27,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "effective_tax_rate_pct": {
+    "value": 22.45,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "net_debt_to_ebitda": {
+    "value": 5.44,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "interest_coverage_x": {
+    "value": 3.54,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "current_ratio": {
+    "value": 0.76,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": -6.53,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": -30.59,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 1252.5,
+   "pe0": 15.656249,
+   "pb0": 1.5727022,
+   "ev_ebitda0": 14.338,
+   "mcap_to_ev": 0.5627584108266833,
+   "fcf_to_ni": -0.8472693613082382,
+   "period": "FY2026",
+   "sector": "utilities-power"
+  }
+ },
+ "NESN.SW": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "fmcg-consumer",
+  "metrics": {
+   "roe_pct": {
+    "value": 26.29,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -4.91,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 14.54,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 15.55,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 45.83,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.56,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 12.23,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -5.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 24.56,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 3.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 6.9,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 0.79,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": -1.75,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 0.87,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 86.82,
+   "pe0": 30.041521,
+   "pb0": 7.642606,
+   "ev_ebitda0": 17.035,
+   "mcap_to_ev": 0.7965111909924627,
+   "fcf_to_ni": 1.2169821764640762,
+   "period": "FY2025",
+   "sector": "fmcg-consumer"
+  }
+ },
+ "NOVN.SW": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "pharma-healthcare",
+  "metrics": {
+   "roe_pct": {
+    "value": 31.01,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -11.1,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 20.91,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 31.13,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 75.83,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.26,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 26.9,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -4.84,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 14.59,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 1.04,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 15.29,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.12,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 9.25,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 31.14,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 125.74,
+   "pe0": 30.153477,
+   "pb0": 7.7385726,
+   "ev_ebitda0": 11.52,
+   "mcap_to_ev": 0.8565407995098443,
+   "fcf_to_ni": 1.0901029748283753,
+   "period": "FY2025",
+   "sector": "pharma-healthcare"
+  }
+ },
+ "RO.SW": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "pharma-healthcare",
+  "metrics": {
+   "roe_pct": {
+    "value": 39.29,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -0.62,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 25.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 29.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 73.73,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.69,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 20.63,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -5.9,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 18.7,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 0.82,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 13.61,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.38,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": -1.26,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 1.43,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 412.2,
+   "pe0": 26.888454,
+   "pb0": 10.045817,
+   "ev_ebitda0": 14.857,
+   "mcap_to_ev": 0.9224855952427738,
+   "fcf_to_ni": 1.0149844720496894,
+   "period": "FY2025",
+   "sector": "pharma-healthcare"
+  }
+ },
+ "UBSG.SW": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "banks",
+  "metrics": {
+   "roe_pct": {
+    "value": 8.86,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -3.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 0.49,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": 16.62,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 38.33,
+   "pe0": 15.904565,
+   "pb0": 1.5901387,
+   "ev_ebitda0": null,
+   "mcap_to_ev": 0.75835683447604,
+   "fcf_to_ni": 2.509205613492983,
+   "period": "FY2025",
+   "sector": "banks"
+  }
+ },
+ "ZURN.SW": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "insurance",
+  "metrics": {
+   "roe_pct": {
+    "value": 25.18,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -3.72,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 1.78,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": 3.55,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 652.2,
+   "pe0": 16.705942,
+   "pb0": 3.7186773,
+   "ev_ebitda0": 7.089,
+   "mcap_to_ev": 1.2078175716453137,
+   "fcf_to_ni": 0.7977346278317152,
+   "period": "FY2025",
+   "sector": "insurance"
+  }
+ },
+ "ABBN.SW": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "infra-capitalgoods",
+  "metrics": {
+   "roe_pct": {
+    "value": 31.04,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -4.14,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 22.15,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 17.25,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 41.06,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 13.45,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -1.73,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 25.25,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 0.35,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 73.31,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.56,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 4.1,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 25.83,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 67.6,
+   "pe0": 30.727272,
+   "pb0": 8.938377,
+   "ev_ebitda0": 16.973,
+   "mcap_to_ev": 0.9748488277977803,
+   "fcf_to_ni": 0.9438107308829742,
+   "period": "FY2025",
+   "sector": "infra-capitalgoods"
+  }
+ },
+ "CFR.SW": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "fmcg-consumer",
+  "metrics": {
+   "roe_pct": {
+    "value": 15.09,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": 2.24,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 13.99,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 20.67,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "gross_margin_pct": {
+    "value": 64.4,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.63,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "fcf_margin_pct": {
+    "value": 16.95,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "accruals_ratio_pct": {
+    "value": -3.34,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "effective_tax_rate_pct": {
+    "value": 20.37,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "net_debt_to_ebitda": {
+    "value": -0.59,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "interest_coverage_x": {
+    "value": 15.26,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "current_ratio": {
+    "value": 3.1,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 3.96,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 121.6,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 175.35,
+   "pe0": 26.608498,
+   "pb0": 4.7596307,
+   "ev_ebitda0": 16.337,
+   "mcap_to_ev": 1.026923690804649,
+   "fcf_to_ni": 1.0907003444316876,
+   "period": "FY2026",
+   "sector": "fmcg-consumer"
+  }
+ },
+ "SIKA.SW": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "chemicals-cement",
+  "metrics": {
+   "roe_pct": {
+    "value": 15.25,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": 4.57,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 13.02,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 13.6,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 54.94,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.54,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 11.9,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -4.27,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 22.9,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 2.29,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 9.59,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.25,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 2.21,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": -0.38,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "4-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 193.85,
+   "pe0": 29.915125,
+   "pb0": 4.5640764,
+   "ev_ebitda0": 18.615,
+   "mcap_to_ev": 0.8505913769265875,
+   "fcf_to_ni": 1.2763409961685823,
+   "period": "FY2025",
+   "sector": "chemicals-cement"
+  }
+ },
+ "LONN.SW": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "pharma-healthcare",
+  "metrics": {
+   "roe_pct": {
+    "value": -3.19,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -5.54,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 8.85,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 20.79,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 35.35,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 3.76,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": -3.32,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -7.6,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 17.44,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 1.84,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 7.75,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.89,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 1.62,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 672.4,
+   "pe0": 44.55931,
+   "pb0": 5.7779727,
+   "ev_ebitda0": 21.184,
+   "mcap_to_ev": 0.9275930461830605,
+   "fcf_to_ni": null,
+   "period": "FY2025",
+   "sector": "pharma-healthcare"
+  }
+ },
+ "BABA": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "retail-ecommerce",
+  "metrics": {
+   "roe_pct": {
+    "value": 10.23,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": -8.9,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 9.71,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 5.83,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "gross_margin_pct": {
+    "value": 39.81,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.34,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "fcf_margin_pct": {
+    "value": -4.96,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "accruals_ratio_pct": {
+    "value": 1.6,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "effective_tax_rate_pct": {
+    "value": 23.22,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "net_debt_to_ebitda": {
+    "value": -0.19,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "interest_coverage_x": {
+    "value": 14.21,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "current_ratio": {
+    "value": 1.28,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 5.62,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 17.05,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 88.03,
+   "pe0": 13.080237,
+   "pb0": 1.1962432,
+   "ev_ebitda0": 0.89,
+   "mcap_to_ev": 1.9179786422474205,
+   "fcf_to_ni": -0.4789620788638767,
+   "period": "FY2026",
+   "sector": "retail-ecommerce"
+  }
+ },
+ "PDD": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "retail-ecommerce",
+  "metrics": {
+   "roe_pct": {
+    "value": 26.93,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": 2.92,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 28.69,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 21.56,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 56.28,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 24.5,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -1.6,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 18.19,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": -3.4,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 2.43,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 49.0,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 44.4,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 88.16,
+   "pe0": 9.719956,
+   "pb0": 1.7424462,
+   "ev_ebitda0": -3.103,
+   "mcap_to_ev": null,
+   "fcf_to_ni": 1.0812639786463432,
+   "period": "FY2025",
+   "sector": "retail-ecommerce"
+  }
+ },
+ "JD": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "retail-ecommerce",
+  "metrics": {
+   "roe_pct": {
+    "value": 8.45,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -6.38,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 7.23,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 0.28,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 16.04,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.6,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 0.37,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": 0.09,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 8.61,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": -2.8,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 10.03,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.22,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 7.76,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 26.19,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 26.6,
+   "pe0": 15.739645,
+   "pb0": 1.0821681,
+   "ev_ebitda0": 0.351,
+   "mcap_to_ev": 5.165424612361411,
+   "fcf_to_ni": 0.2448678111150731,
+   "period": "FY2025",
+   "sector": "retail-ecommerce"
+  }
+ },
+ "BIDU": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "it-saas",
+  "metrics": {
+   "roe_pct": {
+    "value": 1.76,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -2.31,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 2.62,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 8.03,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 43.88,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": -12.73,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": 1.75,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 18.75,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": -0.59,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 3.41,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.76,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 1.44,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": -16.0,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 64.54,
+   "pe0": 20.105919,
+   "pb0": 0.5366218,
+   "ev_ebitda0": -1.033,
+   "mcap_to_ev": null,
+   "fcf_to_ni": -3.523482736435771,
+   "period": "FY2025",
+   "sector": "it-saas"
+  }
+ },
+ "NTES": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "it-saas",
+  "metrics": {
+   "roe_pct": {
+    "value": 22.58,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -2.36,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 21.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 31.82,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 64.29,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.35,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 43.23,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -8.14,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 14.77,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": -4.09,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 3.45,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 5.29,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 19.31,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 105.61,
+   "pe0": 14.368708,
+   "pb0": 13.006389,
+   "ev_ebitda0": 3.865,
+   "mcap_to_ev": 0.39329016278273704,
+   "fcf_to_ni": 1.4421689405742926,
+   "period": "FY2025",
+   "sector": "it-saas"
+  }
+ },
+ "TCOM": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "aviation-hotels",
+  "metrics": {
+   "roe_pct": {
+    "value": 21.24,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": 6.28,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 20.98,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 27.42,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 80.58,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 0.93,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 21.76,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": 7.42,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 14.97,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": -0.99,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 46.76,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.55,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 46.04,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 181.37,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 41.24,
+   "pe0": 8.314516,
+   "pb0": 1.0939777,
+   "ev_ebitda0": -2.175,
+   "mcap_to_ev": null,
+   "fcf_to_ni": 0.4079413708175647,
+   "period": "FY2025",
+   "sector": "aviation-hotels"
+  }
+ },
+ "YUMC": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "fmcg-consumer",
+  "metrics": {
+   "roe_pct": {
+    "value": 16.73,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -12.71,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 15.53,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 11.24,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 17.28,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.63,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 7.12,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -4.9,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 27.17,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 0.54,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.05,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 7.23,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 34.14,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 51.78,
+   "pe0": 17.979166,
+   "pb0": 3.2743137,
+   "ev_ebitda0": 10.441,
+   "mcap_to_ev": 0.8573287702098723,
+   "fcf_to_ni": 0.9041980624327234,
+   "period": "FY2025",
+   "sector": "fmcg-consumer"
+  }
+ },
+ "SONY": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "generic",
+  "metrics": {
+   "roe_pct": {
+    "value": -4.01,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": -3.12,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 13.69,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 12.45,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "gross_margin_pct": {
+    "value": 30.81,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "cfo_to_pat_3y": {
+    "value": 3.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "fcf_margin_pct": {
+    "value": 11.92,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "accruals_ratio_pct": {
+    "value": -8.92,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "effective_tax_rate_pct": {
+    "value": 25.81,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "net_debt_to_ebitda": {
+    "value": -0.22,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "interest_coverage_x": {
+    "value": 40.98,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "current_ratio": {
+    "value": 1.18,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 4.38,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 27.81,
+   "pe0": 20.75373,
+   "pb0": 3.003961,
+   "ev_ebitda0": 0.301,
+   "mcap_to_ev": 0.23385056776239693,
+   "fcf_to_ni": null,
+   "period": "FY2026",
+   "sector": "generic"
+  }
+ },
+ "MUFG": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "banks",
+  "metrics": {
+   "roe_pct": {
+    "value": 11.34,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": -2.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 0.57,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": 8.93,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 20.09,
+   "pe0": 12.96129,
+   "pb0": 1.5687939,
+   "ev_ebitda0": null,
+   "mcap_to_ev": null,
+   "fcf_to_ni": -9.77969322218876,
+   "period": "FY2026",
+   "sector": "banks"
+  }
+ },
+ "SMFG": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "banks",
+  "metrics": {
+   "roe_pct": {
+    "value": 10.38,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": -1.64,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 0.5,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": 7.57,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 23.16,
+   "pe0": 14.036364,
+   "pb0": 1.461125,
+   "ev_ebitda0": null,
+   "mcap_to_ev": null,
+   "fcf_to_ni": -6.797752709616652,
+   "period": "FY2026",
+   "sector": "banks"
+  }
+ },
+ "MFG": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "banks",
+  "metrics": {
+   "roe_pct": {
+    "value": 11.48,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": -2.04,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 0.43,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": 7.41,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 9.86,
+   "pe0": 12.325,
+   "pb0": 1.6820538,
+   "ev_ebitda0": null,
+   "mcap_to_ev": null,
+   "fcf_to_ni": -4.130507627547588,
+   "period": "FY2026",
+   "sector": "banks"
+  }
+ },
+ "HMC": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "auto",
+  "metrics": {
+   "roe_pct": {
+    "value": -3.51,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": -21.45,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": -1.37,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": -1.9,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "gross_margin_pct": {
+    "value": 16.53,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.43,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "fcf_margin_pct": {
+    "value": 1.09,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "accruals_ratio_pct": {
+    "value": -4.85,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "net_debt_to_ebitda": {
+    "value": -0.46,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "interest_coverage_x": {
+    "value": -3.83,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "current_ratio": {
+    "value": 1.28,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 8.83,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 33.84,
+   "pe0": null,
+   "pb0": 0.576983,
+   "ev_ebitda0": 8.704,
+   "mcap_to_ev": 0.004864219039865787,
+   "fcf_to_ni": null,
+   "period": "FY2026",
+   "sector": "auto"
+  }
+ },
+ "INFY": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "people-businesses",
+  "metrics": {
+   "roe_pct": {
+    "value": 31.57,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": -1.61,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 41.66,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 20.28,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "gross_margin_pct": {
+    "value": 30.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "fcf_margin_pct": {
+    "value": 18.52,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "accruals_ratio_pct": {
+    "value": -4.29,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "effective_tax_rate_pct": {
+    "value": 26.41,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "net_debt_to_ebitda": {
+    "value": -0.55,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "interest_coverage_x": {
+    "value": 96.87,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "current_ratio": {
+    "value": 1.98,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 3.44,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 4.06,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 12.95,
+   "pe0": 15.987654,
+   "pb0": 10.152881,
+   "ev_ebitda0": 20.799,
+   "mcap_to_ev": 0.5148782393802622,
+   "fcf_to_ni": 1.1267733172351344,
+   "period": "FY2026",
+   "sector": "people-businesses"
+  }
+ },
+ "HDB": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "banks",
+  "metrics": {
+   "roe_pct": {
+    "value": 8.9,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": 37.67,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 1.4,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": 41.02,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 28.75,
+   "pe0": 18.548388,
+   "pb0": 11.44558,
+   "ev_ebitda0": null,
+   "mcap_to_ev": 0.0345750948165173,
+   "fcf_to_ni": 1.5121825771921247,
+   "period": "FY2026",
+   "sector": "banks"
+  }
+ },
+ "IBN": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "banks",
+  "metrics": {
+   "roe_pct": {
+    "value": 16.01,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": 1.9,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 1.95,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": 19.18,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 36.48,
+   "pe0": 20.727272,
+   "pb0": 3.1611588,
+   "ev_ebitda0": null,
+   "mcap_to_ev": 0.24696559765482143,
+   "fcf_to_ni": 1.1731805761007088,
+   "period": "FY2026",
+   "sector": "banks"
+  }
+ },
+ "RDY": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "pharma-healthcare",
+  "metrics": {
+   "roe_pct": {
+    "value": 12.06,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "dilution_5y_pct": {
+    "value": 0.17,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 14.22,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 14.92,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "gross_margin_pct": {
+    "value": 52.77,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "cfo_to_pat_3y": {
+    "value": 0.96,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "fcf_margin_pct": {
+    "value": 5.46,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "accruals_ratio_pct": {
+    "value": -2.59,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "effective_tax_rate_pct": {
+    "value": 22.53,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "net_debt_to_ebitda": {
+    "value": -0.13,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "interest_coverage_x": {
+    "value": 15.66,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "current_ratio": {
+    "value": 1.8,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 10.96,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": -1.73,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2026",
+  "val_inputs": {
+   "price0": 14.93,
+   "pe0": 41.47222,
+   "pb0": 18.188992,
+   "ev_ebitda0": 1.48,
+   "mcap_to_ev": 0.16885203921737724,
+   "fcf_to_ni": 0.4277712952158693,
+   "period": "FY2026",
+   "sector": "pharma-healthcare"
+  }
+ },
+ "SE": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "retail-ecommerce",
+  "metrics": {
+   "roe_pct": {
+    "value": 15.1,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": 14.35,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 15.75,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 8.65,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 44.66,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 4.78,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 19.62,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -13.26,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 28.55,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": -2.68,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 68.86,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.58,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 22.59,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 70.34,
+   "pe0": 24.50871,
+   "pb0": 3.2797124,
+   "ev_ebitda0": 13.815,
+   "mcap_to_ev": 1.101249431215322,
+   "fcf_to_ni": 2.851456991703572,
+   "period": "FY2025",
+   "sector": "retail-ecommerce"
+  }
+ },
+ "CPNG": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "retail-ecommerce",
+  "metrics": {
+   "roe_pct": {
+    "value": 4.77,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": 5.12,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 8.1,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 1.37,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 29.37,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 3.66,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 1.51,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -9.45,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 64.15,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": -1.4,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 7.94,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.04,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 18.83,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 16.35,
+   "pe0": 128.4807091096154,
+   "pb0": 10.29597,
+   "ev_ebitda0": -73.394,
+   "mcap_to_ev": 1.0133831116766896,
+   "fcf_to_ni": 2.5096153846153846,
+   "period": "FY2025",
+   "sector": "retail-ecommerce"
+  }
+ },
+ "KB": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "banks",
+  "metrics": {
+   "roe_pct": {
+    "value": 9.63,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -12.65,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 0.72,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": 3.98,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 110.72,
+   "pe0": 9.34346,
+   "pb0": 3.6513107,
+   "ev_ebitda0": null,
+   "mcap_to_ev": 0.0023590629793850434,
+   "fcf_to_ni": 0.6520260620488413,
+   "period": "FY2025",
+   "sector": "banks"
+  }
+ },
+ "CHT": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "telecom-media",
+  "metrics": {
+   "roe_pct": {
+    "value": 10.09,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": 0.13,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 11.14,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 20.73,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 36.47,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 2.05,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 21.13,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -7.24,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 19.45,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": -0.23,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 136.86,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 1.45,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 2.86,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 1.95,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 50.41,
+   "pe0": 28.971264,
+   "pb0": 13.399379,
+   "ev_ebitda0": 1.828,
+   "mcap_to_ev": 0.23899282950593573,
+   "fcf_to_ni": 1.2815915256426818,
+   "period": "FY2025",
+   "sector": "telecom-media"
+  }
+ },
+ "RY": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "banks",
+  "metrics": {
+   "roe_pct": {
+    "value": 14.93,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -0.31,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 0.88,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": 8.78,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 187.8,
+   "pe0": 16.416084,
+   "pb0": 2.7266135,
+   "ev_ebitda0": null,
+   "mcap_to_ev": null,
+   "fcf_to_ni": 2.6664485604992954,
+   "period": "FY2025",
+   "sector": "banks"
+  }
+ },
+ "SHOP": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "it-saas",
+  "metrics": {
+   "roe_pct": {
+    "value": 9.84,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": 2.97,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 13.66,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 16.31,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 48.07,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.36,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 17.37,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -5.51,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 18.42,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": -2.91,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 5.96,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 27.31,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 136.86,
+   "pe0": 83.96319,
+   "pb0": 13.808899,
+   "ev_ebitda0": 66.281,
+   "mcap_to_ev": 1.0264611095579415,
+   "fcf_to_ni": 1.6303818034118602,
+   "period": "FY2025",
+   "sector": "it-saas"
+  }
+ },
+ "CNQ": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "oil-gas",
+  "metrics": {
+   "roe_pct": {
+    "value": 25.81,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -8.72,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 17.05,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 18.62,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 21.29,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.62,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 18.83,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -4.84,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 18.28,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 0.73,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 13.74,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 0.95,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": -3.75,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 2.73,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 46.84,
+   "pe0": 9.462626,
+   "pb0": 2.8670673,
+   "ev_ebitda0": 4.945,
+   "mcap_to_ev": 0.8635690156530071,
+   "fcf_to_ni": 0.7684842883548983,
+   "period": "FY2025",
+   "sector": "oil-gas"
+  }
+ },
+ "CP": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "rail-freight",
+  "metrics": {
+   "roe_pct": {
+    "value": 8.83,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": -1.69,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roce_pct": {
+    "value": 7.95,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "EBIT / (total assets - current liabilities)"
+   },
+   "opm_pct": {
+    "value": 37.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 37.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "cfo_to_pat_3y": {
+    "value": 1.25,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 14.39,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "accruals_ratio_pct": {
+    "value": -1.34,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "effective_tax_rate_pct": {
+    "value": 24.53,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "net_debt_to_ebitda": {
+    "value": 2.8,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "interest_coverage_x": {
+    "value": 7.26,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "current_ratio": {
+    "value": 0.49,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 19.6,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 6.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 93.18,
+   "pe0": 29.865385,
+   "pb0": 2.4891305,
+   "ev_ebitda0": 12.722,
+   "mcap_to_ev": 0.7540649090910893,
+   "fcf_to_ni": 0.5237865249939628,
+   "period": "FY2025",
+   "sector": "rail-freight"
+  }
+ },
+ "NU": {
+  "fetched_at": "2026-12-01T06:31:57",
+  "sector": "banks",
+  "metrics": {
+   "roe_pct": {
+    "value": 30.3,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "dilution_5y_pct": {
+    "value": 4.93,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year share-count change (5y proxy)"
+   },
+   "roa_pct": {
+    "value": 4.6,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "book_value_cagr_5y_pct": {
+    "value": 32.17,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   }
+  },
+  "flags": {},
+  "period": "FY2025",
+  "val_inputs": {
+   "price0": 12.97,
+   "pe0": 16.2125,
+   "pb0": 4.3758435,
+   "ev_ebitda0": null,
+   "mcap_to_ev": 1.1743997554502463,
+   "fcf_to_ni": 1.1013642200542928,
+   "period": "FY2025",
+   "sector": "banks"
+  }
  }
 }
