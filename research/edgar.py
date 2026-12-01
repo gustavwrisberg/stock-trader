@@ -111,16 +111,47 @@ def _http():
     return _session
 
 
+# SEC's ticker list lives on www.sec.gov, which refuses some cloud servers (GitHub's included). These IDs
+# are the fallback; every one is checked against the company name EDGAR returns before it is used.
+KNOWN_CIK = {
+    "AAPL": 320193, "MSFT": 789019, "GOOGL": 1652044, "META": 1326801, "ORCL": 1341439, "CRM": 1108524,
+    "ADBE": 796343, "NVDA": 1045810, "AVGO": 1730168, "TSM": 1046179, "ASML": 937966, "AMZN": 1018724,
+    "COST": 909832, "WMT": 104169, "NVO": 353278, "LLY": 59478, "JNJ": 200406, "ABBV": 1551152, "JPM": 19617,
+    "V": 1403161, "MA": 1141391, "BRK-B": 1067983, "BN": 1001085, "SHEL": 1306965, "XOM": 34088, "KO": 21344,
+    "PG": 80424, "MCD": 63908, "GE": 40545, "CAT": 18230, "NEE": 753308, "TM": 1094517, "TSLA": 1318605,
+    "UNP": 100885, "WM": 823768, "LIN": 1707925, "BHP": 811809, "ACN": 1467373, "BABA": 1577552,
+    "PDD": 1737806, "JD": 1549802, "BIDU": 1329099, "NTES": 1110646, "TCOM": 1269238, "YUMC": 1673358,
+    "SONY": 313838, "MUFG": 67088, "SMFG": 1022837, "MFG": 1335730, "HMC": 715153, "INFY": 1067491,
+    "HDB": 1144967, "IBN": 1103838, "RDY": 1135951, "SE": 1703399, "CPNG": 1834584, "KB": 1445930,
+    "CHT": 1132332, "RY": 1000275, "SHOP": 1594805, "CNQ": 1017413, "CP": 16875, "NU": 1691493,
+}
+
+
 def cik_for(ticker: str) -> Optional[int]:
     global _cik
+    t = ticker.upper()
     if _cik is None:
         CACHE.mkdir(parents=True, exist_ok=True)
         f = CACHE / "company_tickers.json"
-        if not f.exists():
-            f.write_text(json.dumps(_get("https://www.sec.gov/files/company_tickers.json", _http())))
-        _cik = {v["ticker"].upper(): int(v["cik_str"]) for v in json.loads(f.read_text()).values()}
-    t = ticker.upper()
-    return _cik.get(t) or _cik.get(t.replace("-", ".")) or _cik.get(t.replace("-", ""))
+        _cik = {}
+        try:
+            if not f.exists():
+                f.write_text(json.dumps(_get("https://www.sec.gov/files/company_tickers.json", _http())))
+            _cik = {v["ticker"].upper(): int(v["cik_str"]) for v in json.loads(f.read_text()).values()}
+        except Exception as exc:
+            print(f"  SEC ticker list unavailable ({type(exc).__name__}); using search and the built-in IDs")
+    hit = _cik.get(t) or _cik.get(t.replace("-", ".")) or _cik.get(t.replace("-", ""))
+    if hit:
+        return hit
+    try:  # EDGAR's search box service
+        r = _get(f"https://efts.sec.gov/LATEST/search-index?keysTyped={t}", _http())
+        for h in r.get("hits", {}).get("hits", []):
+            src = h.get("_source", {})
+            if t in [x.upper() for x in src.get("tickers", "").replace(",", " ").split()]:
+                return int(h["_id"])
+    except Exception:
+        pass
+    return KNOWN_CIK.get(t)
 
 
 def _raw_facts(cik: int) -> dict:
@@ -182,14 +213,20 @@ class Company:
         return max(count, key=count.get) if count else "USD"
 
     @classmethod
-    def load(cls, ticker: str) -> Optional["Company"]:
+    def load(cls, ticker: str, expect_name: Optional[str] = None) -> Optional["Company"]:
+        """expect_name: the company name we know it by; if EDGAR's name shares no word with it, the ID
+        is wrong and the company is skipped rather than scored on someone else's accounts."""
         cik = cik_for(ticker)
         if cik is None:
             return None
         try:
-            return cls(ticker, _raw_facts(cik))
+            facts = _raw_facts(cik)
         except KeyError:
             return None
+        if expect_name and not _same_company(expect_name, facts.get("entityName", "")):
+            print(f"  {ticker}: EDGAR ID {cik} is '{facts.get('entityName')}', not '{expect_name}' -- skipped")
+            return None
+        return cls(ticker, facts)
 
     def _value(self, label: str, end: str, as_of: str, with_tag: bool = False):
         for tag, ends in self.rows.get(label, {}).items():
@@ -271,6 +308,16 @@ class Company:
                     if v > 0 and (fl not in out or end > out[fl][0]):
                         out[fl] = (end, v)
         return sorted((fl, v) for fl, (_, v) in out.items())
+
+
+def _same_company(a: str, b: str) -> bool:
+    stop = {"inc", "corp", "corporation", "co", "company", "group", "holdings", "holding", "ltd", "limited", "plc",
+            "the", "and", "&", "of", "sa", "nv", "ag", "se", "a/s", "class", "b", "financial", "bank", "de"}
+    norm = lambda s: {w.strip(".,()'-") for w in s.lower().replace("-", " ").split()} - stop - {""}
+    wa, wb = norm(a), norm(b)
+    initials = "".join(w[0] for w in b.lower().replace("-", " ").split() if w[0].isalpha())
+    acronym = any(len(x) >= 2 and initials.startswith(x) for x in wa)  # TSMC = Taiwan Semiconductor Manufacturing Co
+    return bool(wa & wb) or acronym or any(x[:4] == y[:4] for x in wa for y in wb if len(x) >= 4 and len(y) >= 4)
 
 
 def split_factors(series: List[tuple]) -> List[tuple]:

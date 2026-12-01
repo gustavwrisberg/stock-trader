@@ -120,7 +120,7 @@ def main():
     us_listed = [t for t in all_tickers if "." not in t]
     companies, missing = {}, []
     for t in us_listed:
-        co = edgar.Company.load(t)
+        co = edgar.Company.load(t, uni[t]["name"])
         if co is None or not co.first_filed:
             missing.append(t)
         else:
