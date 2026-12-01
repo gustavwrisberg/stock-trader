@@ -30,8 +30,6 @@ jobs:
       - run: python research/${{ inputs.script || 'backtest' }}.py
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-        env:
-          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
       - name: Publish results to the website
         run: mkdir -p docs/data/research && cp research/*.json docs/data/research/
       - name: Commit results
