@@ -19,8 +19,13 @@ Limits
   (TSM, BABA, SONY...) filed machine-readable 20-F reports only from about 2018, so before that they have no
   score and the skill strategy cannot pick them; the fair control ("momentum, same scored stocks") has the same
   restriction.
-- The universe is today's companies (survivorship bias). It flatters both strategies alike, so the difference
-  between them is the meaningful number, not the level.
+- The universe is today's companies (survivorship bias), and that bias works AGAINST the skill: the stock list
+  only holds companies that turned out well, including ones that were unprofitable or expensive for years
+  (Tesla, Nvidia...). Momentum rode those; the skill's quality and valuation screens avoided them. The companies
+  the skill would have saved you from -- the ones that went bust or shrank -- are not in the list. So this test
+  understates what the skill's filter is worth, and the gap to momentum should be read as an upper bound.
+- Valuation for some US-listed Asian companies (ADRs) is anchored on Yahoo's market value, which is wrong for a
+  few (SMFG, Baidu); the "without valuation" variant shows the result does not hinge on that.
 """
 from __future__ import annotations
 
