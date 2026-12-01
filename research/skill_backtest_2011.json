@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T09:32:03.939147+00:00",
+ "generated": "2026-12-01T09:39:58.627337+00:00",
  "period": [
   "2012-01-03",
   "2026-11-30"
@@ -14,6 +14,7 @@
   "AMZN",
   "AXP",
   "BA",
+  "BAC",
   "BAX",
   "BMY",
   "BRK-B",
@@ -90,7 +91,6 @@
   "XRX"
  ],
  "not_covered_us": [
-  "BAC",
   "XOM"
  ],
  "not_covered_europe": [],
@@ -122,6 +122,7 @@
   "AMZN": "Amazon",
   "AXP": "American Express",
   "BA": "Boeing",
+  "BAC": "Bank of America",
   "BAX": "Baxter International",
   "BMY": "Bristol-Myers Squibb",
   "BRK-B": "Berkshire Hathaway",
@@ -233,18 +234,18 @@
   {
    "name": "Momentum only, same scored stocks (fair control)",
    "capital": 10000.0,
-   "cagr_pct": 17.37,
-   "max_drawdown_pct": -40.5,
-   "volatility_pct": 27.1,
+   "cagr_pct": 17.44,
+   "max_drawdown_pct": -39.6,
+   "volatility_pct": 27.3,
    "sharpe": 0.73,
    "costs_pct_per_year": 1.27,
    "turnover_x_per_year": 1.55,
-   "cagr_2012_2018_pct": 9.78,
-   "cagr_2019_now_pct": 24.42,
+   "cagr_2012_2018_pct": 9.99,
+   "cagr_2019_now_pct": 24.34,
    "years": 14.9,
-   "worst_year_pct": -7.4,
-   "value_of_80k_after_10y_kr": 444482,
-   "value_of_80k_after_10y_real_kr": 357181,
+   "worst_year_pct": -8.9,
+   "value_of_80k_after_10y_kr": 434378,
+   "value_of_80k_after_10y_real_kr": 349061,
    "inflation_10y_pct": 24.4,
    "cpi_months": [
     "2016-11",
@@ -254,18 +255,18 @@
   {
    "name": "Momentum only, all covered stocks",
    "capital": 10000.0,
-   "cagr_pct": 15.95,
-   "max_drawdown_pct": -42.3,
-   "volatility_pct": 27.3,
-   "sharpe": 0.68,
-   "costs_pct_per_year": 1.3,
-   "turnover_x_per_year": 1.56,
-   "cagr_2012_2018_pct": 8.89,
-   "cagr_2019_now_pct": 22.46,
+   "cagr_pct": 16.14,
+   "max_drawdown_pct": -42.4,
+   "volatility_pct": 27.4,
+   "sharpe": 0.69,
+   "costs_pct_per_year": 1.31,
+   "turnover_x_per_year": 1.58,
+   "cagr_2012_2018_pct": 9.05,
+   "cagr_2019_now_pct": 22.69,
    "years": 14.9,
-   "worst_year_pct": -6.9,
-   "value_of_80k_after_10y_kr": 396594,
-   "value_of_80k_after_10y_real_kr": 318699,
+   "worst_year_pct": -8.0,
+   "value_of_80k_after_10y_kr": 394328,
+   "value_of_80k_after_10y_real_kr": 316878,
    "inflation_10y_pct": 24.4,
    "cpi_months": [
     "2016-11",
@@ -296,18 +297,18 @@
   {
    "name": "Momentum, skill used only as a filter (skip vetoed and scores below 5)",
    "capital": 10000.0,
-   "cagr_pct": 20.15,
-   "max_drawdown_pct": -38.0,
-   "volatility_pct": 26.0,
-   "sharpe": 0.84,
-   "costs_pct_per_year": 1.05,
-   "turnover_x_per_year": 1.29,
-   "cagr_2012_2018_pct": 11.47,
-   "cagr_2019_now_pct": 28.44,
+   "cagr_pct": 20.1,
+   "max_drawdown_pct": -38.1,
+   "volatility_pct": 26.1,
+   "sharpe": 0.83,
+   "costs_pct_per_year": 1.03,
+   "turnover_x_per_year": 1.27,
+   "cagr_2012_2018_pct": 11.2,
+   "cagr_2019_now_pct": 28.6,
    "years": 14.9,
-   "worst_year_pct": -7.9,
-   "value_of_80k_after_10y_kr": 675498,
-   "value_of_80k_after_10y_real_kr": 542823,
+   "worst_year_pct": -7.7,
+   "value_of_80k_after_10y_kr": 670914,
+   "value_of_80k_after_10y_real_kr": 539139,
    "inflation_10y_pct": 24.4,
    "cpi_months": [
     "2016-11",
@@ -317,18 +318,18 @@
   {
    "name": "25% skill score + 75% momentum",
    "capital": 10000.0,
-   "cagr_pct": 13.04,
-   "max_drawdown_pct": -34.4,
-   "volatility_pct": 23.0,
-   "sharpe": 0.65,
-   "costs_pct_per_year": 1.2,
-   "turnover_x_per_year": 1.46,
-   "cagr_2012_2018_pct": 12.31,
-   "cagr_2019_now_pct": 13.66,
+   "cagr_pct": 12.49,
+   "max_drawdown_pct": -34.7,
+   "volatility_pct": 22.9,
+   "sharpe": 0.63,
+   "costs_pct_per_year": 1.17,
+   "turnover_x_per_year": 1.42,
+   "cagr_2012_2018_pct": 12.14,
+   "cagr_2019_now_pct": 12.79,
    "years": 14.9,
-   "worst_year_pct": -14.5,
-   "value_of_80k_after_10y_kr": 267979,
-   "value_of_80k_after_10y_real_kr": 215345,
+   "worst_year_pct": -14.7,
+   "value_of_80k_after_10y_kr": 249398,
+   "value_of_80k_after_10y_real_kr": 200413,
    "inflation_10y_pct": 24.4,
    "cpi_months": [
     "2016-11",
@@ -338,18 +339,18 @@
   {
    "name": "Skill score without valuation + momentum",
    "capital": 10000.0,
-   "cagr_pct": 9.31,
-   "max_drawdown_pct": -32.3,
-   "volatility_pct": 22.6,
-   "sharpe": 0.51,
-   "costs_pct_per_year": 0.94,
-   "turnover_x_per_year": 1.08,
-   "cagr_2012_2018_pct": 10.13,
-   "cagr_2019_now_pct": 8.53,
+   "cagr_pct": 9.67,
+   "max_drawdown_pct": -31.4,
+   "volatility_pct": 22.4,
+   "sharpe": 0.53,
+   "costs_pct_per_year": 0.98,
+   "turnover_x_per_year": 1.15,
+   "cagr_2012_2018_pct": 10.53,
+   "cagr_2019_now_pct": 8.85,
    "years": 14.9,
-   "worst_year_pct": -15.3,
-   "value_of_80k_after_10y_kr": 156739,
-   "value_of_80k_after_10y_real_kr": 125954,
+   "worst_year_pct": -14.9,
+   "value_of_80k_after_10y_kr": 164587,
+   "value_of_80k_after_10y_real_kr": 132260,
    "inflation_10y_pct": 24.4,
    "cpi_months": [
     "2016-11",
@@ -378,20 +379,20 @@
    ]
   },
   {
-   "name": "Same 83 stocks, equal weight, held",
+   "name": "Same 84 stocks, equal weight, held",
    "capital": 10000.0,
-   "cagr_pct": 8.09,
-   "max_drawdown_pct": -22.7,
-   "volatility_pct": 12.9,
-   "sharpe": 0.67,
+   "cagr_pct": 7.9,
+   "max_drawdown_pct": -23.0,
+   "volatility_pct": 13.0,
+   "sharpe": 0.65,
    "costs_pct_per_year": 0.1,
    "turnover_x_per_year": 0.01,
-   "cagr_2012_2018_pct": 4.87,
-   "cagr_2019_now_pct": 10.98,
+   "cagr_2012_2018_pct": 4.85,
+   "cagr_2019_now_pct": 10.62,
    "years": 14.9,
-   "worst_year_pct": -4.8,
-   "value_of_80k_after_10y_kr": 187202,
-   "value_of_80k_after_10y_real_kr": 150434,
+   "worst_year_pct": -7.9,
+   "value_of_80k_after_10y_kr": 182924,
+   "value_of_80k_after_10y_real_kr": 146996,
    "inflation_10y_pct": 24.4,
    "cpi_months": [
     "2016-11",
@@ -422,18 +423,18 @@
   {
    "name": "Momentum only, same scored stocks (fair control)",
    "capital": 100000.0,
-   "cagr_pct": 17.93,
+   "cagr_pct": 18.06,
    "max_drawdown_pct": -40.3,
    "volatility_pct": 27.7,
    "sharpe": 0.74,
    "costs_pct_per_year": 1.19,
-   "turnover_x_per_year": 1.56,
-   "cagr_2012_2018_pct": 10.61,
-   "cagr_2019_now_pct": 24.69,
+   "turnover_x_per_year": 1.57,
+   "cagr_2012_2018_pct": 10.85,
+   "cagr_2019_now_pct": 24.72,
    "years": 14.9,
-   "worst_year_pct": -7.3,
-   "value_of_80k_after_10y_kr": 464271,
-   "value_of_80k_after_10y_real_kr": 373083,
+   "worst_year_pct": -9.1,
+   "value_of_80k_after_10y_kr": 459014,
+   "value_of_80k_after_10y_real_kr": 368858,
    "inflation_10y_pct": 24.4,
    "cpi_months": [
     "2016-11",
@@ -443,18 +444,18 @@
   {
    "name": "Momentum only, all covered stocks",
    "capital": 100000.0,
-   "cagr_pct": 16.52,
-   "max_drawdown_pct": -43.7,
+   "cagr_pct": 16.66,
+   "max_drawdown_pct": -43.6,
    "volatility_pct": 27.8,
-   "sharpe": 0.69,
+   "sharpe": 0.7,
    "costs_pct_per_year": 1.21,
    "turnover_x_per_year": 1.59,
-   "cagr_2012_2018_pct": 9.55,
+   "cagr_2012_2018_pct": 9.84,
    "cagr_2019_now_pct": 22.94,
    "years": 14.9,
-   "worst_year_pct": -6.6,
-   "value_of_80k_after_10y_kr": 419523,
-   "value_of_80k_after_10y_real_kr": 337124,
+   "worst_year_pct": -8.5,
+   "value_of_80k_after_10y_kr": 413438,
+   "value_of_80k_after_10y_real_kr": 332234,
    "inflation_10y_pct": 24.4,
    "cpi_months": [
     "2016-11",
@@ -485,18 +486,18 @@
   {
    "name": "Momentum, skill used only as a filter (skip vetoed and scores below 5)",
    "capital": 100000.0,
-   "cagr_pct": 20.33,
+   "cagr_pct": 20.2,
    "max_drawdown_pct": -38.3,
    "volatility_pct": 26.3,
-   "sharpe": 0.84,
+   "sharpe": 0.83,
    "costs_pct_per_year": 1.0,
    "turnover_x_per_year": 1.31,
-   "cagr_2012_2018_pct": 11.92,
-   "cagr_2019_now_pct": 28.37,
+   "cagr_2012_2018_pct": 11.65,
+   "cagr_2019_now_pct": 28.38,
    "years": 14.9,
    "worst_year_pct": -7.7,
-   "value_of_80k_after_10y_kr": 681211,
-   "value_of_80k_after_10y_real_kr": 547413,
+   "value_of_80k_after_10y_kr": 670339,
+   "value_of_80k_after_10y_real_kr": 538677,
    "inflation_10y_pct": 24.4,
    "cpi_months": [
     "2016-11",
@@ -506,18 +507,18 @@
   {
    "name": "25% skill score + 75% momentum",
    "capital": 100000.0,
-   "cagr_pct": 13.69,
-   "max_drawdown_pct": -34.4,
-   "volatility_pct": 23.6,
-   "sharpe": 0.66,
-   "costs_pct_per_year": 1.15,
-   "turnover_x_per_year": 1.51,
-   "cagr_2012_2018_pct": 12.96,
-   "cagr_2019_now_pct": 14.32,
+   "cagr_pct": 13.13,
+   "max_drawdown_pct": -34.3,
+   "volatility_pct": 23.5,
+   "sharpe": 0.64,
+   "costs_pct_per_year": 1.12,
+   "turnover_x_per_year": 1.47,
+   "cagr_2012_2018_pct": 12.83,
+   "cagr_2019_now_pct": 13.36,
    "years": 14.9,
-   "worst_year_pct": -15.4,
-   "value_of_80k_after_10y_kr": 281808,
-   "value_of_80k_after_10y_real_kr": 226457,
+   "worst_year_pct": -14.2,
+   "value_of_80k_after_10y_kr": 261663,
+   "value_of_80k_after_10y_real_kr": 210269,
    "inflation_10y_pct": 24.4,
    "cpi_months": [
     "2016-11",
@@ -527,18 +528,18 @@
   {
    "name": "Skill score without valuation + momentum",
    "capital": 100000.0,
-   "cagr_pct": 9.96,
+   "cagr_pct": 10.33,
    "max_drawdown_pct": -32.6,
-   "volatility_pct": 23.3,
-   "sharpe": 0.53,
-   "costs_pct_per_year": 0.86,
-   "turnover_x_per_year": 1.13,
-   "cagr_2012_2018_pct": 10.69,
-   "cagr_2019_now_pct": 9.26,
+   "volatility_pct": 23.4,
+   "sharpe": 0.54,
+   "costs_pct_per_year": 0.9,
+   "turnover_x_per_year": 1.18,
+   "cagr_2012_2018_pct": 11.52,
+   "cagr_2019_now_pct": 9.24,
    "years": 14.9,
    "worst_year_pct": -15.3,
-   "value_of_80k_after_10y_kr": 167184,
-   "value_of_80k_after_10y_real_kr": 134347,
+   "value_of_80k_after_10y_kr": 175784,
+   "value_of_80k_after_10y_real_kr": 141258,
    "inflation_10y_pct": 24.4,
    "cpi_months": [
     "2016-11",
@@ -567,20 +568,20 @@
    ]
   },
   {
-   "name": "Same 83 stocks, equal weight, held",
+   "name": "Same 84 stocks, equal weight, held",
    "capital": 100000.0,
-   "cagr_pct": 12.45,
-   "max_drawdown_pct": -34.2,
-   "volatility_pct": 17.6,
+   "cagr_pct": 12.49,
+   "max_drawdown_pct": -34.6,
+   "volatility_pct": 17.7,
    "sharpe": 0.76,
    "costs_pct_per_year": 0.03,
    "turnover_x_per_year": 0.02,
-   "cagr_2012_2018_pct": 12.14,
-   "cagr_2019_now_pct": 12.74,
+   "cagr_2012_2018_pct": 12.36,
+   "cagr_2019_now_pct": 12.63,
    "years": 14.9,
-   "worst_year_pct": -9.1,
-   "value_of_80k_after_10y_kr": 218817,
-   "value_of_80k_after_10y_real_kr": 175839,
+   "worst_year_pct": -8.8,
+   "value_of_80k_after_10y_kr": 217204,
+   "value_of_80k_after_10y_real_kr": 174542,
    "inflation_10y_pct": 24.4,
    "cpi_months": [
     "2016-11",
@@ -591,362 +592,362 @@
  "coverage": [
   {
    "date": "2012-01-03",
-   "scored": 78,
+   "scored": 79,
    "eligible": 71,
    "vetoed": 0
   },
   {
    "date": "2012-04-02",
-   "scored": 78,
+   "scored": 79,
    "eligible": 74,
    "vetoed": 0
   },
   {
    "date": "2012-07-02",
-   "scored": 78,
+   "scored": 79,
    "eligible": 74,
    "vetoed": 0
   },
   {
    "date": "2012-10-01",
-   "scored": 78,
+   "scored": 79,
    "eligible": 74,
    "vetoed": 0
   },
   {
    "date": "2013-01-02",
-   "scored": 78,
+   "scored": 79,
    "eligible": 73,
    "vetoed": 0
   },
   {
    "date": "2013-04-01",
-   "scored": 78,
+   "scored": 79,
    "eligible": 71,
    "vetoed": 0
   },
   {
    "date": "2013-07-01",
-   "scored": 78,
+   "scored": 79,
    "eligible": 72,
    "vetoed": 0
   },
   {
    "date": "2013-10-01",
-   "scored": 78,
+   "scored": 79,
    "eligible": 72,
    "vetoed": 0
   },
   {
    "date": "2014-01-02",
-   "scored": 78,
+   "scored": 79,
    "eligible": 73,
    "vetoed": 0
   },
   {
    "date": "2014-04-01",
-   "scored": 78,
+   "scored": 79,
    "eligible": 72,
    "vetoed": 0
   },
   {
    "date": "2014-07-01",
-   "scored": 78,
+   "scored": 79,
    "eligible": 72,
    "vetoed": 0
   },
   {
    "date": "2014-10-01",
-   "scored": 78,
+   "scored": 79,
    "eligible": 72,
    "vetoed": 0
   },
   {
    "date": "2015-01-02",
-   "scored": 78,
+   "scored": 79,
    "eligible": 72,
    "vetoed": 0
   },
   {
    "date": "2015-04-01",
-   "scored": 78,
+   "scored": 79,
    "eligible": 75,
    "vetoed": 0
   },
   {
    "date": "2015-07-01",
-   "scored": 79,
+   "scored": 80,
    "eligible": 75,
    "vetoed": 0
   },
   {
    "date": "2015-10-01",
-   "scored": 79,
+   "scored": 80,
    "eligible": 75,
    "vetoed": 0
   },
   {
    "date": "2016-01-04",
-   "scored": 79,
+   "scored": 80,
    "eligible": 75,
    "vetoed": 0
   },
   {
    "date": "2016-04-01",
-   "scored": 80,
-   "eligible": 71,
+   "scored": 81,
+   "eligible": 72,
    "vetoed": 0
   },
   {
    "date": "2016-07-01",
-   "scored": 80,
-   "eligible": 71,
+   "scored": 81,
+   "eligible": 72,
    "vetoed": 0
   },
   {
    "date": "2016-10-03",
-   "scored": 80,
-   "eligible": 71,
+   "scored": 81,
+   "eligible": 72,
    "vetoed": 0
   },
   {
    "date": "2017-01-03",
-   "scored": 80,
-   "eligible": 71,
+   "scored": 81,
+   "eligible": 72,
    "vetoed": 0
   },
   {
    "date": "2017-04-03",
-   "scored": 80,
-   "eligible": 65,
+   "scored": 81,
+   "eligible": 66,
    "vetoed": 0
   },
   {
    "date": "2017-07-03",
-   "scored": 80,
-   "eligible": 65,
+   "scored": 81,
+   "eligible": 66,
    "vetoed": 0
   },
   {
    "date": "2017-10-02",
-   "scored": 80,
-   "eligible": 65,
+   "scored": 81,
+   "eligible": 66,
    "vetoed": 0
   },
   {
    "date": "2018-01-02",
-   "scored": 80,
-   "eligible": 66,
+   "scored": 81,
+   "eligible": 67,
    "vetoed": 0
   },
   {
    "date": "2018-04-02",
-   "scored": 81,
-   "eligible": 69,
+   "scored": 82,
+   "eligible": 70,
    "vetoed": 0
   },
   {
    "date": "2018-07-02",
-   "scored": 81,
-   "eligible": 67,
+   "scored": 82,
+   "eligible": 68,
    "vetoed": 0
   },
   {
    "date": "2018-10-01",
-   "scored": 81,
-   "eligible": 66,
-   "vetoed": 0
-  },
-  {
-   "date": "2019-01-02",
-   "scored": 81,
+   "scored": 82,
    "eligible": 67,
    "vetoed": 0
   },
   {
+   "date": "2019-01-02",
+   "scored": 82,
+   "eligible": 68,
+   "vetoed": 0
+  },
+  {
    "date": "2019-04-01",
-   "scored": 81,
-   "eligible": 70,
-   "vetoed": 0
-  },
-  {
-   "date": "2019-07-01",
-   "scored": 81,
-   "eligible": 70,
-   "vetoed": 0
-  },
-  {
-   "date": "2019-10-01",
-   "scored": 81,
-   "eligible": 69,
-   "vetoed": 0
-  },
-  {
-   "date": "2020-01-02",
    "scored": 82,
    "eligible": 71,
    "vetoed": 0
   },
   {
-   "date": "2020-04-01",
+   "date": "2019-07-01",
+   "scored": 82,
+   "eligible": 71,
+   "vetoed": 0
+  },
+  {
+   "date": "2019-10-01",
+   "scored": 82,
+   "eligible": 70,
+   "vetoed": 0
+  },
+  {
+   "date": "2020-01-02",
    "scored": 83,
-   "eligible": 76,
+   "eligible": 72,
+   "vetoed": 0
+  },
+  {
+   "date": "2020-04-01",
+   "scored": 84,
+   "eligible": 77,
    "vetoed": 0
   },
   {
    "date": "2020-07-01",
-   "scored": 83,
-   "eligible": 74,
+   "scored": 84,
+   "eligible": 75,
    "vetoed": 0
   },
   {
    "date": "2020-10-01",
-   "scored": 83,
-   "eligible": 74,
+   "scored": 84,
+   "eligible": 75,
    "vetoed": 0
   },
   {
    "date": "2021-01-04",
-   "scored": 83,
-   "eligible": 74,
+   "scored": 84,
+   "eligible": 75,
    "vetoed": 0
   },
   {
    "date": "2021-04-01",
-   "scored": 83,
-   "eligible": 69,
+   "scored": 84,
+   "eligible": 70,
    "vetoed": 0
   },
   {
    "date": "2021-07-01",
-   "scored": 83,
-   "eligible": 69,
+   "scored": 84,
+   "eligible": 70,
    "vetoed": 0
   },
   {
    "date": "2021-10-01",
-   "scored": 83,
-   "eligible": 69,
+   "scored": 84,
+   "eligible": 70,
    "vetoed": 0
   },
   {
    "date": "2022-01-03",
-   "scored": 83,
+   "scored": 84,
    "eligible": 69,
    "vetoed": 0
   },
   {
    "date": "2022-04-01",
-   "scored": 83,
-   "eligible": 76,
+   "scored": 84,
+   "eligible": 77,
    "vetoed": 0
   },
   {
    "date": "2022-07-01",
-   "scored": 83,
-   "eligible": 76,
+   "scored": 84,
+   "eligible": 77,
    "vetoed": 0
   },
   {
    "date": "2022-10-03",
-   "scored": 83,
-   "eligible": 76,
+   "scored": 84,
+   "eligible": 77,
    "vetoed": 0
   },
   {
    "date": "2023-01-03",
-   "scored": 83,
-   "eligible": 77,
+   "scored": 84,
+   "eligible": 78,
    "vetoed": 0
   },
   {
    "date": "2023-04-03",
-   "scored": 83,
-   "eligible": 71,
+   "scored": 84,
+   "eligible": 72,
    "vetoed": 0
   },
   {
    "date": "2023-07-03",
-   "scored": 83,
-   "eligible": 71,
+   "scored": 84,
+   "eligible": 72,
    "vetoed": 0
   },
   {
    "date": "2023-10-02",
-   "scored": 83,
-   "eligible": 71,
+   "scored": 84,
+   "eligible": 72,
    "vetoed": 0
   },
   {
    "date": "2024-01-02",
-   "scored": 83,
-   "eligible": 71,
+   "scored": 84,
+   "eligible": 72,
    "vetoed": 0
   },
   {
    "date": "2024-04-01",
-   "scored": 83,
-   "eligible": 72,
+   "scored": 84,
+   "eligible": 73,
    "vetoed": 0
   },
   {
    "date": "2024-07-01",
-   "scored": 83,
-   "eligible": 72,
+   "scored": 84,
+   "eligible": 73,
    "vetoed": 0
   },
   {
    "date": "2024-10-01",
-   "scored": 83,
-   "eligible": 72,
+   "scored": 84,
+   "eligible": 73,
    "vetoed": 0
   },
   {
    "date": "2025-01-02",
-   "scored": 83,
-   "eligible": 71,
+   "scored": 84,
+   "eligible": 72,
    "vetoed": 0
   },
   {
    "date": "2025-04-01",
-   "scored": 83,
-   "eligible": 77,
+   "scored": 84,
+   "eligible": 78,
    "vetoed": 0
   },
   {
    "date": "2025-07-01",
-   "scored": 83,
-   "eligible": 77,
+   "scored": 84,
+   "eligible": 78,
    "vetoed": 0
   },
   {
    "date": "2025-10-01",
-   "scored": 83,
-   "eligible": 77,
+   "scored": 84,
+   "eligible": 78,
    "vetoed": 0
   },
   {
    "date": "2026-01-02",
-   "scored": 83,
-   "eligible": 77,
+   "scored": 84,
+   "eligible": 78,
    "vetoed": 0
   },
   {
    "date": "2026-04-01",
-   "scored": 83,
-   "eligible": 73,
-   "vetoed": 0
-  },
-  {
-   "date": "2026-07-01",
-   "scored": 83,
+   "scored": 84,
    "eligible": 74,
    "vetoed": 0
   },
   {
+   "date": "2026-07-01",
+   "scored": 84,
+   "eligible": 75,
+   "vetoed": 0
+  },
+  {
    "date": "2026-10-01",
-   "scored": 83,
-   "eligible": 73,
+   "scored": 84,
+   "eligible": 74,
    "vetoed": 0
   }
  ],
@@ -1103,6 +1104,23 @@
    "split_factor": 1.0,
    "fx": null,
    "mcap_rep": 152372266807.8657
+  },
+  {
+   "ticker": "BAC",
+   "reports_in": "USD",
+   "first_filing": "2010-02-26",
+   "score_now": 6.1,
+   "score_no_valuation": 5.47,
+   "pe_backtest": 12.76,
+   "pe_yahoo": 11.580953,
+   "net_income": 29055000000.0,
+   "period": "FY2025",
+   "k": 0.898359471615772,
+   "price": 53.72999954223633,
+   "shares": 7680900000.0,
+   "split_factor": 1.0,
+   "fx": null,
+   "mcap_rep": 370748240678.4543
   },
   {
    "ticker": "BAX",
@@ -1417,7 +1435,7 @@
    "score_now": 5.12,
    "score_no_valuation": 5.35,
    "pe_backtest": 15.13,
-   "pe_yahoo": 17.665386,
+   "pe_yahoo": 17.941406,
    "net_income": 2768000000.0,
    "period": "FY2025",
    "k": 1.0226252061733094,
