@@ -98,6 +98,7 @@ def main() -> None:
         mkt = {k: v.iloc[:-args.demo_offset] for k, v in mkt.items()}
     close_all = mkt["Close"]
     cov = close_all[tickers].notna().sum(axis=1)
+    print("Stocks with a close, last 4 days: " + ", ".join(f"{d.date()} {int(n)}" for d, n in cov.tail(4).items()))
     as_of_ts = cov[cov >= 0.6 * len(tickers)].index[-1]  # 60%: European and US holidays differ
     as_of = as_of_ts.strftime("%Y-%m-%d")
     trim = {k: v[v.index <= as_of_ts] for k, v in mkt.items()}
