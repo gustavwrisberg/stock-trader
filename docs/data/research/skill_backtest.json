@@ -1,0 +1,1201 @@
+{
+ "generated": "2026-12-01T08:09:05.490111+00:00",
+ "period": [
+  "2012-01-03",
+  "2026-11-30"
+ ],
+ "covered": [
+  "AAPL",
+  "MSFT",
+  "GOOGL",
+  "META",
+  "ORCL",
+  "CRM",
+  "ADBE",
+  "NVDA",
+  "AVGO",
+  "TSM",
+  "ASML",
+  "AMZN",
+  "COST",
+  "WMT",
+  "NVO",
+  "LLY",
+  "JNJ",
+  "ABBV",
+  "JPM",
+  "V",
+  "MA",
+  "BRK-B",
+  "BN",
+  "SHEL",
+  "KO",
+  "PG",
+  "MCD",
+  "GE",
+  "CAT",
+  "NEE",
+  "TM",
+  "TSLA",
+  "UNP",
+  "WM",
+  "LIN",
+  "BHP",
+  "ACN",
+  "BABA",
+  "PDD",
+  "JD",
+  "BIDU",
+  "NTES",
+  "TCOM",
+  "YUMC",
+  "SONY",
+  "MUFG",
+  "SMFG",
+  "MFG",
+  "HMC",
+  "INFY",
+  "HDB",
+  "RDY",
+  "SE",
+  "CPNG",
+  "KB",
+  "CHT",
+  "RY",
+  "SHOP",
+  "CNQ",
+  "CP",
+  "NU"
+ ],
+ "not_covered_us": [
+  "XOM",
+  "IBN"
+ ],
+ "not_covered_europe": [
+  "SAP.DE",
+  "SIE.DE",
+  "ALV.DE",
+  "MUV2.DE",
+  "DTE.DE",
+  "DB1.DE",
+  "IFX.DE",
+  "MC.PA",
+  "OR.PA",
+  "SU.PA",
+  "AI.PA",
+  "AIR.PA",
+  "SAF.PA",
+  "TTE.PA",
+  "SAN.PA",
+  "EL.PA",
+  "DG.PA",
+  "BNP.PA",
+  "ITX.MC",
+  "IBE.MC",
+  "SAN.MC",
+  "ENEL.MI",
+  "ISP.MI",
+  "RACE.MI",
+  "PRX.AS",
+  "WKL.AS",
+  "HEIA.AS",
+  "INGA.AS",
+  "ABI.BR",
+  "AZN.L",
+  "HSBA.L",
+  "ULVR.L",
+  "REL.L",
+  "RIO.L",
+  "GSK.L",
+  "DGE.L",
+  "LSEG.L",
+  "BA.L",
+  "RR.L",
+  "EXPN.L",
+  "NG.L",
+  "NESN.SW",
+  "NOVN.SW",
+  "RO.SW",
+  "UBSG.SW",
+  "ZURN.SW",
+  "ABBN.SW",
+  "CFR.SW",
+  "SIKA.SW",
+  "LONN.SW"
+ ],
+ "rules": {
+  "holdings": 4,
+  "rebalance": "quarterly",
+  "keep_while_rank_within": 8,
+  "label": "Skill-scored",
+  "quality_weight": 0.5,
+  "momentum_weight": 0.5,
+  "min_composite": 5.0,
+  "weight_preset": "default"
+ },
+ "notes": "Backtest of the stock-analysis skill's score, using only the annual reports filed at each date.\n\n    python research/skill_backtest.py     # needs Yahoo Finance and SEC EDGAR (run it via Actions -> Backtest)\n\nThe question: does the skill's score add anything on top of momentum? So the live rules (4 stocks, quarterly,\nkeep while ranked in the top 8, 50% skill score + 50% momentum, skip companies scoring below 5 or vetoed by a\nred-flag gate) are compared with momentum alone on exactly the same stocks.\n\nHow the score is rebuilt at each quarterly rebalance\n- Statements: SEC EDGAR company facts (research/edgar.py). Only numbers filed on or before the rebalance day\n  are used, as first reported. Four fiscal years, like the live bot gets from Yahoo.\n- Metrics: the live code (trader/fundamentals.py); score: the skill's own score.py, unmodified.\n- Valuation: market value at the rebalance day = today's market value scaled by the price change and the\n  share-count change since (stock splits taken out), converted to the reporting currency at that day's rate.\n- Manual red flags (config/flags.json) are left out: they were written with today's knowledge.\n\nLimits\n- Only companies listed in the US file with the SEC: the European listings are not covered. Foreign companies\n  (TSM, BABA, SONY...) filed machine-readable 20-F reports only from about 2018, so before that they have no\n  score and the skill strategy cannot pick them; the fair control (\"momentum, same scored stocks\") has the same\n  restriction.\n- The universe is today's companies (survivorship bias). It flatters both strategies alike, so the difference\n  between them is the meaningful number, not the level.\n",
+ "rows": [
+  {
+   "name": "Skill score + momentum (the live rules)",
+   "capital": 10000.0,
+   "cagr_pct": 16.96,
+   "max_drawdown_pct": -37.8,
+   "volatility_pct": 26.6,
+   "sharpe": 0.72,
+   "costs_pct_per_year": 0.73,
+   "turnover_x_per_year": 0.93,
+   "cagr_2012_2018_pct": 15.97,
+   "cagr_2019_now_pct": 17.8,
+   "years": 14.9,
+   "worst_year_pct": -21.8,
+   "value_of_80k_after_10y_kr": 327846,
+   "value_of_80k_after_10y_real_kr": 263453,
+   "inflation_10y_pct": 24.4,
+   "cpi_months": [
+    "2016-11",
+    "2026-10"
+   ]
+  },
+  {
+   "name": "Momentum only, same scored stocks (fair control)",
+   "capital": 10000.0,
+   "cagr_pct": 31.29,
+   "max_drawdown_pct": -38.4,
+   "volatility_pct": 32.8,
+   "sharpe": 1.0,
+   "costs_pct_per_year": 1.12,
+   "turnover_x_per_year": 1.46,
+   "cagr_2012_2018_pct": 27.77,
+   "cagr_2019_now_pct": 34.58,
+   "years": 14.9,
+   "worst_year_pct": -8.6,
+   "value_of_80k_after_10y_kr": 1267553,
+   "value_of_80k_after_10y_real_kr": 1018591,
+   "inflation_10y_pct": 24.4,
+   "cpi_months": [
+    "2016-11",
+    "2026-10"
+   ]
+  },
+  {
+   "name": "Momentum only, all covered stocks",
+   "capital": 10000.0,
+   "cagr_pct": 31.32,
+   "max_drawdown_pct": -38.5,
+   "volatility_pct": 33.2,
+   "sharpe": 0.99,
+   "costs_pct_per_year": 1.11,
+   "turnover_x_per_year": 1.45,
+   "cagr_2012_2018_pct": 27.94,
+   "cagr_2019_now_pct": 34.41,
+   "years": 14.9,
+   "worst_year_pct": -8.5,
+   "value_of_80k_after_10y_kr": 1222695,
+   "value_of_80k_after_10y_real_kr": 982544,
+   "inflation_10y_pct": 24.4,
+   "cpi_months": [
+    "2016-11",
+    "2026-10"
+   ]
+  },
+  {
+   "name": "Skill score only (no momentum)",
+   "capital": 10000.0,
+   "cagr_pct": 17.07,
+   "max_drawdown_pct": -35.4,
+   "volatility_pct": 23.6,
+   "sharpe": 0.79,
+   "costs_pct_per_year": 0.47,
+   "turnover_x_per_year": 0.59,
+   "cagr_2012_2018_pct": 18.16,
+   "cagr_2019_now_pct": 16.27,
+   "years": 14.9,
+   "worst_year_pct": -28.5,
+   "value_of_80k_after_10y_kr": 298085,
+   "value_of_80k_after_10y_real_kr": 239538,
+   "inflation_10y_pct": 24.4,
+   "cpi_months": [
+    "2016-11",
+    "2026-10"
+   ]
+  },
+  {
+   "name": "Same 61 stocks, equal weight, held",
+   "capital": 10000.0,
+   "cagr_pct": 21.67,
+   "max_drawdown_pct": -49.0,
+   "volatility_pct": 26.3,
+   "sharpe": 0.88,
+   "costs_pct_per_year": 0.05,
+   "turnover_x_per_year": 0.03,
+   "cagr_2012_2018_pct": 12.55,
+   "cagr_2019_now_pct": 30.42,
+   "years": 14.9,
+   "worst_year_pct": -43.3,
+   "value_of_80k_after_10y_kr": 788540,
+   "value_of_80k_after_10y_real_kr": 633662,
+   "inflation_10y_pct": 24.4,
+   "cpi_months": [
+    "2016-11",
+    "2026-10"
+   ]
+  },
+  {
+   "name": "Skill score + momentum (the live rules)",
+   "capital": 100000.0,
+   "cagr_pct": 17.26,
+   "max_drawdown_pct": -38.3,
+   "volatility_pct": 27.2,
+   "sharpe": 0.72,
+   "costs_pct_per_year": 0.71,
+   "turnover_x_per_year": 0.94,
+   "cagr_2012_2018_pct": 16.46,
+   "cagr_2019_now_pct": 17.93,
+   "years": 14.9,
+   "worst_year_pct": -22.6,
+   "value_of_80k_after_10y_kr": 329307,
+   "value_of_80k_after_10y_real_kr": 264627,
+   "inflation_10y_pct": 24.4,
+   "cpi_months": [
+    "2016-11",
+    "2026-10"
+   ]
+  },
+  {
+   "name": "Momentum only, same scored stocks (fair control)",
+   "capital": 100000.0,
+   "cagr_pct": 31.22,
+   "max_drawdown_pct": -39.8,
+   "volatility_pct": 33.2,
+   "sharpe": 0.99,
+   "costs_pct_per_year": 1.11,
+   "turnover_x_per_year": 1.46,
+   "cagr_2012_2018_pct": 27.1,
+   "cagr_2019_now_pct": 34.86,
+   "years": 14.9,
+   "worst_year_pct": -9.0,
+   "value_of_80k_after_10y_kr": 1221865,
+   "value_of_80k_after_10y_real_kr": 981877,
+   "inflation_10y_pct": 24.4,
+   "cpi_months": [
+    "2016-11",
+    "2026-10"
+   ]
+  },
+  {
+   "name": "Momentum only, all covered stocks",
+   "capital": 100000.0,
+   "cagr_pct": 31.36,
+   "max_drawdown_pct": -38.5,
+   "volatility_pct": 33.3,
+   "sharpe": 0.99,
+   "costs_pct_per_year": 1.11,
+   "turnover_x_per_year": 1.46,
+   "cagr_2012_2018_pct": 28.0,
+   "cagr_2019_now_pct": 34.48,
+   "years": 14.9,
+   "worst_year_pct": -9.0,
+   "value_of_80k_after_10y_kr": 1221983,
+   "value_of_80k_after_10y_real_kr": 981972,
+   "inflation_10y_pct": 24.4,
+   "cpi_months": [
+    "2016-11",
+    "2026-10"
+   ]
+  },
+  {
+   "name": "Skill score only (no momentum)",
+   "capital": 100000.0,
+   "cagr_pct": 17.73,
+   "max_drawdown_pct": -34.7,
+   "volatility_pct": 24.3,
+   "sharpe": 0.79,
+   "costs_pct_per_year": 0.46,
+   "turnover_x_per_year": 0.6,
+   "cagr_2012_2018_pct": 18.29,
+   "cagr_2019_now_pct": 17.4,
+   "years": 14.9,
+   "worst_year_pct": -27.8,
+   "value_of_80k_after_10y_kr": 316534,
+   "value_of_80k_after_10y_real_kr": 254363,
+   "inflation_10y_pct": 24.4,
+   "cpi_months": [
+    "2016-11",
+    "2026-10"
+   ]
+  },
+  {
+   "name": "Same 61 stocks, equal weight, held",
+   "capital": 100000.0,
+   "cagr_pct": 20.57,
+   "max_drawdown_pct": -33.1,
+   "volatility_pct": 22.4,
+   "sharpe": 0.95,
+   "costs_pct_per_year": 0.02,
+   "turnover_x_per_year": 0.02,
+   "cagr_2012_2018_pct": 16.31,
+   "cagr_2019_now_pct": 24.54,
+   "years": 14.9,
+   "worst_year_pct": -28.5,
+   "value_of_80k_after_10y_kr": 550211,
+   "value_of_80k_after_10y_real_kr": 442143,
+   "inflation_10y_pct": 24.4,
+   "cpi_months": [
+    "2016-11",
+    "2026-10"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "date": "2012-01-03",
+   "scored": 36,
+   "eligible": 29,
+   "vetoed": 0
+  },
+  {
+   "date": "2012-04-02",
+   "scored": 37,
+   "eligible": 30,
+   "vetoed": 0
+  },
+  {
+   "date": "2012-07-02",
+   "scored": 37,
+   "eligible": 30,
+   "vetoed": 0
+  },
+  {
+   "date": "2012-10-01",
+   "scored": 37,
+   "eligible": 31,
+   "vetoed": 0
+  },
+  {
+   "date": "2013-01-02",
+   "scored": 37,
+   "eligible": 31,
+   "vetoed": 0
+  },
+  {
+   "date": "2013-04-01",
+   "scored": 38,
+   "eligible": 31,
+   "vetoed": 0
+  },
+  {
+   "date": "2013-07-01",
+   "scored": 38,
+   "eligible": 32,
+   "vetoed": 0
+  },
+  {
+   "date": "2013-10-01",
+   "scored": 38,
+   "eligible": 33,
+   "vetoed": 0
+  },
+  {
+   "date": "2014-01-02",
+   "scored": 38,
+   "eligible": 33,
+   "vetoed": 0
+  },
+  {
+   "date": "2014-04-01",
+   "scored": 39,
+   "eligible": 34,
+   "vetoed": 0
+  },
+  {
+   "date": "2014-07-01",
+   "scored": 39,
+   "eligible": 32,
+   "vetoed": 0
+  },
+  {
+   "date": "2014-10-01",
+   "scored": 39,
+   "eligible": 34,
+   "vetoed": 0
+  },
+  {
+   "date": "2015-01-02",
+   "scored": 39,
+   "eligible": 32,
+   "vetoed": 0
+  },
+  {
+   "date": "2015-04-01",
+   "scored": 39,
+   "eligible": 35,
+   "vetoed": 0
+  },
+  {
+   "date": "2015-07-01",
+   "scored": 41,
+   "eligible": 35,
+   "vetoed": 0
+  },
+  {
+   "date": "2015-10-01",
+   "scored": 41,
+   "eligible": 36,
+   "vetoed": 0
+  },
+  {
+   "date": "2016-01-04",
+   "scored": 41,
+   "eligible": 36,
+   "vetoed": 0
+  },
+  {
+   "date": "2016-04-01",
+   "scored": 43,
+   "eligible": 38,
+   "vetoed": 0
+  },
+  {
+   "date": "2016-07-01",
+   "scored": 43,
+   "eligible": 38,
+   "vetoed": 0
+  },
+  {
+   "date": "2016-10-03",
+   "scored": 43,
+   "eligible": 38,
+   "vetoed": 0
+  },
+  {
+   "date": "2017-01-03",
+   "scored": 43,
+   "eligible": 38,
+   "vetoed": 0
+  },
+  {
+   "date": "2017-04-03",
+   "scored": 44,
+   "eligible": 37,
+   "vetoed": 0
+  },
+  {
+   "date": "2017-07-03",
+   "scored": 44,
+   "eligible": 36,
+   "vetoed": 0
+  },
+  {
+   "date": "2017-10-02",
+   "scored": 44,
+   "eligible": 35,
+   "vetoed": 0
+  },
+  {
+   "date": "2018-01-02",
+   "scored": 44,
+   "eligible": 36,
+   "vetoed": 0
+  },
+  {
+   "date": "2018-04-02",
+   "scored": 46,
+   "eligible": 39,
+   "vetoed": 0
+  },
+  {
+   "date": "2018-07-02",
+   "scored": 51,
+   "eligible": 44,
+   "vetoed": 0
+  },
+  {
+   "date": "2018-10-01",
+   "scored": 54,
+   "eligible": 49,
+   "vetoed": 0
+  },
+  {
+   "date": "2019-01-02",
+   "scored": 56,
+   "eligible": 51,
+   "vetoed": 0
+  },
+  {
+   "date": "2019-04-01",
+   "scored": 57,
+   "eligible": 50,
+   "vetoed": 0
+  },
+  {
+   "date": "2019-07-01",
+   "scored": 58,
+   "eligible": 51,
+   "vetoed": 0
+  },
+  {
+   "date": "2019-10-01",
+   "scored": 58,
+   "eligible": 49,
+   "vetoed": 0
+  },
+  {
+   "date": "2020-01-02",
+   "scored": 58,
+   "eligible": 49,
+   "vetoed": 0
+  },
+  {
+   "date": "2020-04-01",
+   "scored": 58,
+   "eligible": 49,
+   "vetoed": 0
+  },
+  {
+   "date": "2020-07-01",
+   "scored": 58,
+   "eligible": 48,
+   "vetoed": 0
+  },
+  {
+   "date": "2020-10-01",
+   "scored": 58,
+   "eligible": 48,
+   "vetoed": 0
+  },
+  {
+   "date": "2021-01-04",
+   "scored": 58,
+   "eligible": 47,
+   "vetoed": 0
+  },
+  {
+   "date": "2021-04-01",
+   "scored": 58,
+   "eligible": 45,
+   "vetoed": 0
+  },
+  {
+   "date": "2021-07-01",
+   "scored": 58,
+   "eligible": 47,
+   "vetoed": 0
+  },
+  {
+   "date": "2021-10-01",
+   "scored": 58,
+   "eligible": 50,
+   "vetoed": 0
+  },
+  {
+   "date": "2022-01-03",
+   "scored": 58,
+   "eligible": 51,
+   "vetoed": 0
+  },
+  {
+   "date": "2022-04-01",
+   "scored": 60,
+   "eligible": 52,
+   "vetoed": 0
+  },
+  {
+   "date": "2022-07-01",
+   "scored": 61,
+   "eligible": 51,
+   "vetoed": 0
+  },
+  {
+   "date": "2022-10-03",
+   "scored": 61,
+   "eligible": 50,
+   "vetoed": 0
+  },
+  {
+   "date": "2023-01-03",
+   "scored": 61,
+   "eligible": 51,
+   "vetoed": 0
+  },
+  {
+   "date": "2023-04-03",
+   "scored": 61,
+   "eligible": 51,
+   "vetoed": 0
+  },
+  {
+   "date": "2023-07-03",
+   "scored": 61,
+   "eligible": 51,
+   "vetoed": 0
+  },
+  {
+   "date": "2023-10-02",
+   "scored": 61,
+   "eligible": 50,
+   "vetoed": 0
+  },
+  {
+   "date": "2024-01-02",
+   "scored": 61,
+   "eligible": 49,
+   "vetoed": 0
+  },
+  {
+   "date": "2024-04-01",
+   "scored": 61,
+   "eligible": 53,
+   "vetoed": 0
+  },
+  {
+   "date": "2024-07-01",
+   "scored": 61,
+   "eligible": 57,
+   "vetoed": 0
+  },
+  {
+   "date": "2024-10-01",
+   "scored": 61,
+   "eligible": 58,
+   "vetoed": 0
+  },
+  {
+   "date": "2025-01-02",
+   "scored": 61,
+   "eligible": 56,
+   "vetoed": 0
+  },
+  {
+   "date": "2025-04-01",
+   "scored": 61,
+   "eligible": 57,
+   "vetoed": 0
+  },
+  {
+   "date": "2025-07-01",
+   "scored": 61,
+   "eligible": 56,
+   "vetoed": 0
+  },
+  {
+   "date": "2025-10-01",
+   "scored": 61,
+   "eligible": 54,
+   "vetoed": 0
+  },
+  {
+   "date": "2026-01-02",
+   "scored": 61,
+   "eligible": 55,
+   "vetoed": 0
+  },
+  {
+   "date": "2026-04-01",
+   "scored": 61,
+   "eligible": 54,
+   "vetoed": 0
+  },
+  {
+   "date": "2026-07-01",
+   "scored": 61,
+   "eligible": 55,
+   "vetoed": 0
+  },
+  {
+   "date": "2026-10-01",
+   "scored": 61,
+   "eligible": 56,
+   "vetoed": 0
+  }
+ ],
+ "checks": [
+  {
+   "ticker": "AAPL",
+   "reports_in": "USD",
+   "first_filing": "2009-10-27",
+   "score_now": 7.6,
+   "pe_backtest": 43.68,
+   "pe_yahoo": 38.901096
+  },
+  {
+   "ticker": "MSFT",
+   "reports_in": "USD",
+   "first_filing": "2010-07-30",
+   "score_now": 8.27,
+   "pe_backtest": 28.47,
+   "pe_yahoo": 25.427977
+  },
+  {
+   "ticker": "GOOGL",
+   "reports_in": "USD",
+   "first_filing": "2016-02-11",
+   "score_now": 8.24,
+   "pe_backtest": 31.46,
+   "pe_yahoo": 15.413055
+  },
+  {
+   "ticker": "META",
+   "reports_in": "USD",
+   "first_filing": "2013-02-01",
+   "score_now": 8.79,
+   "pe_backtest": 30.69,
+   "pe_yahoo": 20.899702
+  },
+  {
+   "ticker": "ORCL",
+   "reports_in": "USD",
+   "first_filing": "2010-07-01",
+   "score_now": 6.67,
+   "pe_backtest": 25.35,
+   "pe_yahoo": 17.310345
+  },
+  {
+   "ticker": "CRM",
+   "reports_in": "USD",
+   "first_filing": "2010-03-11",
+   "score_now": 7.75,
+   "pe_backtest": 26.12,
+   "pe_yahoo": 17.709057
+  },
+  {
+   "ticker": "ADBE",
+   "reports_in": "USD",
+   "first_filing": "2010-01-22",
+   "score_now": 9.35,
+   "pe_backtest": 13.17,
+   "pe_yahoo": 12.642657
+  },
+  {
+   "ticker": "NVDA",
+   "reports_in": "USD",
+   "first_filing": "2010-03-18",
+   "score_now": 7.96,
+   "pe_backtest": 46.43,
+   "pe_yahoo": 16.617647
+  },
+  {
+   "ticker": "AVGO",
+   "reports_in": "USD",
+   "first_filing": "2018-12-21",
+   "score_now": 6.96,
+   "pe_backtest": 70.93,
+   "pe_yahoo": 41.41762
+  },
+  {
+   "ticker": "TSM",
+   "reports_in": "TWD",
+   "first_filing": "2018-04-19",
+   "score_now": 8.19,
+   "pe_backtest": 65.52,
+   "pe_yahoo": 23.679195
+  },
+  {
+   "ticker": "ASML",
+   "reports_in": "EUR",
+   "first_filing": "2010-02-26",
+   "score_now": 8.01,
+   "pe_backtest": 64.04,
+   "pe_yahoo": 31.829021
+  },
+  {
+   "ticker": "AMZN",
+   "reports_in": "USD",
+   "first_filing": "2010-01-29",
+   "score_now": 7.03,
+   "pe_backtest": 34.56,
+   "pe_yahoo": 20.916733
+  },
+  {
+   "ticker": "COST",
+   "reports_in": "USD",
+   "first_filing": "2010-10-18",
+   "score_now": 7.08,
+   "pe_backtest": 50.1,
+   "pe_yahoo": 52.010113
+  },
+  {
+   "ticker": "WMT",
+   "reports_in": "USD",
+   "first_filing": "2010-03-30",
+   "score_now": 7.18,
+   "pe_backtest": 37.9,
+   "pe_yahoo": 47.11232
+  },
+  {
+   "ticker": "NVO",
+   "reports_in": "DKK",
+   "first_filing": "2022-02-02",
+   "score_now": 9.42,
+   "pe_backtest": 10.62,
+   "pe_yahoo": 10.388888
+  },
+  {
+   "ticker": "LLY",
+   "reports_in": "USD",
+   "first_filing": "2010-02-22",
+   "score_now": 7.95,
+   "pe_backtest": 49.62,
+   "pe_yahoo": 45.255436
+  },
+  {
+   "ticker": "JNJ",
+   "reports_in": "USD",
+   "first_filing": "2010-03-01",
+   "score_now": 7.77,
+   "pe_backtest": 23.23,
+   "pe_yahoo": 41.11684
+  },
+  {
+   "ticker": "ABBV",
+   "reports_in": "USD",
+   "first_filing": "2014-02-21",
+   "score_now": 5.61,
+   "pe_backtest": 109.76,
+   "pe_yahoo": 50.01718
+  },
+  {
+   "ticker": "JPM",
+   "reports_in": "USD",
+   "first_filing": "2010-02-24",
+   "score_now": 6.87,
+   "pe_backtest": 15.89,
+   "pe_yahoo": 13.519714
+  },
+  {
+   "ticker": "V",
+   "reports_in": "USD",
+   "first_filing": "2009-11-20",
+   "score_now": 8.17,
+   "pe_backtest": null,
+   "pe_yahoo": 34.801136
+  },
+  {
+   "ticker": "MA",
+   "reports_in": "USD",
+   "first_filing": "2010-02-18",
+   "score_now": 8.73,
+   "pe_backtest": 32.01,
+   "pe_yahoo": 34.73417
+  },
+  {
+   "ticker": "BRK-B",
+   "reports_in": "USD",
+   "first_filing": "2010-03-01",
+   "score_now": 4.0,
+   "pe_backtest": 15.88,
+   "pe_yahoo": 16.06829
+  },
+  {
+   "ticker": "BN",
+   "reports_in": "USD",
+   "first_filing": "2018-04-19",
+   "score_now": 1.6,
+   "pe_backtest": 62.23,
+   "pe_yahoo": 40.54369
+  },
+  {
+   "ticker": "SHEL",
+   "reports_in": "USD",
+   "first_filing": "2018-03-15",
+   "score_now": 6.37,
+   "pe_backtest": 15.1,
+   "pe_yahoo": 8.315972
+  },
+  {
+   "ticker": "KO",
+   "reports_in": "USD",
+   "first_filing": "2010-02-26",
+   "score_now": 6.71,
+   "pe_backtest": 28.26,
+   "pe_yahoo": 28.300884
+  },
+  {
+   "ticker": "PG",
+   "reports_in": "USD",
+   "first_filing": "2010-08-13",
+   "score_now": 7.62,
+   "pe_backtest": 21.18,
+   "pe_yahoo": 26.087482
+  },
+  {
+   "ticker": "MCD",
+   "reports_in": "USD",
+   "first_filing": "2010-02-26",
+   "score_now": 7.27,
+   "pe_backtest": 19.11,
+   "pe_yahoo": 22.0269
+  },
+  {
+   "ticker": "GE",
+   "reports_in": "USD",
+   "first_filing": "2010-02-19",
+   "score_now": 7.66,
+   "pe_backtest": 37.09,
+   "pe_yahoo": 37.908573
+  },
+  {
+   "ticker": "CAT",
+   "reports_in": "USD",
+   "first_filing": "2010-02-19",
+   "score_now": 7.43,
+   "pe_backtest": 42.56,
+   "pe_yahoo": 22.45997
+  },
+  {
+   "ticker": "NEE",
+   "reports_in": "USD",
+   "first_filing": "2010-02-26",
+   "score_now": 4.92,
+   "pe_backtest": 23.43,
+   "pe_yahoo": 15.315315
+  },
+  {
+   "ticker": "TM",
+   "reports_in": "JPY",
+   "first_filing": "2010-07-22",
+   "score_now": 7.14,
+   "pe_backtest": 7.11,
+   "pe_yahoo": 9.690378
+  },
+  {
+   "ticker": "TSLA",
+   "reports_in": "USD",
+   "first_filing": "2012-02-27",
+   "score_now": 5.31,
+   "pe_backtest": 368.93,
+   "pe_yahoo": 454.64835
+  },
+  {
+   "ticker": "UNP",
+   "reports_in": "USD",
+   "first_filing": "2010-02-05",
+   "score_now": 7.36,
+   "pe_backtest": 22.68,
+   "pe_yahoo": 23.327614
+  },
+  {
+   "ticker": "WM",
+   "reports_in": "USD",
+   "first_filing": "2010-02-16",
+   "score_now": 7.02,
+   "pe_backtest": 29.65,
+   "pe_yahoo": 32.165356
+  },
+  {
+   "ticker": "LIN",
+   "reports_in": "USD",
+   "first_filing": "2018-03-23",
+   "score_now": 7.2,
+   "pe_backtest": 31.24,
+   "pe_yahoo": 34.685417
+  },
+  {
+   "ticker": "BHP",
+   "reports_in": "USD",
+   "first_filing": "2018-09-18",
+   "score_now": 7.98,
+   "pe_backtest": 23.85,
+   "pe_yahoo": 18.21642
+  },
+  {
+   "ticker": "ACN",
+   "reports_in": "USD",
+   "first_filing": "2010-10-26",
+   "score_now": 7.75,
+   "pe_backtest": 16.73,
+   "pe_yahoo": 17.47434
+  },
+  {
+   "ticker": "BABA",
+   "reports_in": "CNY",
+   "first_filing": "2015-06-25",
+   "score_now": 6.94,
+   "pe_backtest": 16.92,
+   "pe_yahoo": 13.080237
+  },
+  {
+   "ticker": "PDD",
+   "reports_in": "CNY",
+   "first_filing": "2019-04-24",
+   "score_now": 8.38,
+   "pe_backtest": 7.46,
+   "pe_yahoo": 9.719956
+  },
+  {
+   "ticker": "JD",
+   "reports_in": "CNY",
+   "first_filing": "2015-04-17",
+   "score_now": 6.44,
+   "pe_backtest": 12.16,
+   "pe_yahoo": 15.739645
+  },
+  {
+   "ticker": "BIDU",
+   "reports_in": "CNY",
+   "first_filing": "2010-03-26",
+   "score_now": 2.75,
+   "pe_backtest": 41.84,
+   "pe_yahoo": 20.105919
+  },
+  {
+   "ticker": "NTES",
+   "reports_in": "CNY",
+   "first_filing": "2011-06-22",
+   "score_now": 8.15,
+   "pe_backtest": 15.34,
+   "pe_yahoo": 14.368708
+  },
+  {
+   "ticker": "TCOM",
+   "reports_in": "CNY",
+   "first_filing": "2011-03-31",
+   "score_now": 8.28,
+   "pe_backtest": 4.91,
+   "pe_yahoo": 8.314516
+  },
+  {
+   "ticker": "YUMC",
+   "reports_in": "USD",
+   "first_filing": "2017-03-08",
+   "score_now": 7.78,
+   "pe_backtest": 14.76,
+   "pe_yahoo": 17.979166
+  },
+  {
+   "ticker": "SONY",
+   "reports_in": "JPY",
+   "first_filing": "2010-06-28",
+   "score_now": 5.46,
+   "pe_backtest": 18.9,
+   "pe_yahoo": 20.75373
+  },
+  {
+   "ticker": "MUFG",
+   "reports_in": "JPY",
+   "first_filing": "2010-08-16",
+   "score_now": 5.18,
+   "pe_backtest": 23.2,
+   "pe_yahoo": 12.96129
+  },
+  {
+   "ticker": "SMFG",
+   "reports_in": "JPY",
+   "first_filing": "2018-06-28",
+   "score_now": 1.93,
+   "pe_backtest": 52.63,
+   "pe_yahoo": 14.036364
+  },
+  {
+   "ticker": "MFG",
+   "reports_in": "JPY",
+   "first_filing": "2010-08-25",
+   "score_now": 5.46,
+   "pe_backtest": 17.67,
+   "pe_yahoo": 12.325
+  },
+  {
+   "ticker": "HMC",
+   "reports_in": "JPY",
+   "first_filing": "2010-06-24",
+   "score_now": 6.51,
+   "pe_backtest": 7.73,
+   "pe_yahoo": null
+  },
+  {
+   "ticker": "INFY",
+   "reports_in": "USD",
+   "first_filing": "2018-07-19",
+   "score_now": 7.88,
+   "pe_backtest": 14.56,
+   "pe_yahoo": 15.987654
+  },
+  {
+   "ticker": "HDB",
+   "reports_in": "INR",
+   "first_filing": "2010-09-30",
+   "score_now": 6.22,
+   "pe_backtest": 16.82,
+   "pe_yahoo": 18.548388
+  },
+  {
+   "ticker": "RDY",
+   "reports_in": "INR",
+   "first_filing": "2018-07-12",
+   "score_now": 5.82,
+   "pe_backtest": 17.33,
+   "pe_yahoo": 41.47222
+  },
+  {
+   "ticker": "SE",
+   "reports_in": "USD",
+   "first_filing": "2018-04-11",
+   "score_now": 8.09,
+   "pe_backtest": 36.97,
+   "pe_yahoo": 24.50871
+  },
+  {
+   "ticker": "CPNG",
+   "reports_in": "USD",
+   "first_filing": "2022-03-03",
+   "score_now": 5.75,
+   "pe_backtest": 118.91,
+   "pe_yahoo": null
+  },
+  {
+   "ticker": "KB",
+   "reports_in": "KRW",
+   "first_filing": "2010-07-21",
+   "score_now": 6.27,
+   "pe_backtest": 11.32,
+   "pe_yahoo": 9.34346
+  },
+  {
+   "ticker": "CHT",
+   "reports_in": "TWD",
+   "first_filing": "2018-04-27",
+   "score_now": 7.57,
+   "pe_backtest": 30.28,
+   "pe_yahoo": 28.971264
+  },
+  {
+   "ticker": "RY",
+   "reports_in": "CAD",
+   "first_filing": "2018-11-28",
+   "score_now": 6.24,
+   "pe_backtest": 18.91,
+   "pe_yahoo": 16.416084
+  },
+  {
+   "ticker": "SHOP",
+   "reports_in": "USD",
+   "first_filing": "2016-02-17",
+   "score_now": 6.25,
+   "pe_backtest": 155.81,
+   "pe_yahoo": 83.96319
+  },
+  {
+   "ticker": "CNQ",
+   "reports_in": "CAD",
+   "first_filing": "2018-03-22",
+   "score_now": 7.27,
+   "pe_backtest": 12.8,
+   "pe_yahoo": 9.462626
+  },
+  {
+   "ticker": "CP",
+   "reports_in": "CAD",
+   "first_filing": "2011-04-04",
+   "score_now": 6.2,
+   "pe_backtest": 25.25,
+   "pe_yahoo": 29.865385
+  },
+  {
+   "ticker": "NU",
+   "reports_in": "USD",
+   "first_filing": "2022-04-21",
+   "score_now": 5.56,
+   "pe_backtest": 32.61,
+   "pe_yahoo": 16.2125
+  }
+ ]
+}
