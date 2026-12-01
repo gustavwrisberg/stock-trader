@@ -87,7 +87,7 @@ def main() -> None:
     state_dir.mkdir(parents=True, exist_ok=True)
 
     # ── 1. Market data ────────────────────────────────────────────────────────
-    ccy = {t: markets.currency(t) for t in tickers}
+    ccy = {t: markets.currency(t, universe["tickers"][t]) for t in tickers}
     ccy.update({"SPY": "USD", etf: broker["etf"]["currency"]})
     country = {t: markets.country(t, universe["tickers"][t]) for t in tickers}
     fx_syms = markets.fx_symbols(set(ccy.values()) | {"USD", "EUR"})

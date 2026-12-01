@@ -39,7 +39,7 @@ def load(extra=()):
 
     uni = json.loads((ROOT / "config/universe.json").read_text())
     tickers = list(uni["tickers"])
-    ccy = {t: markets.currency(t) for t in tickers}
+    ccy = {t: markets.currency(t, uni["tickers"][t]) for t in tickers}
     fx_syms = markets.fx_symbols(set(ccy.values()) | {"USD"})
     raw = yf.download(tickers + ["SPY", *fx_syms, *extra], start=START, auto_adjust=True, progress=False, threads=True)
     close, opn = raw["Close"], raw["Open"]

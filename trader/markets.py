@@ -34,7 +34,10 @@ def _split(ticker: str) -> Tuple[str, Optional[str]]:
     return ticker, None
 
 
-def currency(ticker: str) -> str:
+def currency(ticker: str, meta: Optional[dict] = None) -> str:
+    """Trading currency. A universe entry can override it with "currency" (some London lines trade in USD)."""
+    if meta and meta.get("currency"):
+        return meta["currency"]
     base, suf = _split(ticker)
     return SUFFIX[suf][0] if suf else "USD"
 

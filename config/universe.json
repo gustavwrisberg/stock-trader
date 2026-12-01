@@ -319,13 +319,13 @@
    "name": "Rolls-Royce",
    "sector": "infra-capitalgoods"
   },
-  "CPG.L": {
-   "name": "Compass Group",
-   "sector": "people-businesses"
-  },
   "EXPN.L": {
    "name": "Experian",
    "sector": "generic"
+  },
+  "NG.L": {
+   "name": "National Grid",
+   "sector": "utilities-power"
   },
   "NESN.SW": {
    "name": "Nestlé",
