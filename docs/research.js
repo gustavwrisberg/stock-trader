@@ -63,14 +63,14 @@
   const hideTip = () => { tip.hidden = true; };
 
   const load = (name) => fetch(`data/research/${name}.json?v=${Date.now()}`).then((r) => r.ok ? r.json() : null).catch(() => null);
-  Promise.all(["backtest_results", "decision", "plan_lsb", "horizon", "timing", "house_5y", "skill_backtest"].map(load)).then(([bt, dec, plan, hor, tim, house, skl]) => {
+  Promise.all(["backtest_results", "decision", "plan_lsb", "horizon", "timing", "house_5y", "skill_backtest", "skill_backtest_2011"].map(load)).then(([bt, dec, plan, hor, tim, house, skl, skl11]) => {
     if (bt) rules(bt, dec);
-    if (skl) skillTest(skl);
+    if (skl || skl11) skillTest(skl, skl11);
     if (plan) planLsb(plan);
     if (hor) horizon(hor);
     if (tim) timing(tim);
     if (house) loan(house);
-    notes({ "Strategy rules": bt && bt.caveats, "Skill score": skl && skl.notes, "Example plan": plan && plan.notes, "Saving vs investing": hor && hor.notes,
+    notes({ "Strategy rules": bt && bt.caveats, "Skill score": skl && skl.notes, "Skill score, 2011 stock list": skl11 && skl11.notes, "Example plan": plan && plan.notes, "Saving vs investing": hor && hor.notes,
       "When to start": tim && tim.notes, "Paying down a loan": house && house.notes });
     if (bt) $("#gen").textContent = `Strategy backtest run ${new Date(bt.generated).toLocaleDateString("en-GB", { dateStyle: "medium" })}.`;
   });
@@ -161,26 +161,34 @@
   }
 
   // ── Skill score, point in time ────────────────────────────────────────────
-  function skillTest(d) {
+  function skillTest(today, y2011) {
     $("#skill").hidden = false;
     const live = (r) => r.name.startsWith("Skill score + momentum");
     const fair = (r) => r.name.startsWith("Momentum only, same scored");
-    const cov = d.coverage || [];
-    const first = cov.find((c) => c.date >= d.period[0]) || cov[0], last = cov[cov.length - 1];
-    $("#skill-sub").textContent = `${d.covered.length} US-listed stocks, ${fmtDate(d.period[0])} to ${fmtDate(d.period[1])}, after Saxo fees and tax. ` +
-      (first && last ? `${first.scored} of them had annual reports to score in ${first.date.slice(0, 4)}, ${last.scored} by ${last.date.slice(0, 4)}.` : "");
-    let cap = 10000;
+    let d = y2011 || today, cap = 10000;
+    const lists = [];
+    if (y2011) lists.push({ label: "The 2011 list, losers included", value: y2011 });
+    if (today) lists.push({ label: "Today's stock list", value: today });
+    seg($("#skill-list"), lists, (v) => { d = v; draw(); });
     seg($("#skill-cap"), [{ label: "10,000 kr", value: 10000 }, { label: "100,000 kr", value: 100000 }], (v) => { cap = v; draw(); });
     function draw() {
+      const cov = d.coverage || [];
+      const first = cov.find((c) => c.date >= d.period[0]) || cov[0], last = cov[cov.length - 1];
+      const what = d === y2011
+        ? `The 100 largest US companies at the end of 2011 (the S&P 100), as an investor could have picked them then, winners and losers alike: ${d.covered.length} of them with price history.`
+        : `${d.covered.length} US-listed stocks from today's list.`;
+      $("#skill-sub").textContent = `${what} ${fmtDate(d.period[0])} to ${fmtDate(d.period[1])}, after Saxo fees and tax. ` +
+        (first && last ? `${first.scored} had annual reports to score in ${first.date.slice(0, 4)}, ${last.scored} by ${last.date.slice(0, 4)}.` : "");
+      const ex = Object.entries(d.excluded || {});
+      $("#skill-excluded").hidden = !ex.length;
+      $("#skill-excluded").textContent = ex.length ? `Left out because their price history is gone: ${ex.map(([, v]) => v).join("; ")}.` : "";
       const rows = d.rows.filter((r) => r.capital === cap);
       const a = rows.find(live), b = rows.find(fair);
       if (a && b) {
         const diff = a.cagr_pct - b.cagr_pct;
         $("#skill-verdict").textContent = Math.abs(diff) < 1
           ? `Adding the skill's score changed little: ${pct(a.cagr_pct)} a year against ${pct(b.cagr_pct)} for momentum alone on the same stocks.`
-          : diff > 0
-            ? `Adding the skill's score helped: ${pct(a.cagr_pct)} a year against ${pct(b.cagr_pct)} for momentum alone on the same stocks, with a worst drop of ${pct(a.max_drawdown_pct, 0)} against ${pct(b.max_drawdown_pct, 0)}.`
-            : `Adding the skill's score cost return: ${pct(a.cagr_pct)} a year against ${pct(b.cagr_pct)} for momentum alone on the same stocks, with a worst drop of ${pct(a.max_drawdown_pct, 0)} against ${pct(b.max_drawdown_pct, 0)}.`;
+          : `Adding the skill's score ${diff > 0 ? "helped" : "cost return"}: ${pct(a.cagr_pct)} a year against ${pct(b.cagr_pct)} for momentum alone on the same stocks, with a worst drop of ${pct(a.max_drawdown_pct, 0)} against ${pct(b.max_drawdown_pct, 0)}.`;
       }
       table($("#skill-table"), [
         { label: "Strategy", get: (r) => r.name },

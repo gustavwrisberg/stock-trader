@@ -121,25 +121,55 @@ def valuation(frames, sector, mcap, period):
     return out
 
 
-def main():
+def load_usd(tickers):
+    """Total-return prices for US-listed stocks plus SPY, and USD/DKK. A stock that stopped trading keeps its
+    last price (its holders are treated as cashed out at that price)."""
+    import yfinance as yf
+    from trader.data import clean_prices
+
+    raw = yf.download(list(tickers) + ["SPY", "DKK=X"], start="2011-01-01", auto_adjust=True, progress=False, threads=True)
+    close, opn = raw["Close"], raw["Open"]
+    for df in (close, opn):
+        df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
+    close, opn = clean_prices(close, opn, {**{t: "USD" for t in close.columns}, "DKK=X": "FX"})
+    fx = close.pop("DKK=X").ffill()
+    opn = opn.drop(columns=["DKK=X"])
+    keep = close["SPY"].notna()
+    have = [t for t in tickers if t in close.columns and close[t].notna().sum() > 300]
+    return close[keep].ffill(), opn[keep], fx.reindex(close.index[keep]).ffill().bfill(), have
+
+
+def main(universe_file: str = None, out_name: str = "skill_backtest"):
+    """universe_file: a research/universe_*.json list to test instead of the live stock list."""
     import yfinance as yf
 
-    uni = json.loads((ROOT / "config/universe.json").read_text())["tickers"]
     cfg = json.loads((ROOT / "config/strategy.json").read_text())
     sk = cfg["skill_strategy"]
     cm = CostModel.from_config(json.loads((ROOT / "config/broker.json").read_text()))
 
-    close, opn, fx, all_tickers = load()
+    no_prices, excluded = [], {}
+    if universe_file:
+        spec = json.loads((OUT / universe_file).read_text())
+        uni = {v["yahoo"]: {"name": v["name"], "sector": v["sector"], "was": k} for k, v in spec["tickers"].items()}
+        excluded = dict(spec.get("excluded", {}))
+        close, opn, fx, all_tickers = load_usd(list(uni))
+        no_prices = [t for t in uni if t not in all_tickers]
+        for t in no_prices:
+            excluded[uni[t]["was"]] = f"{uni[t]['name']}: no price history on Yahoo any more"
+    else:
+        uni = json.loads((ROOT / "config/universe.json").read_text())["tickers"]
+        close, opn, fx, all_tickers = load()
     us_listed = [t for t in all_tickers if "." not in t]
     companies, missing = {}, []
     for t in us_listed:
         co = edgar.Company.load(t, uni[t]["name"])
         if co is None or not co.first_filed:
+            print(f"  {t}: {'no SEC ID found' if co is None else 'no annual figures in EDGAR'}")
             missing.append(t)
         else:
             companies[t] = co
     tickers = [t for t in all_tickers if t in companies and t in close.columns]
-    print(f"EDGAR: {len(tickers)} of {len(all_tickers)} stocks covered; not on EDGAR: {missing}")
+    print(f"EDGAR: {len(tickers)} of {len(all_tickers)} stocks covered; not on EDGAR: {missing}; no prices: {no_prices}")
 
     # split-adjusted prices without dividends reinvested, for market values; today's market value as anchor
     raw = yf.download(tickers, start="2011-01-01", auto_adjust=False, progress=False, threads=True)["Close"]
@@ -247,6 +277,10 @@ def main():
             v, c, t = simulate(close, opn, fx, tickers, cm, n=N, freq="Q", band=BAND, trend=False,
                                lookback=LOOKBACK, skip=SKIP, capital=capital, **kw)
             rows.append({"name": name, "capital": capital, **stats(v, capital, c, t)})
+        etf_cm = CostModel(**{**cm.__dict__, "whole_shares": False})
+        v, c, t = simulate(close, opn, fx, ["SPY"], etf_cm, n=1, freq="Y", band=1, lookback=LOOKBACK + 1, skip=0,
+                           trend=False, capital=capital)
+        rows.append({"name": "S&P 500 index fund, held", "capital": capital, **stats(v, capital, c, t)})
         v, c, t = simulate(close, opn, fx, tickers, cm, n=len(tickers), freq="Y", band=len(tickers),
                            lookback=LOOKBACK + 1, skip=0, trend=False, capital=capital)
         rows.append({"name": f"Same {len(tickers)} stocks, equal weight, held", "capital": capital, **stats(v, capital, c, t)})
@@ -274,11 +308,14 @@ def main():
 
     out = {"generated": pd.Timestamp.utcnow().isoformat(), "period": [str(close.index[LOOKBACK].date()), str(close.index[-1].date())],
            "covered": tickers, "not_covered_us": missing, "not_covered_europe": [t for t in all_tickers if "." in t],
+           "universe": universe_file or "config/universe.json", "excluded": excluded,
+           "names": {t: uni[t]["name"] for t in tickers},
            "rules": {"holdings": N, "rebalance": "quarterly", "keep_while_rank_within": BAND, **sk},
            "notes": __doc__, "rows": rows, "coverage": cover, "checks": checks, "latest_top8": picks}
-    (OUT / "skill_backtest.json").write_text(json.dumps(out, indent=1, default=str))
+    (OUT / f"{out_name}.json").write_text(json.dumps(out, indent=1, default=str))
     df = pd.DataFrame(rows)
-    md = ["# Skill score backtest (point-in-time, SEC EDGAR)", "", __doc__.strip(), "",
+    md = ["# Skill score backtest (point-in-time, SEC EDGAR)", "", f"Stock list: {out['universe']}", "", __doc__.strip(), "",
+          *(["## Left out (no price history)", ""] + [f"- {k}: {v}" for k, v in excluded.items()] + [""] if excluded else []),
           f"Period {out['period'][0]} to {out['period'][1]}. {len(tickers)} stocks covered.", ""]
     for capital in (10_000.0, 100_000.0):
         md += [f"## {capital:,.0f} kr", "", df[df.capital == capital][["name", "cagr_pct", "cagr_2012_2018_pct", "cagr_2019_now_pct",
@@ -286,7 +323,7 @@ def main():
     md += ["## Stocks with a score at each rebalance", "", pd.DataFrame(cover).iloc[::4].to_markdown(index=False), "",
            "## Sanity check on the latest rebalance: P/E rebuilt from EDGAR vs Yahoo's trailing P/E", "",
            pd.DataFrame(checks).to_markdown(index=False), ""]
-    (OUT / "skill_backtest.md").write_text("\n".join(md))
+    (OUT / f"{out_name}.md").write_text("\n".join(md))
     print("\n".join(md[:40]))
 
 
