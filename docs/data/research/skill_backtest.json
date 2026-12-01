@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T08:14:52.717520+00:00",
+ "generated": "2026-12-01T08:19:59.591885+00:00",
  "period": [
   "2012-01-03",
   "2026-11-30"
@@ -133,7 +133,7 @@
   "min_composite": 5.0,
   "weight_preset": "default"
  },
- "notes": "Backtest of the stock-analysis skill's score, using only the annual reports filed at each date.\n\n    python research/skill_backtest.py     # needs Yahoo Finance and SEC EDGAR (run it via Actions -> Backtest)\n\nThe question: does the skill's score add anything on top of momentum? So the live rules (4 stocks, quarterly,\nkeep while ranked in the top 8, 50% skill score + 50% momentum, skip companies scoring below 5 or vetoed by a\nred-flag gate) are compared with momentum alone on exactly the same stocks.\n\nHow the score is rebuilt at each quarterly rebalance\n- Statements: SEC EDGAR company facts (research/edgar.py). Only numbers filed on or before the rebalance day\n  are used, as first reported. Four fiscal years, like the live bot gets from Yahoo.\n- Metrics: the live code (trader/fundamentals.py); score: the skill's own score.py, unmodified.\n- Valuation: market value at the rebalance day = today's market value scaled by the price change and the\n  share-count change since (stock splits taken out), converted to the reporting currency at that day's rate.\n- Manual red flags (config/flags.json) are left out: they were written with today's knowledge.\n\nLimits\n- Only companies listed in the US file with the SEC: the European listings are not covered. Foreign companies\n  (TSM, BABA, SONY...) filed machine-readable 20-F reports only from about 2018, so before that they have no\n  score and the skill strategy cannot pick them; the fair control (\"momentum, same scored stocks\") has the same\n  restriction.\n- The universe is today's companies (survivorship bias). It flatters both strategies alike, so the difference\n  between them is the meaningful number, not the level.\n",
+ "notes": "Backtest of the stock-analysis skill's score, using only the annual reports filed at each date.\n\n    python research/skill_backtest.py     # needs Yahoo Finance and SEC EDGAR (run it via Actions -> Backtest)\n\nThe question: does the skill's score add anything on top of momentum? So the live rules (4 stocks, quarterly,\nkeep while ranked in the top 8, 50% skill score + 50% momentum, skip companies scoring below 5 or vetoed by a\nred-flag gate) are compared with momentum alone on exactly the same stocks.\n\nHow the score is rebuilt at each quarterly rebalance\n- Statements: SEC EDGAR company facts (research/edgar.py). Only numbers filed on or before the rebalance day\n  are used, as first reported. Four fiscal years, like the live bot gets from Yahoo.\n- Metrics: the live code (trader/fundamentals.py); score: the skill's own score.py, unmodified.\n- Valuation: market value at the rebalance day = today's market value scaled by the price change and the\n  share-count change since (stock splits taken out), converted to the reporting currency at that day's rate.\n- Manual red flags (config/flags.json) are left out: they were written with today's knowledge.\n\nLimits\n- Only companies listed in the US file with the SEC: the European listings are not covered. Foreign companies\n  (TSM, BABA, SONY...) filed machine-readable 20-F reports only from about 2018, so before that they have no\n  score and the skill strategy cannot pick them; the fair control (\"momentum, same scored stocks\") has the same\n  restriction.\n- The universe is today's companies (survivorship bias), and that bias works AGAINST the skill: the stock list\n  only holds companies that turned out well, including ones that were unprofitable or expensive for years\n  (Tesla, Nvidia...). Momentum rode those; the skill's quality and valuation screens avoided them. The companies\n  the skill would have saved you from -- the ones that went bust or shrank -- are not in the list. So this test\n  understates what the skill's filter is worth, and the gap to momentum should be read as an upper bound.\n- Valuation for some US-listed Asian companies (ADRs) is anchored on Yahoo's market value, which is wrong for a\n  few (SMFG, Baidu); the \"without valuation\" variant shows the result does not hinge on that.\n",
  "rows": [
   {
    "name": "Skill score + momentum (the live rules)",
@@ -232,7 +232,7 @@
    "cagr_2019_now_pct": 16.9,
    "years": 14.9,
    "worst_year_pct": -20.2,
-   "value_of_80k_after_10y_kr": 326945,
+   "value_of_80k_after_10y_kr": 326946,
    "value_of_80k_after_10y_real_kr": 262730,
    "inflation_10y_pct": 24.4,
    "cpi_months": [
