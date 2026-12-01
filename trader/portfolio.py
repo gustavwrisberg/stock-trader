@@ -1,7 +1,7 @@
 """A paper portfolio that behaves like a real Saxo aktiesparekonto.
 
 Timeline of one daily run, after the US close on day T:
-  1. splits and dividends since the last run are applied (dividends net of 15% US withholding)
+  1. splits and dividends since the last run are applied (dividends net of the source country's withholding tax)
   2. orders decided at an earlier close fill at the OPEN of the next trading day (never the
      close they were decided on: that would be trading on information you could not act on)
   3. on the first run of a new year, 17% ASK tax on last year's gain is paid from cash
@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
+from trader.markets import major, unit_scale
 from trader.costs import CostModel, ask_tax
 
 COST_KEYS = ("commission", "fx_fee", "slippage", "withholding", "tax")
@@ -30,17 +31,21 @@ class Market:
     """Price access for one run: raw Open/Close, dividends, splits, FX to DKK."""
 
     def __init__(self, opn: pd.DataFrame, close: pd.DataFrame, divs: pd.DataFrame, splits: pd.DataFrame,
-                 fx_usd: pd.Series, fx_eur: pd.Series, ccy: Dict[str, str]):
+                 fx: Dict[str, pd.Series], ccy: Dict[str, str], country: Optional[Dict[str, str]] = None):
+        """fx: DKK per 1 unit of each major currency (USD, EUR, GBP, CHF...). ccy: each ticker's trading
+        currency (GBp for London pence). country: listing/home country per ticker, for dividend tax."""
         self.opn, self.close, self.divs, self.splits = opn, close, divs, splits
-        self.fx = {"USD": fx_usd, "EUR": fx_eur, "DKK": None}
+        self.fx = dict(fx)
         self.ccy = ccy
+        self.country = country or {}
 
     def rate(self, ccy: str, day) -> float:
+        """DKK per 1 unit of the price currency (per penny for GBp)."""
         if ccy == "DKK":
             return 1.0
-        s = self.fx[ccy]
+        s = self.fx[major(ccy)]
         s = s[s.index <= day].dropna()
-        return float(s.iloc[-1])
+        return float(s.iloc[-1]) * unit_scale(ccy)
 
     def price(self, frame: pd.DataFrame, t: str, day) -> Optional[float]:
         if t not in frame.columns or day not in frame.index:
@@ -83,14 +88,16 @@ def apply_corporate_actions(p: Dict[str, Any], mk: Market, since, until) -> List
                 pos["entry_price"] = pos["entry_price"] / float(ratio)
                 events.append({"date": d.strftime("%Y-%m-%d"), "ticker": t, "action": "SPLIT",
                                "reason": f"{ratio:g}-for-1 split: now {pos['shares']:g} shares"})
-        if t in mk.divs.columns and ccy == "USD":
+        if t in mk.divs.columns:
+            ctry = mk.country.get(t, "US")
             dv = mk.divs[t]
             dv = dv[(dv.index > since) & (dv.index <= until) & (dv > 0)]
             for d, amt in dv.items():
-                r = _credit_dividend(p, pos["shares"] * float(amt), mk.rate(ccy, d))
+                r = _credit_dividend(p, pos["shares"] * float(amt), mk.rate(ccy, d), ctry, ccy)
+                wht = _CM.withholding_for(ctry) * 100
                 events.append({"date": d.strftime("%Y-%m-%d"), "ticker": t, "action": "DIVIDEND",
                                "value": round(r["net"], 2), "fee": round(r["withholding"] + r["fx_fee"], 2),
-                               "reason": f"${amt:.4f} x {pos['shares']:g} shares, 15% US tax withheld"})
+                               "reason": f"{amt:.4f} {ccy} x {pos['shares']:g} shares, {wht:g}% {ctry} tax withheld"})
     return events
 
 
@@ -102,8 +109,8 @@ def set_cost_model(cm: CostModel):
     _CM = cm
 
 
-def _credit_dividend(p, amount_usd, fx):
-    r = _CM.dividend(amount_usd, fx)
+def _credit_dividend(p, amount_local, fx, country="US", ccy="USD"):
+    r = _CM.dividend(amount_local, fx, country, ccy)
     p["cash"] += r["net"]
     p["dividends_net"] += r["net"]
     p["costs"]["withholding"] += r["withholding"]

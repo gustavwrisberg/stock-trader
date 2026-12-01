@@ -84,7 +84,10 @@ def model_target(strategy: str):
     if strategy not in ports:
         raise SystemExit(f"strategy {strategy!r} not found in data/portfolios.json")
     p = ports[strategy]
-    fx = float(dash.get("fx_usd") or 0)
+    usd = float(dash.get("fx_usd") or 0)
+    rates = dash.get("fx") or {}
+    cur = {r["ticker"]: r.get("currency", "USD") for r in dash.get("universe", [])}
+    fx = {t: float(rates.get(c) or (usd if c == "USD" else 0)) for t, c in cur.items()}  # DKK per price unit
     prices = {r["ticker"]: r.get("price") for r in dash.get("universe", [])}
     target = {t: int(pos["shares"]) for t, pos in p["positions"].items()}
     notes = {}
@@ -95,10 +98,10 @@ def model_target(strategy: str):
             target[t] = max(0, target.get(t, 0) - int(n))
             notes[t] = o["reason"]
         else:
-            px = prices.get(t)
-            if not px or not fx:
+            px, r = prices.get(t), fx.get(t)
+            if not px or not r:
                 continue
-            target[t] = target.get(t, 0) + math.floor(o["budget_dkk"] / (px * fx * (1 + FEE_BUFFER)))
+            target[t] = target.get(t, 0) + math.floor(o["budget_dkk"] / (px * r * (1 + FEE_BUFFER)))
             notes[t] = o["reason"]
     return {t: n for t, n in target.items()}, prices, fx, notes, dash.get("as_of")
 
@@ -151,7 +154,7 @@ def main():
                 if found:
                     inst[t] = found
                 else:
-                    print(f"! {t}: no US-listed Saxo instrument found; skipped")
+                    print(f"! {t}: no matching Saxo instrument found on its exchange; skipped")
         by_uic = {v["Uic"]: t for t, v in inst.items()}
 
         # what Saxo holds and has waiting
@@ -204,7 +207,7 @@ def main():
             if not px:
                 blocked.append(f"{t}: no current price from Saxo or Yahoo, so the price guard can't check it")
                 continue
-            value_dkk = o["shares"] * px * fx
+            value_dkk = o["shares"] * px * fx.get(t, 0)
             why_not = None
             full_exit = o["side"] == "Sell" and target.get(t, 0) == 0
             if value_dkk < lim.get("min_trade_dkk", 0) and not full_exit:

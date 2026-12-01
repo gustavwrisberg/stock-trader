@@ -5,12 +5,44 @@
   "base_currency": "DKK",
   "stock_commission_pct": 0.08,
   "stock_commission_min_usd": 1.0,
+  "stock_commission_min": {
+    "_note": "Saxo Classic minimum per trade, in each exchange's currency (US 1 USD; Xetra/Euronext 3 EUR; London 3 GBP; SIX about 3 CHF). Researched Dec 2026 from Danish broker reviews; Saxo's own table needs a browser to load.",
+    "USD": 1.0,
+    "EUR": 3.0,
+    "GBP": 3.0,
+    "CHF": 3.0
+  },
   "etf_commission_pct": 0.08,
   "etf_commission_min_eur": 3.0,
   "fx_fee_pct": 0.25,
   "slippage_pct": 0.05,
   "whole_shares_only": true,
   "us_dividend_withholding_pct": 15,
+  "dividend_withholding_pct": {
+    "_note": "Dividend tax kept by the company's home country before the money reaches an aktiesparekonto (statutory rates for a Danish resident; part can sometimes be reclaimed, which is ignored). US-listed foreign companies use their home country.",
+    "US": 15,
+    "DE": 26.375,
+    "FR": 12.8,
+    "NL": 15,
+    "IT": 26,
+    "ES": 19,
+    "BE": 30,
+    "FI": 35,
+    "IE": 25,
+    "GB": 0,
+    "CH": 35,
+    "DK": 0,
+    "CA": 15,
+    "BR": 0,
+    "AU": 0,
+    "JP": 15.315,
+    "CN": 10,
+    "HK": 0,
+    "TW": 21,
+    "KR": 22,
+    "IN": 20,
+    "SG": 0
+  },
   "ask_tax_pct": 17,
   "ask_deposit_cap_dkk": 174200,
   "etf": {
@@ -20,6 +52,10 @@
     "ter_pct": 0.07
   },
   "alternatives": {
-    "Nordnet standard": {"stock_commission_pct": 0.15, "stock_commission_min_usd": 13.0, "fx_fee_pct": 0.25}
+    "Nordnet standard": {
+      "stock_commission_pct": 0.15,
+      "stock_commission_min_usd": 13.0,
+      "fx_fee_pct": 0.25
+    }
   }
 }

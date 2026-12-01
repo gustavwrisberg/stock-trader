@@ -19,6 +19,7 @@ from pathlib import Path
 import pandas as pd
 
 from trader import data as feed
+from trader import markets
 from trader import portfolio as pf
 from trader.costs import CostModel
 from trader.engine import decide_orders, perf_stats, price_signals, rank_universe
@@ -86,30 +87,38 @@ def main() -> None:
     state_dir.mkdir(parents=True, exist_ok=True)
 
     # ── 1. Market data ────────────────────────────────────────────────────────
-    want = tickers + [etf, "SPY", "DKK=X", "EURDKK=X"]
+    ccy = {t: markets.currency(t) for t in tickers}
+    ccy.update({"SPY": "USD", etf: broker["etf"]["currency"]})
+    country = {t: markets.country(t, universe["tickers"][t]) for t in tickers}
+    fx_syms = markets.fx_symbols(set(ccy.values()) | {"USD", "EUR"})
+    want = tickers + [etf, "SPY"] + fx_syms
     print(f"Fetching {len(want)} series")
     mkt = feed.demo_market(want) if args.demo else feed.fetch_market(want)
     if args.demo and args.demo_offset:
         mkt = {k: v.iloc[:-args.demo_offset] for k, v in mkt.items()}
     close_all = mkt["Close"]
     cov = close_all[tickers].notna().sum(axis=1)
-    as_of_ts = cov[cov >= 0.8 * len(tickers)].index[-1]
+    as_of_ts = cov[cov >= 0.6 * len(tickers)].index[-1]  # 60%: European and US holidays differ
     as_of = as_of_ts.strftime("%Y-%m-%d")
     trim = {k: v[v.index <= as_of_ts] for k, v in mkt.items()}
-    fx_usd = trim["Close"]["DKK=X"].ffill()
-    fx_eur = trim["Close"]["EURDKK=X"].ffill() if trim["Close"]["EURDKK=X"].notna().any() \
-        else pd.Series(7.46, index=fx_usd.index)  # DKK is pegged to EUR
-    if fx_usd.dropna().empty:
-        raise SystemExit("No USD/DKK rate available; aborting so nothing is mispriced")
+    fx = {}
+    for cur, sym in markets.FX_SYMBOL.items():
+        if sym not in trim["Close"]:
+            continue
+        ser = trim["Close"][sym].ffill()
+        if ser.dropna().empty and cur in markets.PEGGED:
+            ser = pd.Series(markets.PEGGED[cur], index=ser.index)
+        if ser.dropna().empty:
+            raise SystemExit(f"No {cur}/DKK rate available; aborting so nothing is mispriced")
+        fx[cur] = ser
     index_ticker, index_ccy = etf, broker["etf"]["currency"]
     if trim["Close"][etf].dropna().empty:
         print(f"! {etf} has no prices; using SPY as the index-fund proxy")
         index_ticker, index_ccy = "SPY", "USD"
-    ccy = {t: "USD" for t in tickers + ["SPY"]}
-    ccy[etf] = broker["etf"]["currency"]
-    mk = pf.Market(trim["Open"], trim["Close"], trim["Dividends"], trim["Stock Splits"], fx_usd, fx_eur, ccy)
+    mk = pf.Market(trim["Open"], trim["Close"], trim["Dividends"], trim["Stock Splits"], fx, ccy, country)
     fx_today = mk.rate("USD", as_of_ts)
-    print(f"Prices as of {as_of}; 1 USD = {fx_today:.4f} DKK")
+    fx_now = {c: round(mk.rate(c, as_of_ts), 6) for c in sorted(set(ccy.values()))}
+    print(f"Prices as of {as_of}; DKK per unit: {fx_now}")
 
     sig = price_signals(trim["Adj Close"][tickers], cfg)
     raw_px = {t: mk.last_close(t, as_of_ts) for t in tickers}
@@ -177,7 +186,9 @@ def main() -> None:
     for t in tickers:
         px = raw_px.get(t)
         if px:
-            est_cost[t] = px * fx_today * (1 + cm.fx_fee_pct + cm.slippage_pct) + cm.commission_min_usd * fx_today
+            r = mk.rate(ccy[t], as_of_ts)
+            est_cost[t] = px * r * (1 + cm.fx_pct(ccy[t]) + cm.slippage_pct) + \
+                cm.min_commission_dkk(ccy[t], r, mk.rate("EUR", as_of_ts))
 
     events = []
     for sid in STRATS:
@@ -281,6 +292,8 @@ def main() -> None:
                 out[k] = round(out[k], 2)
         out["held_by"] = [s for s in ("skill", "momentum") if r["ticker"] in ports[s]["positions"]]
         out["share_cost_dkk"] = round(est_cost[r["ticker"]]) if r["ticker"] in est_cost else None
+        out["currency"] = ccy.get(r["ticker"], "USD")
+        out["country"] = country.get(r["ticker"], "US")
         return out
 
     research = load_json(ROOT / "research/decision.json", None)
@@ -288,7 +301,7 @@ def main() -> None:
     dashboard = {
         "generated_at": now.isoformat(timespec="seconds") + "Z",
         "as_of": as_of, "demo": args.demo, "data_source": SOURCE,
-        "currency": "DKK", "fx_usd": round(fx_today, 4),
+        "currency": "DKK", "fx_usd": round(fx_today, 4), "fx": fx_now,
         "broker": {k: v for k, v in broker.items() if not k.startswith("_") and k != "alternatives"},
         "skill": {"name": "stock-analysis", "repo": "https://github.com/alirezarezvani/claude-skills",
                   "path": "finance/skills/stock-analysis", "version": skill_version()},

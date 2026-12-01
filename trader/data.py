@@ -62,9 +62,9 @@ def demo_prices(tickers: List[str], days: int = 520, seed: int = 7) -> pd.DataFr
         drift = rng.normal(0.0004, 0.0005)
         vol = rng.uniform(0.010, 0.025)
         out[t] = 100 * np.exp(np.cumsum(rng.normal(drift, vol, days)))
-        if t.endswith("=X"):  # FX rate, low volatility: ~6.5 DKK per USD, ~7.46 per EUR (pegged)
-            base = 7.46 if t.startswith("EUR") else 6.5
-            out[t] = base * np.exp(np.cumsum(rng.normal(0, 0.004 if base < 7 else 0.0003, days)))
+        if t.endswith("=X"):  # FX rate in DKK, low volatility; EUR is pegged
+            base = {"EUR": 7.46, "GBP": 8.6, "CHF": 8.0, "SEK": 0.68}.get(t[:3], 6.5)
+            out[t] = base * np.exp(np.cumsum(rng.normal(0, 0.0003 if t.startswith("EUR") else 0.004, days)))
     return pd.DataFrame(out, index=idx)
 
 

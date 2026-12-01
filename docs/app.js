@@ -52,6 +52,12 @@
     return CCY === "USD" ? "$" + n : CCY === "DKK" ? n + " kr" : n + " " + CCY;
   };
   const usd = (v) => v == null ? "–" : "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  // a share price in the currency it trades in (London quotes in pence)
+  const local = (v, c) => {
+    if (v == null) return "–";
+    const n = Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return { USD: "$" + n, EUR: "€" + n, GBp: n + "p", GBP: "£" + n, CHF: "CHF " + n, DKK: n + " kr" }[c || "USD"] || n + " " + c;
+  };
   const compact = (v, step) => {
     const k = v >= 1000 ? (v / 1000).toFixed(step < 1000 ? 1 : 0) + "k" : String(v);
     return CCY === "USD" ? "$" + k : CCY === "DKK" ? k + " kr" : k;
@@ -83,7 +89,7 @@
     $("#gen").textContent = `Last run ${gen.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}. Skill version: ${D.skill.version}`;
     $("#chart-title").textContent = `Value of ${money(D.config.starting_cash)}`;
     if (CCY !== "USD" && D.fx_usd) {
-      $("#fx-note").textContent = `Amounts are in ${CCY === "DKK" ? "Danish kroner" : CCY}. The stocks trade in US dollars, so values convert at each day's rate (today 1 USD = ${D.fx_usd.toFixed(2)} ${CCY === "DKK" ? "kr" : CCY}) and currency moves count, as they would for you.`;
+      $("#fx-note").textContent = `Amounts are in ${CCY === "DKK" ? "Danish kroner" : CCY}. The stocks trade in US dollars, euros, pounds and Swiss francs, so values convert at each day's rate (today 1 USD = ${D.fx_usd.toFixed(2)} ${CCY === "DKK" ? "kr" : CCY}${D.fx && D.fx.EUR ? `, 1 EUR = ${D.fx.EUR.toFixed(2)}` : ""}${D.fx && D.fx.GBp ? `, 1 GBP = ${(D.fx.GBp * 100).toFixed(2)}` : ""}${D.fx && D.fx.CHF ? `, 1 CHF = ${D.fx.CHF.toFixed(2)}` : ""}) and currency moves count, as they would for you.`;
       $("#fx-note").hidden = false;
     }
     if (D.demo) {
@@ -114,7 +120,7 @@
     const pend = D.strategies.reduce((n, x) => n + (x.pending || []).length, 0);
     $("#lede").textContent = (s.days > 1)
       ? `${s.days} trading days since ${fmtDate(start)}. Each portfolio started with ${money(D.config.starting_cash)} on a simulated Saxo aktiesparekonto, paying real fees, currency costs and tax. Skill-scored is now ${money(s.value)}, Momentum only ${money(m.value)}, and the index fund ${money(b.value)}.`
-      : `Each portfolio starts with ${money(D.config.starting_cash)} on a simulated Saxo aktiesparekonto, paying real fees, currency costs and tax. Orders are decided after the US close and fill at the next open` + (pend ? `: ${pend} orders are waiting for it now.` : ".");
+      : `Each portfolio starts with ${money(D.config.starting_cash)} on a simulated Saxo aktiesparekonto, paying real fees, currency costs and tax. Orders are decided after the US close and fill at each market's next open` + (pend ? `: ${pend} orders are waiting for it now.` : ".");
   }
 
   // ── race table ──────────────────────────────────────────────────────────
@@ -290,7 +296,7 @@
           el("span", { class: "why", text: o.reason })))));
     }
     const c = s.costs || {};
-    $("#cash-line").textContent = `Cash ${money(s.cash)}. Fees paid so far ${money(s.costs_total)} (commission ${money(c.commission)}, currency ${money(c.fx_fee)}, spread ${money(c.slippage)}). Dividends received ${money(s.dividends_net)} after ${money(c.withholding)} US tax. ASK tax paid ${money(s.tax_paid)}, tax building up this year ${money(s.tax_accrued)}.`;
+    $("#cash-line").textContent = `Cash ${money(s.cash)}. Fees paid so far ${money(s.costs_total)} (commission ${money(c.commission)}, currency ${money(c.fx_fee)}, spread ${money(c.slippage)}). Dividends received ${money(s.dividends_net)} after ${money(c.withholding)} foreign dividend tax. ASK tax paid ${money(s.tax_paid)}, tax building up this year ${money(s.tax_accrued)}.`;
   }
 
   function scoreCell(c, grade, capped) {
@@ -449,7 +455,7 @@
           el("span", { class: "name", text: t.strategy + (t.shares ? `, ${+t.shares} shares` : "") })),
         el("td", { class: "num", text: t.value ? money(t.value) : "–" }),
         el("td", { class: "num", text: t.fee ? money(t.fee, 2) : "–" }),
-        el("td", { class: "num hide-sm", text: t.price ? (t.currency === "EUR" ? "€" + (+t.price).toFixed(2) : usd(t.price)) : "–" }),
+        el("td", { class: "num hide-sm", text: t.price ? local(t.price, t.currency) : "–" }),
         el("td", { class: "out", text: t.reason }))) : [el("tr", {}, el("td", { colspan: 6, class: "empty", text: "No trades yet. The first orders fill at the next market open." }))])));
     $("#log-more").hidden = all.length <= logLimit;
   }
@@ -459,18 +465,18 @@
     $("#rules").textContent = `Each active portfolio holds ${c.holdings} stocks, bought in whole shares. It trades once a ${c.rebalance === "quarterly" ? "quarter" : "month"}: a holding stays while it ranks in the top ${c.keep_while_rank_within}, and only the gaps are filled, so there are no small top-up trades that would each pay a minimum fee. The one exception is a red-flag veto, which sells at the next open on any day.`;
     const costs = [
       ["Broker and account", `${br.broker || "Saxo"}, ${br.account || "aktiesparekonto"}`],
-      ["Commission, US stocks", `${br.stock_commission_pct}% (at least $${br.stock_commission_min_usd})`],
+      ["Commission, shares", `${br.stock_commission_pct}% (at least $${br.stock_commission_min_usd} in the US` + (br.stock_commission_min ? `, €${br.stock_commission_min.EUR} in Europe, £${br.stock_commission_min.GBP} in London, CHF ${br.stock_commission_min.CHF} in Switzerland)` : ")")],
       ["Commission, index fund", `${br.etf_commission_pct}% (at least €${br.etf_commission_min_eur})`],
       ["Currency exchange", `${br.fx_fee_pct}% each way`],
       ["Spread on a market order", `about ${br.slippage_pct}%`],
-      ["US dividend tax", `${br.us_dividend_withholding_pct}% withheld, not refundable on an ASK`],
+      ["Dividend tax abroad", br.dividend_withholding_pct ? `Kept by the company's home country, e.g. US ${br.dividend_withholding_pct.US}%, Germany ${br.dividend_withholding_pct.DE}%, Switzerland ${br.dividend_withholding_pct.CH}%, UK ${br.dividend_withholding_pct.GB}%; not refundable on an ASK` : `${br.us_dividend_withholding_pct}% withheld, not refundable on an ASK`],
       ["ASK tax", `${br.ask_tax_pct}% of each year's gain, losses carried forward (deposit limit ${money(br.ask_deposit_cap_dkk)} in 2026)`],
       ["Index fund", br.etf ? `${br.etf.name}, ${br.etf.ter_pct}% a year` : "–"],
     ];
     $("#cost-table").replaceChildren(el("tbody", {}, costs.map(([k, v]) => el("tr", {}, el("th", { scope: "row", text: k }), el("td", { text: v })))));
     const R = D.research;
     if (R && R.rows) {
-      $("#research-intro").textContent = `Tested on prices from ${fmtDate(R.period[0])} to ${fmtDate(R.period[1])}, starting with 10,000 kr and paying the costs above. All 38 stocks are today's winners, which flatters every row, so the fair comparison is the equal-weight hold of the same stocks.`;
+      $("#research-intro").textContent = `Tested on prices from ${fmtDate(R.period[0])} to ${fmtDate(R.period[1])}, starting with 10,000 kr and paying the costs above. All ${(D.universe || []).length || 38} stocks are today's big companies, which flatters every row, so the fair comparison is the equal-weight hold of the same stocks.`;
       $("#research-table").replaceChildren(
         el("thead", {}, el("tr", {}, el("th", { text: "Approach" }), el("th", { class: "num", text: "Per year" }), el("th", { class: "num hide-sm", text: "2012–18" }),
           el("th", { class: "num hide-sm", text: "2019–26" }), el("th", { class: "num", text: "Worst drop" }), el("th", { class: "num hide-sm", text: "Costs a year" }))),

@@ -7,7 +7,7 @@ What it can and cannot tell you
   number of holdings, rebalance frequency, keep band, whole shares, fees, FX and tax drag.
 - It CANNOT test the skill's fundamental score: free data has no point-in-time history of
   statements, and using today's statements on old prices would be look-ahead bias.
-- The universe is today's large caps, so returns are flattered by survivorship bias. Use the
+- The universe is today's large companies, so returns are flattered by survivorship bias. Use the
   results to compare variants with each other, not as a forecast.
 """
 from __future__ import annotations
@@ -31,18 +31,32 @@ START = "2011-01-01"
 
 
 def load(extra=()):
+    """Daily total-return prices since 2011. Prices of stocks that trade in euros, pence or francs are
+    converted to US-dollar equivalents (local price x currency/DKK / USD/DKK), so the simulator can treat
+    every stock the same way: one currency conversion, one fee schedule."""
     import yfinance as yf
+    from trader import markets
 
     uni = json.loads((ROOT / "config/universe.json").read_text())
     tickers = list(uni["tickers"])
-    raw = yf.download(tickers + ["SPY", "DKK=X", *extra], start=START, auto_adjust=True, progress=False, threads=True)
+    ccy = {t: markets.currency(t) for t in tickers}
+    fx_syms = markets.fx_symbols(set(ccy.values()) | {"USD"})
+    raw = yf.download(tickers + ["SPY", *fx_syms, *extra], start=START, auto_adjust=True, progress=False, threads=True)
     close, opn = raw["Close"], raw["Open"]
     for df in (close, opn):
         df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
-    fx = close.pop("DKK=X").ffill()
-    opn = opn.drop(columns=["DKK=X"])
+    fxs = {c: close[s].ffill() for c, s in markets.FX_SYMBOL.items() if s in close}
+    fx = fxs["USD"]
+    for t, c in ccy.items():
+        if c == "USD" or t not in close:
+            continue
+        to_usd = (fxs[markets.major(c)] * markets.unit_scale(c) / fx).ffill()
+        close[t], opn[t] = close[t] * to_usd, opn[t] * to_usd
+    close, opn = close.drop(columns=fx_syms), opn.drop(columns=fx_syms)
     keep = close["SPY"].notna()
-    return close[keep].ffill(limit=3), opn[keep], fx.reindex(close.index[keep]).ffill().bfill(), tickers
+    # European holidays leave gaps on US trading days: value holdings at their last price
+    return close[keep].ffill(), opn[keep], \
+        fx.reindex(close.index[keep]).ffill().bfill(), tickers
 
 
 def simulate(close, opn, fx, tickers, cm: CostModel, n=5, freq="M", band=None, lookback=252, skip=21,
@@ -164,11 +178,11 @@ def main():
         etf_cm = CostModel(**{**cm.__dict__, "whole_shares": False})  # UCITS units are ~EUR 100, near-fractional
         v, c, t = simulate(close, opn, fx, ["SPY"], etf_cm, n=1, freq="Y", band=1, lookback=253, skip=0, trend=False, capital=capital)
         results.append({"name": "S&P 500 ETF, buy and hold", "capital": capital, **stats(v, capital, c, t)})
-        # same 38 stocks bought once at equal weight and held: carries the same survivorship bias as
+        # the same stocks bought once at equal weight and held: carries the same survivorship bias as
         # the strategies, so (strategy - this) is what the trading rules themselves add
         v, c, t = simulate(close, opn, fx, tickers, cm, n=len(tickers), freq="Y", band=len(tickers), lookback=253,
                            skip=0, trend=False, capital=capital)
-        results.append({"name": "Same 38 stocks, equal weight, buy and hold", "capital": capital, **stats(v, capital, c, t)})
+        results.append({"name": f"Same {len(tickers)} stocks, equal weight, buy and hold", "capital": capital, **stats(v, capital, c, t)})
         for n, freq, band_x, trend, lb in itertools.product((3, 4, 5, 6, 8), ("M", "Q"), (1, 2), (True, False), (252, 126)):
             band = n * band_x
             v, c, t = simulate(close, opn, fx, tickers, cm, n=n, freq=freq, band=band, trend=trend, lookback=lb, capital=capital)

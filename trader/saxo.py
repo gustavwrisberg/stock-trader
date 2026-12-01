@@ -72,13 +72,14 @@ class Saxo:
 
     # ── reference data and prices ────────────────────────────────────────────
     def find_stock(self, ticker: str) -> Optional[Dict[str, Any]]:
-        """Resolve a US ticker (e.g. 'BRK-B') to a Saxo instrument on a US exchange."""
-        sym = ticker.replace("-", ".").upper()
+        """Resolve a Yahoo ticker to a Saxo stock on the same exchange: 'BRK-B' -> BRK.B on a US exchange,
+        'MC.PA' -> MC:xpar, 'AZN.L' -> AZN:xlon. Never falls back to another exchange or currency."""
+        from trader.markets import saxo_lookup
+        sym, exchanges = saxo_lookup(ticker)
         data = self._req("GET", "ref/v1/instruments", params={"Keywords": sym, "AssetTypes": "Stock"}).get("Data", [])
-        us = ("xnas", "xnys", "arcx", "bats", "xase")
         for d in data:
             s = (d.get("Symbol") or "").lower()
-            if s.split(":")[0] == sym.lower() and s.split(":")[-1] in us:
+            if s.split(":")[0] == sym.lower() and s.split(":")[-1] in exchanges:
                 return {"Uic": d["Identifier"], "Symbol": d.get("Symbol"), "Description": d.get("Description"),
                         "Currency": d.get("CurrencyCode")}
         return None

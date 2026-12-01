@@ -80,7 +80,7 @@
     $("#rules-sub").textContent = `${bt.results.filter((r) => r.capital === 10000).length - 3} variants of the trading rules, ${fmtDate(bt.period[0])} to ${fmtDate(bt.period[1])}, after Saxo fees and tax. Each dot is one variant; up is better, left is safer. The last column takes Danish inflation off, so 80,000 kr means you only kept up with prices.`;
     if (dec) $("#rules-why").replaceChildren(...dec.why.map((w) => el("li", { text: w })));
     const chosenName = "4 stocks, quarterly, keep top 8, no filter, 12-1m momentum";
-    const kind = (r) => r.name === chosenName ? "chosen" : r.name.startsWith("S&P 500") ? "index" : r.name.startsWith("Same 38") ? "baseline"
+    const kind = (r) => r.name === chosenName ? "chosen" : r.name.startsWith("S&P 500") ? "index" : /^Same \d+ stocks/.test(r.name) ? "baseline"
       : r.name.includes("NO COSTS") ? "nocost" : "variant";
     $("#rules-legend").replaceChildren(
       el("span", { style: "--c:var(--skill)", text: "Chosen rules" }),

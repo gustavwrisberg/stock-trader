@@ -21,7 +21,7 @@ concurrency:
 jobs:
   trade:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     env:
       GMAIL_APP_PASSWORD:  ${{ secrets.GMAIL_APP_PASSWORD }}
       GMAIL_CLIENT_ID:     ${{ secrets.GMAIL_CLIENT_ID }}

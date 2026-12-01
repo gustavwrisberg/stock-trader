@@ -1,44 +1,492 @@
 {
-  "_note": "Each ticker maps to a sector key from the stock-analysis skill (.claude/skills/stock-analysis/scripts/benchmarks.json). The sector decides which benchmarks a company is scored against. Edit freely; run `python .claude/skills/stock-analysis/scripts/score.py --list-sectors` for valid keys.",
-  "benchmark": "SPY",
-  "tickers": {
-    "AAPL":  {"name": "Apple",                "sector": "generic"},
-    "MSFT":  {"name": "Microsoft",            "sector": "it-saas"},
-    "GOOGL": {"name": "Alphabet",             "sector": "it-saas"},
-    "META":  {"name": "Meta Platforms",       "sector": "it-saas"},
-    "ORCL":  {"name": "Oracle",               "sector": "it-saas"},
-    "CRM":   {"name": "Salesforce",           "sector": "it-saas"},
-    "ADBE":  {"name": "Adobe",                "sector": "it-saas"},
-    "NVDA":  {"name": "NVIDIA",               "sector": "semiconductors"},
-    "AVGO":  {"name": "Broadcom",             "sector": "semiconductors"},
-    "TSM":   {"name": "TSMC",                 "sector": "semiconductors"},
-    "ASML":  {"name": "ASML",                 "sector": "semiconductors"},
-    "AMZN":  {"name": "Amazon",               "sector": "retail-ecommerce"},
-    "COST":  {"name": "Costco",               "sector": "retail-ecommerce"},
-    "WMT":   {"name": "Walmart",              "sector": "retail-ecommerce"},
-    "NVO":   {"name": "Novo Nordisk",         "sector": "pharma-healthcare"},
-    "LLY":   {"name": "Eli Lilly",            "sector": "pharma-healthcare"},
-    "JNJ":   {"name": "Johnson & Johnson",    "sector": "pharma-healthcare"},
-    "ABBV":  {"name": "AbbVie",               "sector": "pharma-healthcare"},
-    "JPM":   {"name": "JPMorgan Chase",       "sector": "banks"},
-    "V":     {"name": "Visa",                 "sector": "exchanges-payments"},
-    "MA":    {"name": "Mastercard",           "sector": "exchanges-payments"},
-    "BRK-B": {"name": "Berkshire Hathaway",   "sector": "holdco-assetmgr"},
-    "BN":    {"name": "Brookfield Corp",      "sector": "holdco-assetmgr"},
-    "SHEL":  {"name": "Shell",                "sector": "oil-gas"},
-    "XOM":   {"name": "ExxonMobil",           "sector": "oil-gas"},
-    "KO":    {"name": "Coca-Cola",            "sector": "fmcg-consumer"},
-    "PG":    {"name": "Procter & Gamble",     "sector": "fmcg-consumer"},
-    "MCD":   {"name": "McDonald's",           "sector": "fmcg-consumer"},
-    "GE":    {"name": "GE Aerospace",         "sector": "infra-capitalgoods"},
-    "CAT":   {"name": "Caterpillar",          "sector": "infra-capitalgoods"},
-    "NEE":   {"name": "NextEra Energy",       "sector": "utilities-power"},
-    "TM":    {"name": "Toyota",               "sector": "auto"},
-    "TSLA":  {"name": "Tesla",                "sector": "auto"},
-    "UNP":   {"name": "Union Pacific",        "sector": "rail-freight"},
-    "WM":    {"name": "Waste Management",     "sector": "waste-environmental"},
-    "LIN":   {"name": "Linde",                "sector": "chemicals-cement"},
-    "BHP":   {"name": "BHP Group",            "sector": "metals-mining"},
-    "ACN":   {"name": "Accenture",            "sector": "people-businesses"}
+ "_note": "Each ticker maps to a sector key from the stock-analysis skill (.claude/skills/stock-analysis/scripts/benchmarks.json), which decides the benchmarks a company is scored against. Yahoo Finance symbols: no suffix = US listing in USD; .DE/.PA/.AS/.MI/.MC/.BR = euro; .L = London in pence; .SW = Swiss franc. 'country' (optional) sets dividend withholding for US-listed foreign companies. Asian companies are held through their US listings because Hong Kong and Tokyo trade in lots of 100 shares, which a small account can't afford. Selection rule (Dec 2026): large, liquid, mostly profitable companies across sectors and regions, one share under ~10,000 kr. Check a new ticker with the 'Check universe' workflow.",
+ "benchmark": "SPY",
+ "tickers": {
+  "AAPL": {
+   "name": "Apple",
+   "sector": "generic"
+  },
+  "MSFT": {
+   "name": "Microsoft",
+   "sector": "it-saas"
+  },
+  "GOOGL": {
+   "name": "Alphabet",
+   "sector": "it-saas"
+  },
+  "META": {
+   "name": "Meta Platforms",
+   "sector": "it-saas"
+  },
+  "ORCL": {
+   "name": "Oracle",
+   "sector": "it-saas"
+  },
+  "CRM": {
+   "name": "Salesforce",
+   "sector": "it-saas"
+  },
+  "ADBE": {
+   "name": "Adobe",
+   "sector": "it-saas"
+  },
+  "NVDA": {
+   "name": "NVIDIA",
+   "sector": "semiconductors"
+  },
+  "AVGO": {
+   "name": "Broadcom",
+   "sector": "semiconductors"
+  },
+  "TSM": {
+   "name": "TSMC",
+   "sector": "semiconductors",
+   "country": "TW"
+  },
+  "ASML": {
+   "name": "ASML",
+   "sector": "semiconductors",
+   "country": "NL"
+  },
+  "AMZN": {
+   "name": "Amazon",
+   "sector": "retail-ecommerce"
+  },
+  "COST": {
+   "name": "Costco",
+   "sector": "retail-ecommerce"
+  },
+  "WMT": {
+   "name": "Walmart",
+   "sector": "retail-ecommerce"
+  },
+  "NVO": {
+   "name": "Novo Nordisk",
+   "sector": "pharma-healthcare",
+   "country": "DK"
+  },
+  "LLY": {
+   "name": "Eli Lilly",
+   "sector": "pharma-healthcare"
+  },
+  "JNJ": {
+   "name": "Johnson & Johnson",
+   "sector": "pharma-healthcare"
+  },
+  "ABBV": {
+   "name": "AbbVie",
+   "sector": "pharma-healthcare"
+  },
+  "JPM": {
+   "name": "JPMorgan Chase",
+   "sector": "banks"
+  },
+  "V": {
+   "name": "Visa",
+   "sector": "exchanges-payments"
+  },
+  "MA": {
+   "name": "Mastercard",
+   "sector": "exchanges-payments"
+  },
+  "BRK-B": {
+   "name": "Berkshire Hathaway",
+   "sector": "holdco-assetmgr"
+  },
+  "BN": {
+   "name": "Brookfield Corp",
+   "sector": "holdco-assetmgr",
+   "country": "CA"
+  },
+  "SHEL": {
+   "name": "Shell",
+   "sector": "oil-gas",
+   "country": "GB"
+  },
+  "XOM": {
+   "name": "ExxonMobil",
+   "sector": "oil-gas"
+  },
+  "KO": {
+   "name": "Coca-Cola",
+   "sector": "fmcg-consumer"
+  },
+  "PG": {
+   "name": "Procter & Gamble",
+   "sector": "fmcg-consumer"
+  },
+  "MCD": {
+   "name": "McDonald's",
+   "sector": "fmcg-consumer"
+  },
+  "GE": {
+   "name": "GE Aerospace",
+   "sector": "infra-capitalgoods"
+  },
+  "CAT": {
+   "name": "Caterpillar",
+   "sector": "infra-capitalgoods"
+  },
+  "NEE": {
+   "name": "NextEra Energy",
+   "sector": "utilities-power"
+  },
+  "TM": {
+   "name": "Toyota",
+   "sector": "auto",
+   "country": "JP"
+  },
+  "TSLA": {
+   "name": "Tesla",
+   "sector": "auto"
+  },
+  "UNP": {
+   "name": "Union Pacific",
+   "sector": "rail-freight"
+  },
+  "WM": {
+   "name": "Waste Management",
+   "sector": "waste-environmental"
+  },
+  "LIN": {
+   "name": "Linde",
+   "sector": "chemicals-cement",
+   "country": "US"
+  },
+  "BHP": {
+   "name": "BHP Group",
+   "sector": "metals-mining",
+   "country": "AU"
+  },
+  "ACN": {
+   "name": "Accenture",
+   "sector": "people-businesses",
+   "country": "US"
+  },
+  "SAP.DE": {
+   "name": "SAP",
+   "sector": "it-saas"
+  },
+  "SIE.DE": {
+   "name": "Siemens",
+   "sector": "infra-capitalgoods"
+  },
+  "ALV.DE": {
+   "name": "Allianz",
+   "sector": "insurance"
+  },
+  "MUV2.DE": {
+   "name": "Munich Re",
+   "sector": "insurance"
+  },
+  "DTE.DE": {
+   "name": "Deutsche Telekom",
+   "sector": "telecom-media"
+  },
+  "DB1.DE": {
+   "name": "Deutsche Börse",
+   "sector": "exchanges-payments"
+  },
+  "IFX.DE": {
+   "name": "Infineon",
+   "sector": "semiconductors"
+  },
+  "MC.PA": {
+   "name": "LVMH",
+   "sector": "fmcg-consumer"
+  },
+  "OR.PA": {
+   "name": "L'Oréal",
+   "sector": "fmcg-consumer"
+  },
+  "SU.PA": {
+   "name": "Schneider Electric",
+   "sector": "infra-capitalgoods"
+  },
+  "AI.PA": {
+   "name": "Air Liquide",
+   "sector": "chemicals-cement"
+  },
+  "AIR.PA": {
+   "name": "Airbus",
+   "sector": "infra-capitalgoods"
+  },
+  "SAF.PA": {
+   "name": "Safran",
+   "sector": "infra-capitalgoods"
+  },
+  "TTE.PA": {
+   "name": "TotalEnergies",
+   "sector": "oil-gas"
+  },
+  "SAN.PA": {
+   "name": "Sanofi",
+   "sector": "pharma-healthcare"
+  },
+  "EL.PA": {
+   "name": "EssilorLuxottica",
+   "sector": "pharma-healthcare"
+  },
+  "DG.PA": {
+   "name": "Vinci",
+   "sector": "infra-capitalgoods"
+  },
+  "BNP.PA": {
+   "name": "BNP Paribas",
+   "sector": "banks"
+  },
+  "ITX.MC": {
+   "name": "Inditex",
+   "sector": "retail-ecommerce"
+  },
+  "IBE.MC": {
+   "name": "Iberdrola",
+   "sector": "utilities-power"
+  },
+  "SAN.MC": {
+   "name": "Banco Santander",
+   "sector": "banks"
+  },
+  "ENEL.MI": {
+   "name": "Enel",
+   "sector": "utilities-power"
+  },
+  "ISP.MI": {
+   "name": "Intesa Sanpaolo",
+   "sector": "banks"
+  },
+  "RACE.MI": {
+   "name": "Ferrari",
+   "sector": "auto"
+  },
+  "PRX.AS": {
+   "name": "Prosus (owns ~23% of Tencent)",
+   "sector": "holdco-assetmgr"
+  },
+  "WKL.AS": {
+   "name": "Wolters Kluwer",
+   "sector": "generic"
+  },
+  "HEIA.AS": {
+   "name": "Heineken",
+   "sector": "fmcg-consumer"
+  },
+  "INGA.AS": {
+   "name": "ING Group",
+   "sector": "banks"
+  },
+  "ABI.BR": {
+   "name": "AB InBev",
+   "sector": "fmcg-consumer"
+  },
+  "AZN.L": {
+   "name": "AstraZeneca",
+   "sector": "pharma-healthcare"
+  },
+  "HSBA.L": {
+   "name": "HSBC",
+   "sector": "banks"
+  },
+  "ULVR.L": {
+   "name": "Unilever",
+   "sector": "fmcg-consumer"
+  },
+  "REL.L": {
+   "name": "RELX",
+   "sector": "generic"
+  },
+  "RIO.L": {
+   "name": "Rio Tinto",
+   "sector": "metals-mining"
+  },
+  "GSK.L": {
+   "name": "GSK",
+   "sector": "pharma-healthcare"
+  },
+  "DGE.L": {
+   "name": "Diageo",
+   "sector": "fmcg-consumer"
+  },
+  "LSEG.L": {
+   "name": "London Stock Exchange Group",
+   "sector": "exchanges-payments"
+  },
+  "BA.L": {
+   "name": "BAE Systems",
+   "sector": "infra-capitalgoods"
+  },
+  "RR.L": {
+   "name": "Rolls-Royce",
+   "sector": "infra-capitalgoods"
+  },
+  "CPG.L": {
+   "name": "Compass Group",
+   "sector": "people-businesses"
+  },
+  "EXPN.L": {
+   "name": "Experian",
+   "sector": "generic"
+  },
+  "NESN.SW": {
+   "name": "Nestlé",
+   "sector": "fmcg-consumer"
+  },
+  "NOVN.SW": {
+   "name": "Novartis",
+   "sector": "pharma-healthcare"
+  },
+  "ROG.SW": {
+   "name": "Roche",
+   "sector": "pharma-healthcare"
+  },
+  "UBSG.SW": {
+   "name": "UBS",
+   "sector": "banks"
+  },
+  "ZURN.SW": {
+   "name": "Zurich Insurance",
+   "sector": "insurance"
+  },
+  "ABBN.SW": {
+   "name": "ABB",
+   "sector": "infra-capitalgoods"
+  },
+  "CFR.SW": {
+   "name": "Richemont",
+   "sector": "fmcg-consumer"
+  },
+  "SIKA.SW": {
+   "name": "Sika",
+   "sector": "chemicals-cement"
+  },
+  "LONN.SW": {
+   "name": "Lonza",
+   "sector": "pharma-healthcare"
+  },
+  "BABA": {
+   "name": "Alibaba",
+   "sector": "retail-ecommerce",
+   "country": "CN"
+  },
+  "PDD": {
+   "name": "PDD Holdings (Temu)",
+   "sector": "retail-ecommerce",
+   "country": "CN"
+  },
+  "JD": {
+   "name": "JD.com",
+   "sector": "retail-ecommerce",
+   "country": "CN"
+  },
+  "BIDU": {
+   "name": "Baidu",
+   "sector": "it-saas",
+   "country": "CN"
+  },
+  "NTES": {
+   "name": "NetEase",
+   "sector": "it-saas",
+   "country": "CN"
+  },
+  "TCOM": {
+   "name": "Trip.com",
+   "sector": "aviation-hotels",
+   "country": "CN"
+  },
+  "YUMC": {
+   "name": "Yum China",
+   "sector": "fmcg-consumer",
+   "country": "CN"
+  },
+  "SONY": {
+   "name": "Sony",
+   "sector": "generic",
+   "country": "JP"
+  },
+  "MUFG": {
+   "name": "Mitsubishi UFJ",
+   "sector": "banks",
+   "country": "JP"
+  },
+  "SMFG": {
+   "name": "Sumitomo Mitsui",
+   "sector": "banks",
+   "country": "JP"
+  },
+  "MFG": {
+   "name": "Mizuho",
+   "sector": "banks",
+   "country": "JP"
+  },
+  "HMC": {
+   "name": "Honda",
+   "sector": "auto",
+   "country": "JP"
+  },
+  "INFY": {
+   "name": "Infosys",
+   "sector": "people-businesses",
+   "country": "IN"
+  },
+  "HDB": {
+   "name": "HDFC Bank",
+   "sector": "banks",
+   "country": "IN"
+  },
+  "IBN": {
+   "name": "ICICI Bank",
+   "sector": "banks",
+   "country": "IN"
+  },
+  "RDY": {
+   "name": "Dr. Reddy's",
+   "sector": "pharma-healthcare",
+   "country": "IN"
+  },
+  "SE": {
+   "name": "Sea Limited",
+   "sector": "retail-ecommerce",
+   "country": "SG"
+  },
+  "CPNG": {
+   "name": "Coupang",
+   "sector": "retail-ecommerce",
+   "country": "KR"
+  },
+  "KB": {
+   "name": "KB Financial",
+   "sector": "banks",
+   "country": "KR"
+  },
+  "CHT": {
+   "name": "Chunghwa Telecom",
+   "sector": "telecom-media",
+   "country": "TW"
+  },
+  "RY": {
+   "name": "Royal Bank of Canada",
+   "sector": "banks",
+   "country": "CA"
+  },
+  "SHOP": {
+   "name": "Shopify",
+   "sector": "it-saas",
+   "country": "CA"
+  },
+  "CNQ": {
+   "name": "Canadian Natural Resources",
+   "sector": "oil-gas",
+   "country": "CA"
+  },
+  "CP": {
+   "name": "Canadian Pacific Kansas City",
+   "sector": "rail-freight",
+   "country": "CA"
+  },
+  "NU": {
+   "name": "Nu Holdings",
+   "sector": "banks",
+   "country": "BR"
   }
+ }
 }
