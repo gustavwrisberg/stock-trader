@@ -65,6 +65,14 @@ class Valuer:
             s_now = self.shares[-1][1] * self.factors[self.shares[-1][0]]
             self.k = mcap_now_usd / (float(self.px.iloc[-1]) * s_now)  # ADR ratio etc.; 1.0 for US shares
 
+    def debug(self, day: pd.Timestamp) -> dict:
+        known = [(fl, v) for fl, v in self.shares if fl <= day.strftime("%Y-%m-%d")]
+        p = self.px[self.px.index <= day]
+        fx = self.fx[self.fx.index <= day].dropna() if self.fx is not None else None
+        return {"k": self.k, "price": float(p.iloc[-1]) if len(p) else None,
+                "shares": known[-1][1] if known else None, "split_factor": self.factors.get(known[-1][0]) if known else None,
+                "fx": float(fx.iloc[-1]) if fx is not None and len(fx) else None, "mcap_rep": self.mcap(day)}
+
     def mcap(self, day: pd.Timestamp):
         if self.k is None:
             return None
@@ -158,8 +166,8 @@ def main():
     cache_key = edgar.YEARS
 
     def score_one(job):
-        t, d = job
-        key = f"{cache_key}|{t}|{d.date()}"
+        t, d, with_val = job
+        key = f"{cache_key}|{'v' if with_val else 'nv'}|{t}|{d.date()}"
         if key in cache:
             return key, cache[key]
         co = companies[t]
@@ -169,23 +177,28 @@ def main():
             return key, None
         sector = uni[t]["sector"]
         comp = compute_metrics(frames, {}, sector)
-        comp["metrics"].update(valuation(frames, sector, valuers[t].mcap(d), comp["period"]))
+        if with_val:
+            comp["metrics"].update(valuation(frames, sector, valuers[t].mcap(d), comp["period"]))
+        f = frames["income"]
+        ni = f.loc["Net Income Common Stockholders"].iloc[0] if "Net Income Common Stockholders" in f.index else None
         r = score_company(t, uni[t]["name"], sector, as_of, comp, {}, sk.get("weight_preset", "default"))
         if r.get("error"):
             return key, {"error": r["error"]}
         return key, {"composite": r["composite"], "vetoed": r["vetoed"], "coverage": r["category_coverage"],
                      "period": r["period"], "filed": co.last_filed(as_of),
                      "gates": [g["id"] for g in r["gates"]], "n_metrics": len(r["metrics"]),
-                     "pe": (comp["metrics"].get("pe_x") or {}).get("value")}
+                     "pe": (comp["metrics"].get("pe_x") or {}).get("value"),
+                     "ni": None if ni is None or ni != ni else float(ni)}
 
-    jobs = [(t, d) for d in days for t in tickers]
+    jobs = [(t, d, v) for v in (True, False) for d in days for t in tickers]
     print(f"scoring {len(jobs)} company-quarters with the skill's score.py ...")
     with ThreadPoolExecutor(8) as ex:
         for key, r in ex.map(score_one, jobs):
             cache[key] = r
     SCORE_CACHE.parent.mkdir(parents=True, exist_ok=True)
     SCORE_CACHE.write_text(json.dumps(cache))
-    scores = {d: {t: cache.get(f"{cache_key}|{t}|{d.date()}") for t in tickers} for d in days}
+    scores = {d: {t: cache.get(f"{cache_key}|v|{t}|{d.date()}") for t in tickers} for d in days}
+    scores_nv = {d: {t: cache.get(f"{cache_key}|nv|{t}|{d.date()}") for t in tickers} for d in days}
 
     def ok(r):
         return r is not None and r.get("composite") is not None
@@ -193,9 +206,9 @@ def main():
     def pct(values: dict):
         return pd.Series(values, dtype=float).rank(pct=True).to_dict() if values else {}
 
-    def skill_rank(qw, mw):
+    def skill_rank(qw, mw, src=None):
         def fn(d, mom, px):
-            sc = scores.get(d, {})
+            sc = (src or scores).get(d, {})
             comp = {t: r["composite"] for t, r in sc.items() if ok(r)}
             q_pct, m_pct = pct(comp), pct(mom.to_dict())
             elig = {t: qw * q_pct[t] + mw * m_pct.get(t, 0) for t in comp
@@ -208,11 +221,20 @@ def main():
         m = mom[[t for t in mom.index if ok(sc.get(t))]]
         return list(m.sort_values(ascending=False).index)
 
+    def momentum_filtered(d, mom, px):
+        """Momentum ranking, with the skill only as a safety filter: drop vetoed stocks and scores below the minimum."""
+        sc = scores.get(d, {})
+        m = mom[[t for t in mom.index if ok(sc.get(t)) and not sc[t]["vetoed"] and sc[t]["composite"] >= sk["min_composite"]]]
+        return list(m.sort_values(ascending=False).index)
+
     runs = {
         "Skill score + momentum (the live rules)": dict(rank_fn=skill_rank(sk["quality_weight"], sk["momentum_weight"])),
         "Momentum only, same scored stocks (fair control)": dict(rank_fn=momentum_scored),
         "Momentum only, all covered stocks": dict(),
         "Skill score only (no momentum)": dict(rank_fn=skill_rank(1.0, 0.0)),
+        "Momentum, skill used only as a filter (skip vetoed and scores below 5)": dict(rank_fn=momentum_filtered),
+        "25% skill score + 75% momentum": dict(rank_fn=skill_rank(0.25, 0.75)),
+        "Skill score without valuation + momentum": dict(rank_fn=skill_rank(sk["quality_weight"], sk["momentum_weight"], scores_nv)),
     }
     rows = []
     for capital in (10_000.0, 100_000.0):
@@ -237,12 +259,18 @@ def main():
     for t in tickers:
         r = scores[last_d].get(t) or {}
         checks.append({"ticker": t, "reports_in": anchors[t]["currency"], "first_filing": companies[t].first_filed,
-                       "score_now": r.get("composite"), "pe_backtest": r.get("pe"), "pe_yahoo": anchors[t]["yahoo_pe"]})
+                       "score_now": r.get("composite"), "score_no_valuation": (scores_nv[last_d].get(t) or {}).get("composite"),
+                       "pe_backtest": r.get("pe"), "pe_yahoo": anchors[t]["yahoo_pe"], "net_income": r.get("ni"),
+                       "period": r.get("period"), **valuers[t].debug(last_d)})
+    # what each strategy would buy at the latest rebalance, to see the difference in practice
+    mom_last = (close[tickers].shift(SKIP) / close[tickers].shift(LOOKBACK) - 1).loc[last_d].dropna()
+    picks = {name: (kw.get("rank_fn") or (lambda d, m, px: list(m.sort_values(ascending=False).index)))(last_d, mom_last, None)[:8]
+             for name, kw in runs.items()}
 
     out = {"generated": pd.Timestamp.utcnow().isoformat(), "period": [str(close.index[LOOKBACK].date()), str(close.index[-1].date())],
            "covered": tickers, "not_covered_us": missing, "not_covered_europe": [t for t in all_tickers if "." in t],
            "rules": {"holdings": N, "rebalance": "quarterly", "keep_while_rank_within": BAND, **sk},
-           "notes": __doc__, "rows": rows, "coverage": cover, "checks": checks}
+           "notes": __doc__, "rows": rows, "coverage": cover, "checks": checks, "latest_top8": picks}
     (OUT / "skill_backtest.json").write_text(json.dumps(out, indent=1, default=str))
     df = pd.DataFrame(rows)
     md = ["# Skill score backtest (point-in-time, SEC EDGAR)", "", __doc__.strip(), "",
