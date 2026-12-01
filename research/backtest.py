@@ -63,7 +63,9 @@ def load(extra=()):
 
 
 def simulate(close, opn, fx, tickers, cm: CostModel, n=5, freq="M", band=None, lookback=252, skip=21,
-             trend=True, capital=10_000.0, tax=True, park=False, costs=True, custody_pct=0.0, custody_min=0.0):
+             trend=True, capital=10_000.0, tax=True, park=False, costs=True, custody_pct=0.0, custody_min=0.0,
+             rank_fn=None):
+    """rank_fn(day, momentum Series, close row) -> ranked tickers, replaces the momentum ranking when given."""
     band = band or n
     dates = close.index
     cash, shares = capital, {}
@@ -134,7 +136,7 @@ def simulate(close, opn, fx, tickers, cm: CostModel, n=5, freq="M", band=None, l
         if trend:
             ok = px[m.index] > sma.iloc[i][m.index]
             m = m[ok.fillna(False)]
-        ranked = list(m.sort_values(ascending=False).index)
+        ranked = rank_fn(d, m, px) if rank_fn else list(m.sort_values(ascending=False).index)
         rank = {t: k + 1 for k, t in enumerate(ranked)}
         keep = [t for t in shares if rank.get(t, 999) <= band]
         sells = [t for t in shares if t not in keep]
