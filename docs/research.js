@@ -63,13 +63,14 @@
   const hideTip = () => { tip.hidden = true; };
 
   const load = (name) => fetch(`data/research/${name}.json?v=${Date.now()}`).then((r) => r.ok ? r.json() : null).catch(() => null);
-  Promise.all(["backtest_results", "decision", "plan_lsb", "horizon", "timing", "house_5y"].map(load)).then(([bt, dec, plan, hor, tim, house]) => {
+  Promise.all(["backtest_results", "decision", "plan_lsb", "horizon", "timing", "house_5y", "skill_backtest"].map(load)).then(([bt, dec, plan, hor, tim, house, skl]) => {
     if (bt) rules(bt, dec);
+    if (skl) skillTest(skl);
     if (plan) planLsb(plan);
     if (hor) horizon(hor);
     if (tim) timing(tim);
     if (house) loan(house);
-    notes({ "Strategy rules": bt && bt.caveats, "Example plan": plan && plan.notes, "Saving vs investing": hor && hor.notes,
+    notes({ "Strategy rules": bt && bt.caveats, "Skill score": skl && skl.notes, "Example plan": plan && plan.notes, "Saving vs investing": hor && hor.notes,
       "When to start": tim && tim.notes, "Paying down a loan": house && house.notes });
     if (bt) $("#gen").textContent = `Strategy backtest run ${new Date(bt.generated).toLocaleDateString("en-GB", { dateStyle: "medium" })}.`;
   });
@@ -157,6 +158,43 @@
       const t = svgEl("text", { class: "end-label", x: l.cx + 12, y: l.cy + 4 }); t.textContent = l.text; svg.append(t);
     }
     host.append(svg);
+  }
+
+  // ── Skill score, point in time ────────────────────────────────────────────
+  function skillTest(d) {
+    $("#skill").hidden = false;
+    const live = (r) => r.name.startsWith("Skill score + momentum");
+    const fair = (r) => r.name.startsWith("Momentum only, same scored");
+    const cov = d.coverage || [];
+    const first = cov.find((c) => c.date >= d.period[0]) || cov[0], last = cov[cov.length - 1];
+    $("#skill-sub").textContent = `${d.covered.length} US-listed stocks, ${fmtDate(d.period[0])} to ${fmtDate(d.period[1])}, after Saxo fees and tax. ` +
+      (first && last ? `${first.scored} of them had annual reports to score in ${first.date.slice(0, 4)}, ${last.scored} by ${last.date.slice(0, 4)}.` : "");
+    let cap = 10000;
+    seg($("#skill-cap"), [{ label: "10,000 kr", value: 10000 }, { label: "100,000 kr", value: 100000 }], (v) => { cap = v; draw(); });
+    function draw() {
+      const rows = d.rows.filter((r) => r.capital === cap);
+      const a = rows.find(live), b = rows.find(fair);
+      if (a && b) {
+        const diff = a.cagr_pct - b.cagr_pct;
+        $("#skill-verdict").textContent = Math.abs(diff) < 1
+          ? `Adding the skill's score changed little: ${pct(a.cagr_pct)} a year against ${pct(b.cagr_pct)} for momentum alone on the same stocks.`
+          : diff > 0
+            ? `Adding the skill's score helped: ${pct(a.cagr_pct)} a year against ${pct(b.cagr_pct)} for momentum alone on the same stocks, with a worst drop of ${pct(a.max_drawdown_pct, 0)} against ${pct(b.max_drawdown_pct, 0)}.`
+            : `Adding the skill's score cost return: ${pct(a.cagr_pct)} a year against ${pct(b.cagr_pct)} for momentum alone on the same stocks, with a worst drop of ${pct(a.max_drawdown_pct, 0)} against ${pct(b.max_drawdown_pct, 0)}.`;
+      }
+      table($("#skill-table"), [
+        { label: "Strategy", get: (r) => r.name },
+        { label: "Per year", num: true, get: (r) => r.cagr_pct, fmt: pct },
+        { label: "2012–18", num: true, get: (r) => r.cagr_2012_2018_pct, fmt: pct },
+        { label: "2019–26", num: true, get: (r) => r.cagr_2019_now_pct, fmt: pct },
+        { label: "Worst drop", num: true, get: (r) => r.max_drawdown_pct, fmt: (v) => pct(v, 0) },
+        { label: "Worst year", num: true, get: (r) => r.worst_year_pct, fmt: (v) => pct(v, 0) },
+        { label: "Costs a year", num: true, get: (r) => r.costs_pct_per_year, fmt: (v) => v == null ? "–" : v.toFixed(2) + "%" },
+        { label: "Sharpe", num: true, get: (r) => r.sharpe, fmt: (v) => v == null ? "–" : v.toFixed(2) },
+        realCol(rows),
+      ], rows, live);
+    }
+    draw();
   }
 
   // ── Example plan ────────────────────────────────────────────────────────

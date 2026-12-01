@@ -24,7 +24,8 @@ from typing import Dict, List, Optional
 import pandas as pd
 
 CACHE = Path(__file__).resolve().parent / ".cache" / "edgar"
-UA = "stock-trader paper-trading research (github.com/gustavwrisberg/stock-trader) gustavwrisberg@users.noreply.github.com"
+# SEC asks every automated client to identify itself as "Name email" and refuses (403) anything else.
+UA = "Gustav Wrisberg 71879432+gustavwrisberg@users.noreply.github.com"
 ANNUAL_FORMS = {"10-K", "10-K/A", "10-KT", "20-F", "20-F/A", "40-F", "40-F/A"}
 YEARS = 4  # the live bot sees about four fiscal years from Yahoo; give the backtest the same depth
 
@@ -92,6 +93,7 @@ def _get(url: str, session) -> dict:
             return r.json()
         if r.status_code == 404:
             raise KeyError(url)
+        print(f"  SEC {r.status_code} for {url}: {r.text[:160]!r}")
         time.sleep(1.5 * (attempt + 1))  # SEC allows 10 requests a second; back off on 429/5xx
     r.raise_for_status()
     return {}

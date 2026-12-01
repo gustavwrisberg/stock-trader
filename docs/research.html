@@ -30,6 +30,7 @@
     <p class="lede">Every test uses real prices, Danish fees and the 17% aktiesparekonto tax. History is a guide to the range of outcomes, not a forecast. None of this is investment advice.</p>
     <nav class="jump" aria-label="Sections">
       <a href="#rules">Strategy rules</a>
+      <a href="#skill">Does the skill's score help?</a>
       <a href="#plan">An example plan</a>
       <a href="#horizon">Saving vs investing</a>
       <a href="#timing">When to start</a>
@@ -53,7 +54,20 @@
     <ul class="why" id="rules-why"></ul>
     <div class="scroll"><table class="grid" id="rules-table"></table></div>
     <button type="button" class="more" id="rules-more">Show all variants</button>
-    <p class="caveat-inline">Every stock on the list is one of today's big companies, chosen with hindsight, so every stock result looks better than it really was. The fair comparison is the equal-weight hold of the same stocks. The skill's own score can't be backtested, so these rules use momentum only.</p>
+    <p class="caveat-inline">Every stock on the list is one of today's big companies, chosen with hindsight, so every stock result looks better than it really was. The fair comparison is the equal-weight hold of the same stocks. These rules use momentum only; the skill's own score is tested in the next section.</p>
+  </section>
+
+  <section class="panel" id="skill" aria-labelledby="skill-title" hidden>
+    <div class="panel-head">
+      <div>
+        <h2 id="skill-title">Does the skill's score help?</h2>
+        <p class="sub" id="skill-sub"></p>
+      </div>
+      <div class="seg" role="group" aria-label="Starting amount" id="skill-cap"></div>
+    </div>
+    <p class="plan-lede" id="skill-verdict"></p>
+    <div class="scroll"><table class="grid" id="skill-table"></table></div>
+    <p class="caveat-inline" id="skill-caveat">Scores are rebuilt at every rebalance from the annual reports filed with the US regulator (SEC EDGAR) by that day, as first reported, and scored by the skill's own script. Only US-listed companies file there, so the European listings are left out, and Asian companies only have scores from about 2018. The fair comparison is momentum on the same scored stocks: both share the same hindsight in the stock list.</p>
   </section>
 
   <section class="panel" id="plan" aria-labelledby="plan-title">
