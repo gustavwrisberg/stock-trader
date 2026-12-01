@@ -98,9 +98,12 @@ def main() -> None:
         mkt = {k: v.iloc[:-args.demo_offset] for k, v in mkt.items()}
     mkt["Close"], mkt["Open"] = feed.clean_prices(mkt["Close"], mkt["Open"], ccy)
     close_all = mkt["Close"]
-    cov = close_all[tickers].notna().sum(axis=1)
-    print("Stocks with a close, last 4 days: " + ", ".join(f"{d.date()} {int(n)}" for d, n in cov.tail(4).items()))
-    as_of_ts = cov[cov >= 0.6 * len(tickers)].index[-1]  # 60%: European and US holidays differ
+    # the run happens after the US close, so the US-listed stocks date it; European stocks are valued at
+    # their latest close (Yahoo sometimes posts European closes late, and holidays differ)
+    us = [t for t in tickers if ccy[t] == "USD"]
+    cov = close_all[us].notna().sum(axis=1)
+    print("US-listed stocks with a close, last 4 days: " + ", ".join(f"{d.date()} {int(n)}/{len(us)}" for d, n in cov.tail(4).items()))
+    as_of_ts = cov[cov >= 0.8 * len(us)].index[-1]
     as_of = as_of_ts.strftime("%Y-%m-%d")
     trim = {k: v[v.index <= as_of_ts] for k, v in mkt.items()}
     fx = {}
