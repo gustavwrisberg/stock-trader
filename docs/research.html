@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Backtests: what history says about the plans</title>
-<meta name="description" content="Backtests behind the paper trader: strategy rules, an Example plan, and when investing beats saving.">
+<meta name="description" content="Backtests behind the paper trader: strategy rules and whether the stock-analysis skill's score helps.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
@@ -26,15 +26,11 @@
 
 <main id="main" class="wrap">
   <section class="hero">
-    <h1 class="verdict">What history says about each plan.</h1>
+    <h1 class="verdict">What history says about the strategy.</h1>
     <p class="lede">Every test uses real prices, Danish fees and the 17% aktiesparekonto tax. History is a guide to the range of outcomes, not a forecast. None of this is investment advice.</p>
     <nav class="jump" aria-label="Sections">
       <a href="#rules">Strategy rules</a>
       <a href="#skill">Does the skill's score help?</a>
-      <a href="#plan">An example plan</a>
-      <a href="#horizon">Saving vs investing</a>
-      <a href="#timing">When to start</a>
-      <a href="#loan">Paying down a loan</a>
     </nav>
   </section>
 
@@ -72,55 +68,9 @@
     <p class="caveat-inline" id="skill-caveat">Scores are rebuilt at every rebalance from the annual reports filed with the US regulator (SEC EDGAR) by that day, as first reported, and scored by the skill's own script. Only US-listed companies file there, so the European listings are left out, and Asian companies only have scores from about 2018. The stock list holds only companies that turned out well, including some the skill marked down for years (Tesla, for one), while the failures the skill would have avoided are missing. That hindsight works against the skill, so read its gap to momentum as the worst case.</p>
   </section>
 
-  <section class="panel" id="plan" aria-labelledby="plan-title">
-    <div class="panel-head"><div>
-      <h2 id="plan-title">An example plan on an aktiesparekonto</h2>
-      <p class="sub" id="plan-sub"></p>
-    </div></div>
-    <div class="scroll"><table class="grid" id="plan-table"></table></div>
-    <p class="caveat-inline">The mixed plans were never rebalanced, so the stock part grew to dominate and their numbers are flattered. The index fund rows are the most trustworthy.</p>
-  </section>
 
-  <section class="panel" id="horizon" aria-labelledby="horizon-title">
-    <div class="panel-head">
-      <div>
-        <h2 id="horizon-title">Saving: index fund or savings account?</h2>
-        <p class="sub" id="horizon-sub"></p>
-      </div>
-      <div class="seg" role="group" aria-label="Plan" id="horizon-plan">
-        <button type="button" data-plan="Index fund" aria-pressed="true">Invest all</button>
-        <button type="button" data-plan="Index fund, glide to savings">Move to savings at the end</button>
-      </div>
-    </div>
-    <div class="legend" id="horizon-legend"></div>
-    <div class="chart" id="horizon-chart" role="img" aria-label="Share of start dates where the index fund beat savings, and where it ended below 80,000 kr, by years until buying"></div>
-    <div class="scroll"><table class="grid" id="horizon-table"></table></div>
-    <p class="caveat-inline">S&amp;P 500 history from 1993. US stocks did unusually well in this period, so the investing results are on the kind side.</p>
-  </section>
 
-  <section class="panel" id="timing" aria-labelledby="timing-title">
-    <div class="panel-head"><div>
-      <h2 id="timing-title">When to start: all at once, spread out, or after a fall?</h2>
-      <p class="sub" id="timing-sub"></p>
-    </div></div>
-    <div class="scroll"><table class="grid" id="timing-table"></table></div>
-    <p class="caveat-inline">Only a handful of separate market falls are in this history, so "after a fall" means no clear advantage, not a rule.</p>
-  </section>
 
-  <section class="panel" id="loan" aria-labelledby="loan-title">
-    <div class="panel-head">
-      <div>
-        <h2 id="loan-title">Paying down a loan versus investing</h2>
-        <p class="sub" id="loan-sub"></p>
-      </div>
-      <div class="filters">
-        <div class="seg" role="group" aria-label="Market history" id="loan-index"></div>
-        <div class="seg" role="group" aria-label="Loan rate" id="loan-rate"></div>
-      </div>
-    </div>
-    <div class="scroll"><table class="grid" id="loan-table"></table></div>
-    <p class="caveat-inline">Results are the debt removed after 5 years. Money put on the loan earns its interest after the 33% deduction, risk free. The MSCI World history covers only one long rising market.</p>
-  </section>
 
   <section class="method">
     <h2>How these were tested</h2>
@@ -135,6 +85,6 @@
 </footer>
 
 <div class="tooltip" id="tip" role="status" aria-live="polite" hidden></div>
-<script src="research.js?v=7"></script>
+<script src="research.js?v=8"></script>
 </body>
 </html>
