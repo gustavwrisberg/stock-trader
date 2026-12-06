@@ -11,19 +11,36 @@ import pandas as pd
 FIELDS = ("Open", "Close", "Adj Close", "Dividends", "Stock Splits")
 
 
-def fetch_market(tickers: List[str], period: str = "2y") -> Dict[str, pd.DataFrame]:
+def fetch_market(tickers: List[str], period: str = "2y", batch: int = 150) -> Dict[str, pd.DataFrame]:
     """Raw (split-adjusted, not dividend-adjusted) Open/Close for trading and valuation, Adj Close
-    (total return) for momentum signals, plus dividends and splits so they can be booked explicitly."""
+    (total return) for momentum signals, plus dividends and splits so they can be booked explicitly.
+    Downloads in batches (Yahoo throttles one huge request) and retries tickers that came back empty."""
+    import time
     import yfinance as yf
 
-    df = yf.download(tickers, period=period, auto_adjust=False, actions=True, progress=False, threads=True)
-    out = {}
-    for f in FIELDS:
-        x = df[f] if f in df.columns.get_level_values(0) else pd.DataFrame(index=df.index, columns=tickers)
-        if isinstance(x, pd.Series):
-            x = x.to_frame(name=tickers[0])
-        x.index = pd.to_datetime(x.index).tz_localize(None).normalize()
-        out[f] = x.sort_index()
+    def one(chunk):
+        df = yf.download(chunk, period=period, auto_adjust=False, actions=True, progress=False, threads=True)
+        got = {}
+        for f in FIELDS:
+            x = df[f] if len(df) and f in df.columns.get_level_values(0) else pd.DataFrame(index=df.index, columns=chunk)
+            if isinstance(x, pd.Series):
+                x = x.to_frame(name=chunk[0])
+            x = x.reindex(columns=chunk)
+            x.index = pd.to_datetime(x.index).tz_localize(None).normalize()
+            got[f] = x
+        return got
+
+    parts = [one(tickers[i:i + batch]) for i in range(0, len(tickers), batch)]
+    out = {f: pd.concat([p[f] for p in parts], axis=1).sort_index() for f in FIELDS}
+    empty = [t for t in tickers if out["Close"][t].dropna().empty]
+    if empty:
+        time.sleep(5)
+        retry = one(empty)
+        for f in FIELDS:
+            out[f] = out[f].drop(columns=empty).join(retry[f], how="outer").sort_index()
+        still = [t for t in empty if out["Close"][t].dropna().empty]
+        print(f"Retried {len(empty)} empty series; still empty: {', '.join(still) or 'none'}")
+    out = {f: x.loc[:, ~x.columns.duplicated()] for f, x in out.items()}
     out["Dividends"] = out["Dividends"].fillna(0.0)
     out["Stock Splits"] = out["Stock Splits"].fillna(0.0)
     return out
@@ -63,7 +80,8 @@ def demo_prices(tickers: List[str], days: int = 520, seed: int = 7) -> pd.DataFr
         vol = rng.uniform(0.010, 0.025)
         out[t] = 100 * np.exp(np.cumsum(rng.normal(drift, vol, days)))
         if t.endswith("=X"):  # FX rate in DKK, low volatility; EUR is pegged
-            base = {"EUR": 7.46, "GBP": 8.6, "CHF": 8.0, "SEK": 0.68}.get(t[:3], 6.5)
+            base = {"EUR": 7.46, "GBP": 8.6, "CHF": 8.0, "SEK": 0.68, "NOK": 0.62, "JPY": 0.043, "HKD": 0.83,
+                    "SGD": 4.9, "CNY": 0.9, "ZAR": 0.36}.get(t[:3], 6.5)
             out[t] = base * np.exp(np.cumsum(rng.normal(0, 0.0003 if t.startswith("EUR") else 0.004, days)))
     return pd.DataFrame(out, index=idx)
 
@@ -119,7 +137,7 @@ def demo_statements(ticker: str, seed: int) -> Dict[str, Any]:
 
 def clean_prices(close: pd.DataFrame, opn: pd.DataFrame | None, ccy: Dict[str, str], log=print):
     """Fix the two Yahoo errors that matter for a multi-currency universe, in place-safe copies:
-    1. London prices that jump between pence and pounds for a stretch (a 100x step) are put back in pence.
+    1. London and Johannesburg prices that jump between pence/cents and pounds/rand for a stretch (a 100x step) are put back in pence.
     2. Isolated bad prints (a close or open far from the surrounding prices, e.g. an open of 0) become gaps.
     A stock's own big moves survive: only prices more than 3x away from the 11-day median are touched,
     and opens more than 2x away from that day's surroundings."""
@@ -131,7 +149,7 @@ def clean_prices(close: pd.DataFrame, opn: pd.DataFrame | None, ccy: Dict[str, s
         if s.dropna().empty:
             continue
         n = 0
-        if ccy.get(t) == "GBp":
+        if ccy.get(t) in ("GBp", "ZAc"):
             # a step of ~100x between two trading days is a units switch, not a price move:
             # count the switches and scale every stretch to the units of the latest price
             v = s.dropna()

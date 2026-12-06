@@ -50,8 +50,9 @@ class CostModel:
 
     def min_commission_dkk(self, ccy: str, fx_dkk: float, eur_dkk: float) -> float:
         """The exchange's minimum commission in DKK. fx_dkk is DKK per price unit (per penny for GBp)."""
-        major = "GBP" if ccy == "GBp" else ccy
-        per_major = fx_dkk * (100 if ccy == "GBp" else 1)
+        from trader.markets import major as _major, unit_scale
+        major = _major(ccy)
+        per_major = fx_dkk / unit_scale(ccy)
         if self.commission_min and major in self.commission_min:
             m = self.commission_min[major] * per_major
         elif ccy == "USD":

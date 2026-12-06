@@ -12,7 +12,7 @@ This repo runs that experiment every weekday with paper money. Three portfolios 
 
 | Portfolio | How it picks |
 |---|---|
-| **Skill-scored** | Scores 113 large companies from the US, Europe and Asia with the [stock-analysis skill](https://github.com/alirezarezvani/claude-skills/tree/main/finance/skills/stock-analysis), which grades each company's fundamentals against its own sector. Ranks them half on that score and half on 12-month price momentum, and holds the top 4. |
+| **Skill-scored** | Scores the watchlist (the original 113 large companies plus the biggest Saxo-tradable stocks in Europe, Asia and Africa) with the [stock-analysis skill](https://github.com/alirezarezvani/claude-skills/tree/main/finance/skills/stock-analysis), which grades each company's fundamentals against its own sector. Ranks them half on that score and half on 12-month price momentum, and holds the top 4. |
 | **Momentum only** | The same rules without the skill. If Skill-scored doesn't beat this one, the skill isn't adding anything. |
 | **S&P 500 index fund** | Buys Vanguard S&P 500 UCITS ETF once and holds it. This is the "do nothing" alternative every strategy has to beat. |
 
@@ -41,14 +41,21 @@ All of these settings are in [`config/broker.json`](config/broker.json).
 
 ### Which stocks it can buy
 
-[`config/universe.json`](config/universe.json) lists 113 companies:
+[`config/universe.json`](config/universe.json) started with 113 companies:
 
-- **63 trading in US dollars:** large US companies, plus Asian and other foreign companies through their US listings (ADRs), such as Alibaba, PDD, Sony, Mitsubishi UFJ, HDFC Bank, TSMC and Shopify. Hong Kong and Tokyo trade in lots of 100 shares, which a 10,000 kr account can't afford, so the US listing is the realistic way in.
+- **63 trading in US dollars:** large US companies, plus Asian and other foreign companies through their US listings (ADRs), such as Alibaba, PDD, Sony, Mitsubishi UFJ, HDFC Bank, TSMC and Shopify.
 - **29 in euros:** Xetra, Paris, Amsterdam, Milan, Madrid and Brussels, for example SAP, Siemens, LVMH, Airbus, Inditex and Ferrari.
 - **12 in pounds:** London, for example AstraZeneca, HSBC, Unilever and RELX. London prices are in pence.
 - **9 in Swiss francs:** for example Nestlé, Novartis, Roche and ABB.
 
-The code works out the currency from the Yahoo Finance suffix (`.DE`, `.PA`, `.L`, `.SW` and so on). To add a company, add a line with its Yahoo symbol, name and skill sector. Then run Actions → **Check universe**, which confirms Yahoo has its prices, currency and financial statements.
+**Europe, Asia and Africa add-on (December 2026).** On top of those, the bot watches the 100 biggest stocks in Europe, the 100 biggest in Asia and every sizeable African stock that a Danish Saxo client can buy (about 300 more). The candidate pools are in [`config/universe_candidates.json`](config/universe_candidates.json); Actions → **Build universe** ranks them by market cap in US dollars and appends the biggest to `config/universe.json` with a `region` tag, never removing what was there. Stocks already on the list count towards a region's 100.
+
+- **Where they trade:** home exchanges Saxo offers (Stockholm, Oslo, Copenhagen, Helsinki, Dublin, Lisbon, Vienna, Tokyo, Hong Kong, Singapore, Johannesburg, and Shanghai/Shenzhen through Stock Connect), or a US listing where the home market isn't offered (Taiwan, Korea, India, most Chinese tech). Samsung, SK Hynix, Reliance and the Nigerian, Egyptian and Moroccan markets have no line a Danish Saxo client can buy, so they are missing.
+- **Lot sizes are ignored.** Tokyo, Hong Kong and mainland China trade in lots of usually 100 shares, so a real 10,000 kr account often couldn't buy one lot. The paper model pretends single shares can be bought; the Saxo practice executor would be refused on those markets.
+- **Costs:** the minimum commission for each new currency is in `config/broker.json`. The Asian, Nordic and Johannesburg minimums are estimates; check them against Saxo's price list.
+- **Momentum handles the mix:** 12-1 month momentum is measured on prices converted to kroner over the same calendar window for every market, so different holidays and currencies line up and a stock is ranked on what it returned to a Danish investor. A stock with no new price for 10 days (suspended or delisted) is not ranked. Company statements are refreshed in batches of 120 a day, oldest first, so a full refresh takes about a week and a new stock gets its skill score within a few days.
+
+The code works out the currency from the Yahoo Finance suffix (`.DE`, `.PA`, `.L`, `.T`, `.HK`, `.JO` and so on). To add a company, add a line with its Yahoo symbol, name and skill sector. Then run Actions → **Check universe**, which confirms Yahoo has its prices, currency and financial statements.
 
 ### Why these rules
 

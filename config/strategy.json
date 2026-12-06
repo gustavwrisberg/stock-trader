@@ -10,7 +10,9 @@
     "lookback_days": 252,
     "skip_recent_days": 21,
     "trend_sma_days": 200,
-    "trend_filter": false
+    "trend_filter": false,
+    "max_stale_days": 10,
+    "currency": "DKK"
   },
   "skill_strategy": {
     "label": "Skill-scored",
@@ -23,5 +25,6 @@
     "daily_drop_pct": -3.0,
     "send_email": true,
     "site_url": "https://gustavwrisberg.github.io/stock-trader/"
-  }
+  },
+  "fundamentals_max_per_run": 120
 }

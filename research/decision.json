@@ -17,7 +17,8 @@
   "The 200-day trend filter did not improve results in this test, so it is off.",
   "Expect deep falls: the chosen rules dropped 42% at their worst, against 33% for the index fund.",
   "4 holdings keeps each position near 2,500 kr, large enough that the $1 minimum commission stays under 0.3% of a trade.",
-  "The skill's quality score cannot be backtested (no point-in-time fundamentals), so its value is measured live against the Momentum-only control."
+  "The skill's quality score cannot be backtested (no point-in-time fundamentals), so its value is measured live against the Momentum-only control.",
+  "December 2026: the universe grew with the biggest Saxo-tradable stocks in Europe, Asia and Africa. Momentum is now measured on prices converted to kroner over the same calendar year for every market, so a Tokyo and a New York stock are ranked on what they returned to a Danish investor, and a stock with no new price for 10 days is not ranked. The rules above were tested on the earlier, mostly US list."
  ],
  "rows": [
   {

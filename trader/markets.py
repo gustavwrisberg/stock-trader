@@ -1,7 +1,8 @@
 """Where each stock trades: currency, country (for dividend tax) and its Saxo exchange codes.
 
 Tickers are Yahoo Finance symbols. The suffix tells the exchange; no suffix means a US listing in USD.
-London prices are quoted in pence ("GBp"), so a pence price converts at GBP/DKK divided by 100.
+London prices are quoted in pence ("GBp") and Johannesburg prices in cents ("ZAc"), so those convert at
+the major currency's DKK rate divided by 100.
 """
 from __future__ import annotations
 
@@ -19,16 +20,31 @@ SUFFIX: Dict[str, Tuple[str, str, List[str]]] = {
     ".L": ("GBp", "GB", ["xlon"]),
     ".SW": ("CHF", "CH", ["xswx", "xvtx"]),
     ".CO": ("DKK", "DK", ["xcse"]),
+    ".ST": ("SEK", "SE", ["xsto"]),
+    ".OL": ("NOK", "NO", ["xosl"]),
+    ".IR": ("EUR", "IE", ["xdub", "xmsm"]),
+    ".LS": ("EUR", "PT", ["xlis"]),
+    ".VI": ("EUR", "AT", ["xwbo", "xvie"]),
+    ".T": ("JPY", "JP", ["xtks"]),
+    ".HK": ("HKD", "HK", ["xhkg"]),
+    ".SI": ("SGD", "SG", ["xses"]),
+    ".SS": ("CNY", "CN", ["xssc", "xshg"]),   # Shanghai A-shares via Stock Connect
+    ".SZ": ("CNY", "CN", ["xszc", "xshe"]),   # Shenzhen A-shares via Stock Connect
+    ".JO": ("ZAc", "ZA", ["xjse"]),
 }
 US_EXCHANGES = ["xnas", "xnys", "arcx", "bats", "xase"]
 
 # Yahoo FX symbols quoting 1 unit of the currency in DKK
-FX_SYMBOL = {"USD": "DKK=X", "EUR": "EURDKK=X", "GBP": "GBPDKK=X", "CHF": "CHFDKK=X", "SEK": "SEKDKK=X"}
+FX_SYMBOL = {"USD": "DKK=X", "EUR": "EURDKK=X", "GBP": "GBPDKK=X", "CHF": "CHFDKK=X", "SEK": "SEKDKK=X",
+             "NOK": "NOKDKK=X", "JPY": "JPYDKK=X", "HKD": "HKDDKK=X", "SGD": "SGDDKK=X", "CNY": "CNYDKK=X",
+             "ZAR": "ZARDKK=X"}
+# currencies quoted in hundredths of the major unit: (major currency, scale)
+MINOR = {"GBp": ("GBP", 0.01), "ZAc": ("ZAR", 0.01)}
 PEGGED = {"EUR": 7.46}  # DKK is pegged to EUR: fallback if the feed has a gap
 
 
 def _split(ticker: str) -> Tuple[str, Optional[str]]:
-    for suf in SUFFIX:
+    for suf in sorted(SUFFIX, key=len, reverse=True):
         if ticker.upper().endswith(suf):
             return ticker[: -len(suf)], suf
     return ticker, None
@@ -50,12 +66,12 @@ def country(ticker: str, meta: Optional[dict] = None) -> str:
 
 
 def major(ccy: str) -> str:
-    """The currency an FX rate is quoted for: pence trade as GBp but convert as GBP."""
-    return "GBP" if ccy == "GBp" else ccy
+    """The currency an FX rate is quoted for: pence trade as GBp but convert as GBP (cents: ZAc -> ZAR)."""
+    return MINOR[ccy][0] if ccy in MINOR else ccy
 
 
 def unit_scale(ccy: str) -> float:
-    return 0.01 if ccy == "GBp" else 1.0
+    return MINOR[ccy][1] if ccy in MINOR else 1.0
 
 
 def fx_symbols(currencies) -> List[str]:
@@ -73,3 +89,18 @@ def saxo_lookup(ticker: str) -> Tuple[str, List[str]]:
     if suf:
         return base.replace("-", ".").upper(), SUFFIX[suf][2]
     return ticker.replace("-", ".").upper(), US_EXCHANGES
+
+
+EUROPE = {"GB", "DE", "FR", "NL", "IT", "ES", "BE", "FI", "IE", "CH", "DK", "SE", "NO", "PT", "AT", "LU"}
+ASIA = {"JP", "CN", "HK", "TW", "KR", "IN", "SG", "ID", "TH", "MY", "PH"}
+AFRICA = {"ZA", "NG", "EG", "MA", "KE", "GH"}
+
+
+def region(ticker: str, meta: Optional[dict] = None) -> str:
+    """Europe, Asia, Africa, Oceania or Americas: a universe entry's "region" wins, else its home country decides."""
+    if meta and meta.get("region"):
+        return meta["region"]
+    c = country(ticker, meta)
+    if c in ("AU", "NZ"):
+        return "Oceania"
+    return "Europe" if c in EUROPE else "Asia" if c in ASIA else "Africa" if c in AFRICA else "Americas"

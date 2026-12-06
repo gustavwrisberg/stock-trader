@@ -56,7 +56,8 @@
   const local = (v, c) => {
     if (v == null) return "–";
     const n = Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    return { USD: "$" + n, EUR: "€" + n, GBp: n + "p", GBP: "£" + n, CHF: "CHF " + n, DKK: n + " kr" }[c || "USD"] || n + " " + c;
+    return { USD: "$" + n, EUR: "€" + n, GBp: n + "p", GBP: "£" + n, CHF: "CHF " + n, DKK: n + " kr", JPY: "¥" + n,
+      HKD: "HK$" + n, SGD: "S$" + n, ZAc: n + "c", ZAR: "R" + n, SEK: n + " SEK", NOK: n + " NOK", CNY: "CN¥" + n }[c || "USD"] || n + " " + c;
   };
   const compact = (v, step) => {
     const k = v >= 1000 ? (v / 1000).toFixed(step < 1000 ? 1 : 0) + "k" : String(v);
@@ -89,7 +90,7 @@
     $("#gen").textContent = `Last run ${gen.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}. Skill version: ${D.skill.version}`;
     $("#chart-title").textContent = `Value of ${money(D.config.starting_cash)}`;
     if (CCY !== "USD" && D.fx_usd) {
-      $("#fx-note").textContent = `Amounts are in ${CCY === "DKK" ? "Danish kroner" : CCY}. The stocks trade in US dollars, euros, pounds and Swiss francs, so values convert at each day's rate (today 1 USD = ${D.fx_usd.toFixed(2)} ${CCY === "DKK" ? "kr" : CCY}${D.fx && D.fx.EUR ? `, 1 EUR = ${D.fx.EUR.toFixed(2)}` : ""}${D.fx && D.fx.GBp ? `, 1 GBP = ${(D.fx.GBp * 100).toFixed(2)}` : ""}${D.fx && D.fx.CHF ? `, 1 CHF = ${D.fx.CHF.toFixed(2)}` : ""}) and currency moves count, as they would for you.`;
+      $("#fx-note").textContent = fxNote();
       $("#fx-note").hidden = false;
     }
     if (D.demo) {
@@ -306,6 +307,21 @@
       el("b", { text: c.toFixed(1) }), el("span", { class: "grade", text: grade || "" }));
   }
 
+  function fxNote() {
+    const kr = CCY === "DKK" ? "kr" : CCY;
+    const fx = D.fx || {};
+    const major = { GBp: ["GBP", 100], ZAc: ["ZAR", 100] };
+    const shown = ["EUR", "GBp", "CHF", "JPY", "HKD"].filter((c) => fx[c]).map((c) => {
+      const [name, k] = major[c] || [c, 1];
+      const per = c === "JPY" ? 100 : 1;
+      return `${per} ${name} = ${(fx[c] * k * per).toFixed(2)}`;
+    });
+    const n = Object.keys(fx).filter((c) => c !== "DKK").length;
+    return `Amounts are in ${CCY === "DKK" ? "Danish kroner" : CCY}. The stocks trade in ${n} currencies, so values convert at each day's rate ` +
+      `(today 1 USD = ${D.fx_usd.toFixed(2)} ${kr}${shown.length ? ", " + shown.join(", ") : ""}) and currency moves count, as they would for you. ` +
+      `Momentum is measured in kroner too, so every market is ranked on what it returned to a Danish investor.`;
+  }
+
   // ── today ───────────────────────────────────────────────────────────────
   function renderToday() {
     const ul = $("#today"); ul.replaceChildren();
@@ -342,14 +358,28 @@
   }
 
   // ── scoreboard ──────────────────────────────────────────────────────────
-  let sortKey = "rank", sortDir = 1, open = new Set();
+  let sortKey = "rank", sortDir = 1, open = new Set(), region = "all", boardLimit = 60;
   function renderBoard() {
-    $("#filter").oninput = drawBoard;
+    $("#filter").oninput = () => { boardLimit = 60; drawBoard(); };
+    const tabs = $("#region-tabs");
+    // only offer regions that have stocks
+    tabs.querySelectorAll("button").forEach((b) => {
+      const n = b.dataset.region === "all" ? D.universe.length : D.universe.filter((r) => r.region === b.dataset.region).length;
+      b.hidden = !n; b.textContent = `${b.dataset.region === "all" ? "All" : b.dataset.region} ${n}`;
+    });
+    tabs.onclick = (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      region = b.dataset.region; boardLimit = 60;
+      tabs.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      drawBoard();
+    };
+    $("#board-more").onclick = () => { boardLimit = Infinity; drawBoard(); };
     drawBoard();
   }
   function drawBoard() {
     const q = $("#filter").value.trim().toLowerCase();
-    let rows = D.universe.filter((r) => !q || [r.ticker, r.name, short(r.sector_key)].join(" ").toLowerCase().includes(q));
+    let rows = D.universe.filter((r) => (region === "all" || r.region === region) &&
+      (!q || [r.ticker, r.name, short(r.sector_key), r.country, r.region].join(" ").toLowerCase().includes(q)));
     const keyFn = {
       rank: (r) => r.skill_rank ?? 900 - (r.composite ?? 0),
       score: (r) => -(r.composite ?? -1),
@@ -357,6 +387,11 @@
       ticker: (r) => r.ticker,
     }[sortKey];
     rows = rows.slice().sort((a, b) => { const A = keyFn(a), B = keyFn(b); return (A < B ? -1 : A > B ? 1 : 0) * sortDir; });
+    const total = rows.length;
+    rows = rows.slice(0, boardLimit);
+    const more = $("#board-more");
+    more.hidden = total <= rows.length;
+    more.textContent = `Show all ${total} stocks`;
 
     const head = (key, label, cls) => el("th", { class: cls || "" },
       el("button", { type: "button", "aria-sort": sortKey === key ? (sortDir === 1 ? "descending" : "ascending") : null,
@@ -476,7 +511,7 @@
     $("#cost-table").replaceChildren(el("tbody", {}, costs.map(([k, v]) => el("tr", {}, el("th", { scope: "row", text: k }), el("td", { text: v })))));
     const R = D.research;
     if (R && R.rows) {
-      $("#research-intro").textContent = `Tested on prices from ${fmtDate(R.period[0])} to ${fmtDate(R.period[1])}, starting with 10,000 kr and paying the costs above. All ${(D.universe || []).length || 38} stocks are today's big companies, which flatters every row, so the fair comparison is the equal-weight hold of the same stocks.`;
+      $("#research-intro").textContent = `Tested on prices from ${fmtDate(R.period[0])} to ${fmtDate(R.period[1])}, starting with 10,000 kr and paying the costs above. The test's 38 stocks are today's big US and European companies, which flatters every row, so the fair comparison is the equal-weight hold of the same stocks.`;
       $("#research-table").replaceChildren(
         el("thead", {}, el("tr", {}, el("th", { text: "Approach" }), el("th", { class: "num", text: "Per year" }), el("th", { class: "num hide-sm", text: "2012–18" }),
           el("th", { class: "num hide-sm", text: "2019–26" }), el("th", { class: "num", text: "Worst drop" }), el("th", { class: "num hide-sm", text: "Costs a year" }))),

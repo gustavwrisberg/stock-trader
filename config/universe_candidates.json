@@ -1,0 +1,1918 @@
+{
+ "_note": "Candidate pools for the Europe/Asia/Africa add-on. scripts/build_universe.py (Actions -> Build universe) ranks each region by market cap in USD, keeps the biggest N (stocks already in config/universe.json count towards N) and appends the new ones to config/universe.json. Only stocks Saxo lists for a Danish client are here: home-exchange lines on Saxo's exchanges, or a US ADR where the home market isn't offered (Taiwan, Korea, India, most of mainland China). Big names with no tradable line are missing on purpose: Samsung, SK Hynix, Reliance, Saudi Aramco, Nigerian/Egyptian/Moroccan listings.",
+ "keep": {
+  "Europe": 100,
+  "Asia": 100,
+  "Africa": 100
+ },
+ "min_market_cap_usd_bn": {
+  "Europe": 5,
+  "Asia": 5,
+  "Africa": 0.5
+ },
+ "regions": {
+  "Europe": [
+   {
+    "ticker": "RMS.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "CS.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "GLE.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ACA.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "BN.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "RI.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "KER.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "HO.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "AM.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "DSY.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "CAP.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ENGI.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ORA.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SGO.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "LR.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ML.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "PUB.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "VIE.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "BVI.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "RNO.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "EN.PA",
+    "region": "Europe"
+   },
+   {
+    "ticker": "RHM.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ENR.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "DBK.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "CBK.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "MBG.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "BMW.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "VOW3.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "P911.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "BAS.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "BAYN.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ADS.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "MRK.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "EOAN.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "RWE.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "DHL.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "HNR1.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "VNA.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "MTX.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "HEI.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "DTG.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SHL.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "BEI.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "HEN3.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SY1.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "FRE.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "HAG.DE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "BARC.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "LLOY.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "NWG.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "STAN.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "GLEN.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "BP.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "CPG.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "HLN.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "RKT.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "III.L",
+    "region": "Europe",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "TSCO.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "AAL.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "AHT.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "BATS.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "AV.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "LGEN.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "PRU.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "VOD.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "IMB.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ANTO.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SGE.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "INF.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "NXT.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "HLMA.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "IHG.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "CCH.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "BT-A.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SN.L",
+    "region": "Europe"
+   },
+   {
+    "ticker": "BBVA.MC",
+    "region": "Europe"
+   },
+   {
+    "ticker": "CABK.MC",
+    "region": "Europe"
+   },
+   {
+    "ticker": "TEF.MC",
+    "region": "Europe"
+   },
+   {
+    "ticker": "AMS.MC",
+    "region": "Europe"
+   },
+   {
+    "ticker": "AENA.MC",
+    "region": "Europe"
+   },
+   {
+    "ticker": "REP.MC",
+    "region": "Europe"
+   },
+   {
+    "ticker": "CLNX.MC",
+    "region": "Europe"
+   },
+   {
+    "ticker": "FER.MC",
+    "region": "Europe"
+   },
+   {
+    "ticker": "UCG.MI",
+    "region": "Europe"
+   },
+   {
+    "ticker": "G.MI",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ENI.MI",
+    "region": "Europe"
+   },
+   {
+    "ticker": "STLAM.MI",
+    "region": "Europe"
+   },
+   {
+    "ticker": "PRY.MI",
+    "region": "Europe"
+   },
+   {
+    "ticker": "LDO.MI",
+    "region": "Europe"
+   },
+   {
+    "ticker": "MONC.MI",
+    "region": "Europe"
+   },
+   {
+    "ticker": "PST.MI",
+    "region": "Europe"
+   },
+   {
+    "ticker": "TRN.MI",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SRG.MI",
+    "region": "Europe"
+   },
+   {
+    "ticker": "MB.MI",
+    "region": "Europe"
+   },
+   {
+    "ticker": "BAMI.MI",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ADYEN.AS",
+    "region": "Europe"
+   },
+   {
+    "ticker": "AD.AS",
+    "region": "Europe"
+   },
+   {
+    "ticker": "PHIA.AS",
+    "region": "Europe"
+   },
+   {
+    "ticker": "UMG.AS",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ASM.AS",
+    "region": "Europe"
+   },
+   {
+    "ticker": "BESI.AS",
+    "region": "Europe"
+   },
+   {
+    "ticker": "NN.AS",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ABN.AS",
+    "region": "Europe"
+   },
+   {
+    "ticker": "EXO.AS",
+    "region": "Europe",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "KBC.BR",
+    "region": "Europe"
+   },
+   {
+    "ticker": "UCB.BR",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ARGX.BR",
+    "region": "Europe"
+   },
+   {
+    "ticker": "AGS.BR",
+    "region": "Europe"
+   },
+   {
+    "ticker": "HOLN.SW",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SREN.SW",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ALC.SW",
+    "region": "Europe"
+   },
+   {
+    "ticker": "GIVN.SW",
+    "region": "Europe"
+   },
+   {
+    "ticker": "PGHN.SW",
+    "region": "Europe",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "KNIN.SW",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SCMN.SW",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SDZ.SW",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SCHP.SW",
+    "region": "Europe"
+   },
+   {
+    "ticker": "GEBN.SW",
+    "region": "Europe"
+   },
+   {
+    "ticker": "STMN.SW",
+    "region": "Europe"
+   },
+   {
+    "ticker": "LISN.SW",
+    "region": "Europe"
+   },
+   {
+    "ticker": "DSV.CO",
+    "region": "Europe"
+   },
+   {
+    "ticker": "NSIS-B.CO",
+    "region": "Europe"
+   },
+   {
+    "ticker": "MAERSK-B.CO",
+    "region": "Europe"
+   },
+   {
+    "ticker": "VWS.CO",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ORSTED.CO",
+    "region": "Europe"
+   },
+   {
+    "ticker": "DANSKE.CO",
+    "region": "Europe"
+   },
+   {
+    "ticker": "COLO-B.CO",
+    "region": "Europe"
+   },
+   {
+    "ticker": "CARL-B.CO",
+    "region": "Europe"
+   },
+   {
+    "ticker": "GMAB.CO",
+    "region": "Europe"
+   },
+   {
+    "ticker": "PNDORA.CO",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ATCO-A.ST",
+    "region": "Europe"
+   },
+   {
+    "ticker": "INVE-B.ST",
+    "region": "Europe",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "VOLV-B.ST",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ERIC-B.ST",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SAAB-B.ST",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ASSA-B.ST",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SAND.ST",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SEB-A.ST",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SWED-A.ST",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SHB-A.ST",
+    "region": "Europe"
+   },
+   {
+    "ticker": "HEXA-B.ST",
+    "region": "Europe"
+   },
+   {
+    "ticker": "HM-B.ST",
+    "region": "Europe"
+   },
+   {
+    "ticker": "EPI-A.ST",
+    "region": "Europe"
+   },
+   {
+    "ticker": "EQT.ST",
+    "region": "Europe",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "EVO.ST",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ALFA.ST",
+    "region": "Europe"
+   },
+   {
+    "ticker": "ESSITY-B.ST",
+    "region": "Europe"
+   },
+   {
+    "ticker": "EQNR.OL",
+    "region": "Europe"
+   },
+   {
+    "ticker": "DNB.OL",
+    "region": "Europe"
+   },
+   {
+    "ticker": "KOG.OL",
+    "region": "Europe"
+   },
+   {
+    "ticker": "TEL.OL",
+    "region": "Europe"
+   },
+   {
+    "ticker": "AKRBP.OL",
+    "region": "Europe"
+   },
+   {
+    "ticker": "MOWI.OL",
+    "region": "Europe"
+   },
+   {
+    "ticker": "NHY.OL",
+    "region": "Europe"
+   },
+   {
+    "ticker": "YAR.OL",
+    "region": "Europe"
+   },
+   {
+    "ticker": "NDA-FI.HE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "NOKIA.HE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SAMPO.HE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "KNEBV.HE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "UPM.HE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "WRT1V.HE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "NESTE.HE",
+    "region": "Europe"
+   },
+   {
+    "ticker": "RYA.IR",
+    "region": "Europe"
+   },
+   {
+    "ticker": "A5G.IR",
+    "region": "Europe"
+   },
+   {
+    "ticker": "BIRG.IR",
+    "region": "Europe"
+   },
+   {
+    "ticker": "KRZ.IR",
+    "region": "Europe"
+   },
+   {
+    "ticker": "EDP.LS",
+    "region": "Europe"
+   },
+   {
+    "ticker": "GALP.LS",
+    "region": "Europe"
+   },
+   {
+    "ticker": "JMT.LS",
+    "region": "Europe"
+   },
+   {
+    "ticker": "EBS.VI",
+    "region": "Europe"
+   },
+   {
+    "ticker": "OMV.VI",
+    "region": "Europe"
+   },
+   {
+    "ticker": "VER.VI",
+    "region": "Europe"
+   },
+   {
+    "ticker": "SPOT",
+    "region": "Europe",
+    "country": "LU"
+   },
+   {
+    "ticker": "ARM",
+    "region": "Europe",
+    "country": "GB"
+   },
+   {
+    "ticker": "CCEP",
+    "region": "Europe",
+    "country": "GB"
+   },
+   {
+    "ticker": "CRH",
+    "region": "Europe",
+    "country": "IE"
+   },
+   {
+    "ticker": "FLUT",
+    "region": "Europe",
+    "country": "IE"
+   }
+  ],
+  "Asia": [
+   {
+    "ticker": "8058.T",
+    "region": "Asia",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "8031.T",
+    "region": "Asia",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "8001.T",
+    "region": "Asia",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "8002.T",
+    "region": "Asia",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "8053.T",
+    "region": "Asia",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "6861.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "8035.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6501.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6098.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "9983.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "9984.T",
+    "region": "Asia",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "9434.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "9432.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "9433.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "7974.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "4519.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "4568.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "4502.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "4063.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "8766.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "7011.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6954.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6367.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "3382.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "4661.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6857.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6503.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6981.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "7741.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "2914.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6902.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "5401.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "8801.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "8309.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "7182.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6178.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "8750.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "8725.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "8630.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "8604.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "8591.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6146.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "7751.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6752.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6702.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6701.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "4543.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "4503.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "4578.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "2802.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "5108.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "7269.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6301.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "7012.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "7013.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "1925.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "2502.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6594.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6201.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "8015.T",
+    "region": "Asia",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "5802.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "5803.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "8136.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "9766.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "7832.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "9697.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6723.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6971.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6762.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "4507.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "4755.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "4689.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "8830.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "8802.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "9020.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "9022.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "1605.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "5020.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "9503.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "9501.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "9735.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "4307.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "4901.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "7733.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6273.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6326.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "8267.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "7270.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "8308.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "8113.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "6920.T",
+    "region": "Asia"
+   },
+   {
+    "ticker": "0700.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "3690.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "1810.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "3750.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "1211.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "1299.HK",
+    "region": "Asia"
+   },
+   {
+    "ticker": "0388.HK",
+    "region": "Asia"
+   },
+   {
+    "ticker": "1398.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0939.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "3988.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "1288.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "2318.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0941.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0883.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0857.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0386.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "1088.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "2628.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "3968.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "1024.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "2899.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "9992.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "2020.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0175.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "2601.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "1339.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "6690.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0300.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0016.HK",
+    "region": "Asia"
+   },
+   {
+    "ticker": "0001.HK",
+    "region": "Asia",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "0823.HK",
+    "region": "Asia"
+   },
+   {
+    "ticker": "0002.HK",
+    "region": "Asia"
+   },
+   {
+    "ticker": "0003.HK",
+    "region": "Asia"
+   },
+   {
+    "ticker": "0027.HK",
+    "region": "Asia"
+   },
+   {
+    "ticker": "1928.HK",
+    "region": "Asia"
+   },
+   {
+    "ticker": "0669.HK",
+    "region": "Asia"
+   },
+   {
+    "ticker": "2388.HK",
+    "region": "Asia"
+   },
+   {
+    "ticker": "1658.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "3328.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "6030.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0788.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0728.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0762.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0992.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0981.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "2382.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "9633.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "1109.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0291.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0688.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "2269.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "1276.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "1801.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "2313.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "6618.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "2333.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "1766.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "6181.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "2097.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "3993.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0960.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "2015.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "9868.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "9866.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "1898.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "1171.HK",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "0019.HK",
+    "region": "Asia",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "0066.HK",
+    "region": "Asia"
+   },
+   {
+    "ticker": "600519.SS",
+    "region": "Asia"
+   },
+   {
+    "ticker": "600900.SS",
+    "region": "Asia"
+   },
+   {
+    "ticker": "601166.SS",
+    "region": "Asia"
+   },
+   {
+    "ticker": "000858.SZ",
+    "region": "Asia"
+   },
+   {
+    "ticker": "002475.SZ",
+    "region": "Asia"
+   },
+   {
+    "ticker": "601318.SS",
+    "region": "Asia"
+   },
+   {
+    "ticker": "600036.SS",
+    "region": "Asia"
+   },
+   {
+    "ticker": "300760.SZ",
+    "region": "Asia"
+   },
+   {
+    "ticker": "D05.SI",
+    "region": "Asia"
+   },
+   {
+    "ticker": "O39.SI",
+    "region": "Asia"
+   },
+   {
+    "ticker": "U11.SI",
+    "region": "Asia"
+   },
+   {
+    "ticker": "Z74.SI",
+    "region": "Asia"
+   },
+   {
+    "ticker": "F34.SI",
+    "region": "Asia"
+   },
+   {
+    "ticker": "C38U.SI",
+    "region": "Asia"
+   },
+   {
+    "ticker": "BN4.SI",
+    "region": "Asia"
+   },
+   {
+    "ticker": "S63.SI",
+    "region": "Asia"
+   },
+   {
+    "ticker": "C6L.SI",
+    "region": "Asia"
+   },
+   {
+    "ticker": "J36.SI",
+    "region": "Asia",
+    "currency": "USD",
+    "sector": "holdco-assetmgr",
+    "country": "SG"
+   },
+   {
+    "ticker": "H78.SI",
+    "region": "Asia",
+    "currency": "USD",
+    "country": "SG"
+   },
+   {
+    "ticker": "U96.SI",
+    "region": "Asia"
+   },
+   {
+    "ticker": "UMC",
+    "region": "Asia",
+    "country": "TW"
+   },
+   {
+    "ticker": "ASX",
+    "region": "Asia",
+    "country": "TW"
+   },
+   {
+    "ticker": "WIT",
+    "region": "Asia",
+    "country": "IN"
+   },
+   {
+    "ticker": "MMYT",
+    "region": "Asia",
+    "country": "IN"
+   },
+   {
+    "ticker": "BEKE",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "LI",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "NIO",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "XPEV",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "TME",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "ZTO",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "VIPS",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "BILI",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "FUTU",
+    "region": "Asia",
+    "country": "HK"
+   },
+   {
+    "ticker": "TAL",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "EDU",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "HTHT",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "BZ",
+    "region": "Asia",
+    "country": "CN"
+   },
+   {
+    "ticker": "SHG",
+    "region": "Asia",
+    "country": "KR"
+   },
+   {
+    "ticker": "PKX",
+    "region": "Asia",
+    "country": "KR"
+   },
+   {
+    "ticker": "WF",
+    "region": "Asia",
+    "country": "KR"
+   },
+   {
+    "ticker": "SKM",
+    "region": "Asia",
+    "country": "KR"
+   },
+   {
+    "ticker": "KT",
+    "region": "Asia",
+    "country": "KR"
+   },
+   {
+    "ticker": "GRAB",
+    "region": "Asia",
+    "country": "SG"
+   },
+   {
+    "ticker": "ONC",
+    "region": "Asia",
+    "country": "CN"
+   }
+  ],
+  "Africa": [
+   {
+    "ticker": "NPN.JO",
+    "region": "Africa",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "FSR.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "SBK.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "CPI.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "VAL.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "ABG.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "NED.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "MTN.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "VOD.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "SHP.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "SLM.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "OMU.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "DSY.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "BVT.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "SOL.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "IMP.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "NPH.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "KIO.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "EXX.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "CLS.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "BID.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "REM.JO",
+    "region": "Africa",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "MRP.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "WHL.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "APN.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "INL.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "RNI.JO",
+    "region": "Africa",
+    "sector": "holdco-assetmgr"
+   },
+   {
+    "ticker": "MNP.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "NRP.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "GRT.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "OUT.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "SNT.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "MTM.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "TBS.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "TFG.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "PPH.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "NTC.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "TKG.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "ARI.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "TGA.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "SAP.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "MTH.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "SPP.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "DCP.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "TRU.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "CML.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "JSE.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "N91.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "PAN.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "RDF.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "LHC.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "AVI.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "SPG.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "PIK.JO",
+    "region": "Africa"
+   },
+   {
+    "ticker": "GFI",
+    "region": "Africa",
+    "country": "ZA"
+   },
+   {
+    "ticker": "HMY",
+    "region": "Africa",
+    "country": "ZA"
+   },
+   {
+    "ticker": "SBSW",
+    "region": "Africa",
+    "country": "ZA"
+   },
+   {
+    "ticker": "AU",
+    "region": "Africa",
+    "country": "ZA"
+   },
+   {
+    "ticker": "DRD",
+    "region": "Africa",
+    "country": "ZA"
+   },
+   {
+    "ticker": "JMIA",
+    "region": "Africa",
+    "country": "NG"
+   },
+   {
+    "ticker": "AAF.L",
+    "region": "Africa",
+    "country": "GB"
+   },
+   {
+    "ticker": "HTWS.L",
+    "region": "Africa",
+    "country": "GB"
+   },
+   {
+    "ticker": "SEPL.L",
+    "region": "Africa",
+    "country": "GB"
+   },
+   {
+    "ticker": "EDV.L",
+    "region": "Africa",
+    "country": "GB"
+   },
+   {
+    "ticker": "TLW.L",
+    "region": "Africa",
+    "country": "GB"
+   }
+  ]
+ }
+}

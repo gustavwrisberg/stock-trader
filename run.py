@@ -125,23 +125,36 @@ def main() -> None:
     fx_now = {c: round(mk.rate(c, as_of_ts), 6) for c in sorted(set(ccy.values()))}
     print(f"Prices as of {as_of}; DKK per unit: {fx_now}")
 
-    sig = price_signals(trim["Adj Close"][tickers], cfg)
+    adj = trim["Adj Close"][tickers]
+    to_dkk = pd.DataFrame({t: fx[markets.major(ccy[t])].reindex(adj.index).ffill() * markets.unit_scale(ccy[t])
+                           if ccy[t] != "DKK" else pd.Series(1.0, index=adj.index) for t in tickers})
+    sig = price_signals(adj, cfg, as_of=as_of_ts, prices_dkk=adj * to_dkk)
     raw_px = {t: mk.last_close(t, as_of_ts) for t in tickers}
 
     # ── 2. Fundamentals (weekly, cached) and the skill's scores ──────────────
     fcache_path = state_dir / "fundamentals.json"
     fcache = load_json(fcache_path, {})
     max_age = dt.timedelta(days=cfg.get("fundamentals_refresh_days", 7))
+    cap = cfg.get("fundamentals_max_per_run", 120)
     now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
-    for i, t in enumerate(tickers):
+
+    def age(t):  # never fetched (or sector changed) first, then the stalest
+        e = fcache.get(t)
+        if not e or e.get("sector") != universe["tickers"][t]["sector"]:
+            return dt.timedelta(days=10_000)
+        return now - dt.datetime.fromisoformat(e["fetched_at"])
+
+    due = [t for t in tickers if args.refresh_fundamentals or age(t) >= max_age]
+    due.sort(key=age, reverse=True)
+    if not args.refresh_fundamentals and len(due) > cap:
+        print(f"  {len(due)} companies due for new statements; fetching the {cap} oldest now, the rest on later runs")
+        due = due[:cap]
+    idx = {t: i for i, t in enumerate(tickers)}
+    for t in due:
         meta = universe["tickers"][t]
-        entry = fcache.get(t)
-        fresh = entry and now - dt.datetime.fromisoformat(entry["fetched_at"]) < max_age and entry.get("sector") == meta["sector"]
-        if fresh and not args.refresh_fundamentals:
-            continue
         print(f"  fundamentals {t}")
         try:
-            raw = feed.demo_statements(t, seed=i) if args.demo else feed.fetch_statements(t)
+            raw = feed.demo_statements(t, seed=idx[t]) if args.demo else feed.fetch_statements(t)
             fcache[t] = {"fetched_at": now.isoformat(timespec="seconds"), "sector": meta["sector"],
                          **compute_metrics(raw["frames"], raw["info"], meta["sector"])}
         except Exception as exc:
@@ -299,6 +312,7 @@ def main() -> None:
         out["share_cost_dkk"] = round(est_cost[r["ticker"]]) if r["ticker"] in est_cost else None
         out["currency"] = ccy.get(r["ticker"], "USD")
         out["country"] = country.get(r["ticker"], "US")
+        out["region"] = markets.region(r["ticker"], universe["tickers"].get(r["ticker"]))
         return out
 
     research = load_json(ROOT / "research/decision.json", None)

@@ -12,18 +12,41 @@ STRATEGIES = ("skill", "momentum")
 
 # ── Signals ────────────────────────────────────────────────────────────────────
 
-def price_signals(prices: pd.DataFrame, cfg: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+def price_signals(prices: pd.DataFrame, cfg: Dict[str, Any], as_of=None,
+                  prices_dkk: pd.DataFrame | None = None) -> Dict[str, Dict[str, Any]]:
+    """Per-stock price signals. prices: total-return prices in each stock's own currency.
+
+    Momentum is measured on prices_dkk (the same series converted to kroner) when given, so a Tokyo
+    and a New York stock are compared on what they returned to a Danish investor, currency moves
+    included. The look-back is counted in calendar time from as_of (lookback_days and skip_recent_days
+    are trading days; 252 of them make a year), so markets with different holidays line up.
+    A stock whose last price is more than max_stale_days old (suspended, delisted, feed gap) gets no
+    momentum and is marked stale rather than being ranked on an old number."""
     m = cfg["momentum"]
     look, skip, sma_n = m["lookback_days"], m["skip_recent_days"], m["trend_sma_days"]
+    max_stale = m.get("max_stale_days", 10)
+    look_cal = pd.Timedelta(days=round(look * 365 / 252))
+    skip_cal = pd.Timedelta(days=round(skip * 365 / 252))
+    end_day = pd.Timestamp(as_of) if as_of is not None else (prices.index[-1] if len(prices.index) else None)
     out = {}
     for t in prices.columns:
         s = prices[t].dropna()
+        s = s[s > 0]
         if len(s) < 2:
             continue
         px = float(s.iloc[-1])
         sig = {"price": px, "day_pct": (px / float(s.iloc[-2]) - 1) * 100}
-        if len(s) > look:
-            sig["mom_pct"] = (float(s.iloc[-1 - skip]) / float(s.iloc[-1 - look]) - 1) * 100
+        age = (end_day - s.index[-1]).days if end_day is not None else 0
+        if age > max_stale:
+            sig["stale_days"] = int(age)
+        else:
+            d = prices_dkk[t].dropna() if prices_dkk is not None and t in prices_dkk else s
+            d = d[d > 0]
+            start, stop = end_day - look_cal, end_day - skip_cal
+            if len(d) and d.index[0] <= start + pd.Timedelta(days=7):
+                p0, p1 = d.asof(start), d.asof(stop)
+                if p0 == p0 and p1 == p1 and p0 > 0:  # not NaN
+                    sig["mom_pct"] = (float(p1) / float(p0) - 1) * 100
         if len(s) >= sma_n:
             sma = float(s.iloc[-sma_n:].mean())
             sig["sma200"] = sma
@@ -55,7 +78,9 @@ def rank_universe(rows: Dict[str, Dict[str, Any]], cfg: Dict[str, Any]) -> Dict[
     skill_scores, mom_scores = {}, {}
     for t, r in rows.items():
         reasons = []
-        if r.get("mom_pct") is None:
+        if r.get("stale_days"):
+            reasons.append(f"no new price for {r['stale_days']} days")
+        elif r.get("mom_pct") is None:
             reasons.append("not enough price history")
         if cfg["momentum"].get("trend_filter", True) and r.get("trend_up") is False:
             reasons.append("below 200-day average")

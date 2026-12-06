@@ -97,11 +97,21 @@
         <h2 id="board-title">Scoreboard</h2>
         <p class="sub">Every stock the bot watches, scored against its own sector by the skill. Open a row to see why.</p>
       </div>
-      <label class="search"><span class="vh">Filter stocks</span>
-        <input type="search" id="filter" placeholder="Filter by ticker, name or sector">
-      </label>
+      <div class="board-tools">
+        <div class="seg" role="group" aria-label="Show stocks from" id="region-tabs">
+          <button type="button" data-region="all" aria-pressed="true">All</button>
+          <button type="button" data-region="Americas">Americas</button>
+          <button type="button" data-region="Europe">Europe</button>
+          <button type="button" data-region="Asia">Asia</button>
+          <button type="button" data-region="Africa">Africa</button>
+        </div>
+        <label class="search"><span class="vh">Filter stocks</span>
+          <input type="search" id="filter" placeholder="Filter by ticker, name, sector or country">
+        </label>
+      </div>
     </div>
     <div class="scroll"><table class="grid board" id="board"></table></div>
+    <button type="button" class="more" id="board-more" hidden>Show all</button>
   </section>
 
   <section class="panel" aria-labelledby="log-title">
