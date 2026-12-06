@@ -489,39 +489,39 @@
    "country": "BR"
   },
   "ARM": {
-   "name": "Arm Holdings",
+   "name": "Arm",
    "sector": "semiconductors",
    "region": "Europe",
    "country": "GB"
   },
   "RMS.PA": {
-   "name": "HERMES INTL",
+   "name": "Hermès",
    "sector": "fmcg-consumer",
    "region": "Europe"
   },
   "BATS.L": {
-   "name": "British American Tobacco p.l.c.",
+   "name": "British American Tobacco",
    "sector": "fmcg-consumer",
    "region": "Europe"
   },
   "SPOT": {
-   "name": "Spotify Technology",
+   "name": "Spotify",
    "sector": "it-saas",
    "region": "Europe",
    "country": "LU"
   },
   "BBVA.MC": {
-   "name": "Banco Bilbao Vizcaya Argentaria",
+   "name": "BBVA",
    "sector": "banks",
    "region": "Europe"
   },
   "UCG.MI": {
-   "name": "UniCredit S.p.A.",
+   "name": "UniCredit",
    "sector": "banks",
    "region": "Europe"
   },
   "INVE-B.ST": {
-   "name": "Investor",
+   "name": "Investor AB",
    "sector": "holdco-assetmgr",
    "region": "Europe"
   },
@@ -531,17 +531,17 @@
    "region": "Europe"
   },
   "BP.L": {
-   "name": "BP p.l.c.",
+   "name": "BP",
    "sector": "oil-gas",
    "region": "Europe"
   },
   "LISN.SW": {
-   "name": "Chocoladefabriken Lindt & Sprüngli",
+   "name": "Lindt & Sprüngli",
    "sector": "fmcg-consumer",
    "region": "Europe"
   },
   "CS.PA": {
-   "name": "AXA SA",
+   "name": "AXA",
    "sector": "insurance",
    "region": "Europe"
   },
@@ -561,7 +561,7 @@
    "region": "Europe"
   },
   "ENI.MI": {
-   "name": "Eni S.p.A.",
+   "name": "Eni",
    "sector": "oil-gas",
    "region": "Europe"
   },
@@ -581,17 +581,17 @@
    "region": "Europe"
   },
   "DHL.DE": {
-   "name": "DHL AG",
+   "name": "DHL",
    "sector": "shipping-logistics",
    "region": "Europe"
   },
   "ENGI.PA": {
-   "name": "Engie SA",
+   "name": "Engie",
    "sector": "utilities-power",
    "region": "Europe"
   },
   "G.MI": {
-   "name": "Assicurazioni Generali S.p.A.",
+   "name": "Generali",
    "sector": "insurance",
    "region": "Europe"
   },
@@ -601,28 +601,28 @@
    "region": "Europe"
   },
   "LLOY.L": {
-   "name": "Lloyds Banking",
+   "name": "Lloyds Banking Group",
    "sector": "banks",
    "region": "Europe"
   },
   "VOLV-B.ST": {
-   "name": "AB Volvo (publ)",
+   "name": "Volvo",
    "sector": "infra-capitalgoods",
    "region": "Europe"
   },
   "UCB.BR": {
-   "name": "UCB SA",
+   "name": "UCB",
    "sector": "pharma-healthcare",
    "region": "Europe"
   },
   "CRH": {
-   "name": "CRH plc",
+   "name": "CRH",
    "sector": "chemicals-cement",
    "region": "Europe",
    "country": "IE"
   },
   "DBK.DE": {
-   "name": "Deutsche Bank Aktiengesellschaft",
+   "name": "Deutsche Bank",
    "sector": "banks",
    "region": "Europe"
   },
@@ -632,12 +632,12 @@
    "region": "Europe"
   },
   "NDA-FI.HE": {
-   "name": "Nordea Bank Abp",
+   "name": "Nordea Bank",
    "sector": "banks",
    "region": "Europe"
   },
   "BAYN.DE": {
-   "name": "Bayer Aktiengesellschaft",
+   "name": "Bayer",
    "sector": "pharma-healthcare",
    "region": "Europe"
   },
@@ -668,7 +668,7 @@
    "country": "GB"
   },
   "GLE.PA": {
-   "name": "Société Générale Société anonyme",
+   "name": "Société Générale",
    "sector": "banks",
    "region": "Europe"
   },
@@ -678,12 +678,12 @@
    "region": "Europe"
   },
   "RWE.DE": {
-   "name": "RWE Aktiengesellschaft",
+   "name": "RWE",
    "sector": "utilities-power",
    "region": "Europe"
   },
   "DSV.CO": {
-   "name": "DSV A/S",
+   "name": "DSV",
    "sector": "shipping-logistics",
    "region": "Europe"
   },
@@ -718,7 +718,7 @@
    "region": "Europe"
   },
   "KBC.BR": {
-   "name": "KBC Group NV",
+   "name": "KBC Group",
    "sector": "banks",
    "region": "Europe"
   },
@@ -728,12 +728,12 @@
    "region": "Europe"
   },
   "AENA.MC": {
-   "name": "Aena S.M.E.",
+   "name": "Aena",
    "sector": "aviation-hotels",
    "region": "Europe"
   },
   "GIVN.SW": {
-   "name": "Givaudan SA",
+   "name": "Givaudan",
    "sector": "chemicals-cement",
    "region": "Europe"
   },
@@ -762,7 +762,7 @@
    "country": "CN"
   },
   "600519.SS": {
-   "name": "Kweichow Moutai Co.",
+   "name": "Kweichow Moutai",
    "sector": "fmcg-consumer",
    "region": "Asia"
   },
@@ -773,7 +773,7 @@
    "country": "CN"
   },
   "0857.HK": {
-   "name": "PetroChina Company",
+   "name": "PetroChina",
    "sector": "oil-gas",
    "region": "Asia",
    "country": "CN"
@@ -791,7 +791,7 @@
    "country": "CN"
   },
   "3968.HK": {
-   "name": "China Merchants Bank Co.",
+   "name": "China Merchants Bank",
    "sector": "banks",
    "region": "Asia",
    "country": "CN"
@@ -802,18 +802,18 @@
    "region": "Asia"
   },
   "9983.T": {
-   "name": "Fast Retailing Co.",
+   "name": "Fast Retailing",
    "sector": "retail-ecommerce",
    "region": "Asia"
   },
   "D05.SI": {
-   "name": "DBS Group Holdings Ltd",
+   "name": "DBS Group",
    "sector": "banks",
    "region": "Asia"
   },
   "6098.T": {
-   "name": "Recruit Holdings Co.",
-   "sector": "it-saas",
+   "name": "Recruit",
+   "sector": "people-businesses",
    "region": "Asia"
   },
   "0883.HK": {
@@ -828,7 +828,7 @@
    "region": "Asia"
   },
   "8058.T": {
-   "name": "Mitsubishi",
+   "name": "Mitsubishi Corporation",
    "sector": "holdco-assetmgr",
    "region": "Asia"
   },
@@ -838,7 +838,7 @@
    "region": "Asia"
   },
   "2318.HK": {
-   "name": "PING AN",
+   "name": "Ping An Insurance",
    "sector": "insurance",
    "region": "Asia",
    "country": "CN"
@@ -849,17 +849,17 @@
    "region": "Asia"
   },
   "600900.SS": {
-   "name": "China Yangtze Power Co.",
+   "name": "China Yangtze Power",
    "sector": "utilities-power",
    "region": "Asia"
   },
   "9984.T": {
-   "name": "SoftBank Group Corp.",
+   "name": "SoftBank Group",
    "sector": "holdco-assetmgr",
    "region": "Asia"
   },
   "1088.HK": {
-   "name": "China Shenhua Energy Company",
+   "name": "China Shenhua Energy",
    "sector": "metals-mining",
    "region": "Asia",
    "country": "CN"
@@ -880,13 +880,13 @@
    "region": "Asia"
   },
   "0300.HK": {
-   "name": "Midea Group Co.",
+   "name": "Midea Group",
    "sector": "generic",
    "region": "Asia",
    "country": "CN"
   },
   "3328.HK": {
-   "name": "Bank of Communications Co.",
+   "name": "Bank of Communications",
    "sector": "banks",
    "region": "Asia",
    "country": "CN"
@@ -907,19 +907,19 @@
    "region": "Asia"
   },
   "2899.HK": {
-   "name": "Zijin Mining Group Company",
+   "name": "Zijin Mining",
    "sector": "metals-mining",
    "region": "Asia",
    "country": "CN"
   },
   "1658.HK": {
-   "name": "Postal Savings Bank of China Co.",
+   "name": "Postal Savings Bank of China",
    "sector": "banks",
    "region": "Asia",
    "country": "CN"
   },
   "2628.HK": {
-   "name": "China Life Insurance Company",
+   "name": "China Life Insurance",
    "sector": "insurance",
    "region": "Asia",
    "country": "CN"
@@ -931,44 +931,44 @@
    "country": "CN"
   },
   "4519.T": {
-   "name": "Chugai Pharmaceutical Co.",
+   "name": "Chugai Pharmaceutical",
    "sector": "pharma-healthcare",
    "region": "Asia"
   },
   "ASX": {
-   "name": "ASE Technology Holding Co.",
+   "name": "ASE Technology",
    "sector": "semiconductors",
    "region": "Asia",
    "country": "TW"
   },
   "4502.T": {
-   "name": "Takeda Pharmaceutical Company",
+   "name": "Takeda Pharmaceutical",
    "sector": "pharma-healthcare",
    "region": "Asia"
   },
   "9434.T": {
-   "name": "SoftBank Corp.",
+   "name": "SoftBank Corp",
    "sector": "telecom-media",
    "region": "Asia"
   },
   "7182.T": {
-   "name": "JAPAN POST BANK Co.",
+   "name": "Japan Post Bank",
    "sector": "banks",
    "region": "Asia"
   },
   "0386.HK": {
-   "name": "China Petroleum & Chemical",
+   "name": "Sinopec",
    "sector": "oil-gas",
    "region": "Asia",
    "country": "CN"
   },
   "4063.T": {
-   "name": "Shin-Etsu Chemical Co.",
+   "name": "Shin-Etsu Chemical",
    "sector": "chemicals-cement",
    "region": "Asia"
   },
   "9633.HK": {
-   "name": "Nongfu Spring Co.",
+   "name": "Nongfu Spring",
    "sector": "fmcg-consumer",
    "region": "Asia",
    "country": "CN"
@@ -989,7 +989,7 @@
    "region": "Asia"
   },
   "1211.HK": {
-   "name": "BYD Company",
+   "name": "BYD",
    "sector": "auto",
    "region": "Asia",
    "country": "CN"
@@ -1000,22 +1000,22 @@
    "region": "Asia"
   },
   "6981.T": {
-   "name": "Murata Manufacturing Co.",
+   "name": "Murata Manufacturing",
    "sector": "infra-capitalgoods",
    "region": "Asia"
   },
   "2388.HK": {
-   "name": "BOC Hong Kong (Holdings)",
+   "name": "BOC Hong Kong",
    "sector": "banks",
    "region": "Asia"
   },
   "7974.T": {
-   "name": "Nintendo Co.",
+   "name": "Nintendo",
    "sector": "telecom-media",
    "region": "Asia"
   },
   "601166.SS": {
-   "name": "Industrial Bank Co.",
+   "name": "Industrial Bank",
    "sector": "banks",
    "region": "Asia"
   },
@@ -1025,7 +1025,7 @@
    "region": "Asia"
   },
   "002475.SZ": {
-   "name": "Luxshare Precision Industry Co.",
+   "name": "Luxshare Precision",
    "sector": "infra-capitalgoods",
    "region": "Asia"
   },
@@ -1041,7 +1041,7 @@
    "region": "Asia"
   },
   "Z74.SI": {
-   "name": "Singapore Telecommunications",
+   "name": "Singtel",
    "sector": "telecom-media",
    "region": "Asia"
   },
@@ -1069,7 +1069,7 @@
    "region": "Asia"
   },
   "8053.T": {
-   "name": "Sumitomo",
+   "name": "Sumitomo Corporation",
    "sector": "holdco-assetmgr",
    "region": "Asia"
   },
@@ -1094,22 +1094,22 @@
    "region": "Asia"
   },
   "000858.SZ": {
-   "name": "Wuliangye Yibin Co.,Ltd.",
+   "name": "Wuliangye Yibin",
    "sector": "fmcg-consumer",
    "region": "Asia"
   },
   "4578.T": {
-   "name": "Otsuka Holdings Co.",
+   "name": "Otsuka",
    "sector": "pharma-healthcare",
    "region": "Asia"
   },
   "6701.T": {
-   "name": "NEC Corporation",
+   "name": "NEC",
    "sector": "people-businesses",
    "region": "Asia"
   },
   "6367.T": {
-   "name": "Daikin Industries,Ltd.",
+   "name": "Daikin Industries",
    "sector": "infra-capitalgoods",
    "region": "Asia"
   },
@@ -1129,7 +1129,7 @@
    "region": "Asia"
   },
   "6178.T": {
-   "name": "Japan Post Holdings Co.",
+   "name": "Japan Post Holdings",
    "sector": "banks",
    "region": "Asia"
   },
@@ -1139,18 +1139,18 @@
    "region": "Asia"
   },
   "6030.HK": {
-   "name": "CITIC Securities Company",
+   "name": "CITIC Securities",
    "sector": "holdco-assetmgr",
    "region": "Asia",
    "country": "CN"
   },
   "4661.T": {
-   "name": "Oriental Land Co.",
-   "sector": "fmcg-consumer",
+   "name": "Oriental Land",
+   "sector": "aviation-hotels",
    "region": "Asia"
   },
   "1276.HK": {
-   "name": "Jiangsu Hengrui Pharmaceuticals Co.,Ltd",
+   "name": "Jiangsu Hengrui Pharmaceuticals",
    "sector": "pharma-healthcare",
    "region": "Asia",
    "country": "CN"
@@ -1162,7 +1162,7 @@
   },
   "8591.T": {
    "name": "ORIX",
-   "sector": "infra-capitalgoods",
+   "sector": "holdco-assetmgr",
    "region": "Asia"
   },
   "UMC": {
@@ -1172,7 +1172,7 @@
    "country": "TW"
   },
   "0669.HK": {
-   "name": "Techtronic Industries Company",
+   "name": "Techtronic Industries",
    "sector": "infra-capitalgoods",
    "region": "Asia"
   },
@@ -1229,7 +1229,7 @@
    "region": "Africa"
   },
   "AAF.L": {
-   "name": "Airtel Africa Plc",
+   "name": "Airtel Africa",
    "sector": "telecom-media",
    "region": "Africa",
    "country": "GB"
@@ -1246,7 +1246,7 @@
    "region": "Africa"
   },
   "SHP.JO": {
-   "name": "Shoprite Holdings Ltd",
+   "name": "Shoprite",
    "sector": "retail-ecommerce",
    "region": "Africa"
   },
@@ -1271,7 +1271,7 @@
    "region": "Africa"
   },
   "HMY": {
-   "name": "Harmony Gold Mining Company",
+   "name": "Harmony Gold",
    "sector": "metals-mining",
    "region": "Africa",
    "country": "ZA"
@@ -1297,7 +1297,7 @@
    "region": "Africa"
   },
   "SEPL.L": {
-   "name": "Seplat Energy Plc",
+   "name": "Seplat Energy",
    "sector": "oil-gas",
    "region": "Africa",
    "country": "GB"
@@ -1319,12 +1319,12 @@
    "region": "Africa"
   },
   "BVT.JO": {
-   "name": "The Bidvest",
+   "name": "Bidvest",
    "sector": "infra-capitalgoods",
    "region": "Africa"
   },
   "RNI.JO": {
-   "name": "Reinet Investments S.C.A.",
+   "name": "Reinet Investments",
    "sector": "holdco-assetmgr",
    "region": "Africa"
   },
@@ -1350,7 +1350,7 @@
   },
   "OMU.JO": {
    "name": "Old Mutual",
-   "sector": "infra-capitalgoods",
+   "sector": "insurance",
    "region": "Africa"
   },
   "HTWS.L": {
@@ -1360,7 +1360,7 @@
    "country": "GB"
   },
   "SNT.JO": {
-   "name": "Santam Ltd",
+   "name": "Santam",
    "sector": "insurance",
    "region": "Africa"
   },
@@ -1380,7 +1380,7 @@
    "region": "Africa"
   },
   "MTM.JO": {
-   "name": "Momentum",
+   "name": "Momentum Group",
    "sector": "insurance",
    "region": "Africa"
   },
@@ -1415,7 +1415,7 @@
    "region": "Africa"
   },
   "TKG.JO": {
-   "name": "Telkom SA SOC Ltd",
+   "name": "Telkom SA",
    "sector": "telecom-media",
    "region": "Africa"
   },
@@ -1436,7 +1436,7 @@
    "region": "Africa"
   },
   "AVI.JO": {
-   "name": "AVI Limited",
+   "name": "AVI",
    "sector": "fmcg-consumer",
    "region": "Africa"
   },
@@ -1462,7 +1462,7 @@
   },
   "MTH.JO": {
    "name": "Motus",
-   "sector": "generic",
+   "sector": "auto",
    "region": "Africa"
   },
   "TGA.JO": {
@@ -1476,7 +1476,7 @@
    "region": "Africa"
   },
   "TFG.JO": {
-   "name": "The Foschini",
+   "name": "Foschini Group",
    "sector": "retail-ecommerce",
    "region": "Africa"
   },
@@ -1486,12 +1486,12 @@
    "region": "Africa"
   },
   "JSE.JO": {
-   "name": "JSE Limited",
+   "name": "JSE",
    "sector": "exchanges-payments",
    "region": "Africa"
   },
   "SPP.JO": {
-   "name": "The SPAR Group Ltd",
+   "name": "SPAR Group",
    "sector": "fmcg-consumer",
    "region": "Africa"
   },
