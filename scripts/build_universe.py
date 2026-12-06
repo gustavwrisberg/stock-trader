@@ -107,6 +107,10 @@ def fetch(ticker, yf, tries=3) -> dict:
     return {}
 
 
+def n_(name: str) -> str:
+    return " ".join(name.lower().replace(",", " ").replace(".", " ").split())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -143,7 +147,17 @@ def main():
     for reg, tickers in pool.items():
         n, floor = cand["keep"][reg], cand["min_market_cap_usd_bn"][reg]
         ranked = sorted(set(tickers) | set(existing[reg]), key=cap_usd, reverse=True)
-        top = [t for t in ranked if cap_usd(t) >= floor][:n]
+        # one line per company: a second listing of the same company (an H-share and an A-share, say) is skipped
+        seen, top = set(), []
+        for t in ranked:
+            name = n_((infos.get(t) or {}).get("longName") or have.get(t, {}).get("name") or t)
+            if cap_usd(t) < floor or len(top) >= n:
+                continue
+            if name in seen and t not in have:
+                skipped.append(f"{t}: another listing of {name} is already on the list")
+                continue
+            seen.add(name)
+            top.append(t)
         report.append(f"\n{reg}: {len(top)} kept of {len(ranked)} ({len(existing[reg])} already in the universe)")
         for i, t in enumerate(top, 1):
             v = infos.get(t) or {}
