@@ -36,8 +36,9 @@ US_EXCHANGES = ["xnas", "xnys", "arcx", "bats", "xase"]
 
 # Yahoo FX symbols quoting 1 unit of the currency in DKK
 FX_SYMBOL = {"USD": "DKK=X", "EUR": "EURDKK=X", "GBP": "GBPDKK=X", "CHF": "CHFDKK=X", "SEK": "SEKDKK=X",
-             "NOK": "NOKDKK=X", "JPY": "JPYDKK=X", "HKD": "HKDDKK=X", "SGD": "SGDDKK=X", "CNY": "CNYDKK=X",
-             "ZAR": "ZARDKK=X"}
+             "NOK": "NOKDKK=X", "JPY": "JPYDKK=X", "HKD": "HKDDKK=X", "SGD": "SGDDKK=X", "ZAR": "ZARDKK=X"}
+# currencies Yahoo has no direct DKK quote for: DKK per unit = (DKK per USD) / (units per USD)
+FX_VIA_USD = {"CNY": "CNY=X"}
 # currencies quoted in hundredths of the major unit: (major currency, scale)
 MINOR = {"GBp": ("GBP", 0.01), "ZAc": ("ZAR", 0.01)}
 PEGGED = {"EUR": 7.46}  # DKK is pegged to EUR: fallback if the feed has a gap
@@ -77,9 +78,22 @@ def unit_scale(ccy: str) -> float:
 def fx_symbols(currencies) -> List[str]:
     out = []
     for c in sorted({major(c) for c in currencies} - {"DKK"}):
+        if c in FX_VIA_USD:
+            out += [FX_VIA_USD[c], FX_SYMBOL["USD"]]
+            continue
         if c not in FX_SYMBOL:
             raise SystemExit(f"No FX rate known for {c}; add it to trader/markets.py FX_SYMBOL")
         out.append(FX_SYMBOL[c])
+    return list(dict.fromkeys(out))
+
+
+def dkk_rates(close) -> Dict[str, "object"]:
+    """DKK per unit of each currency, as forward-filled series, from a frame of closes that holds the
+    symbols fx_symbols() asked for. Cross rates through USD for FX_VIA_USD currencies."""
+    out = {c: close[sym].ffill() for c, sym in FX_SYMBOL.items() if sym in close}
+    for c, sym in FX_VIA_USD.items():
+        if sym in close and "USD" in out:
+            out[c] = (out["USD"] / close[sym].ffill())
     return out
 
 

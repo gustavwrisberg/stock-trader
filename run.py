@@ -107,10 +107,7 @@ def main() -> None:
     as_of = as_of_ts.strftime("%Y-%m-%d")
     trim = {k: v[v.index <= as_of_ts] for k, v in mkt.items()}
     fx = {}
-    for cur, sym in markets.FX_SYMBOL.items():
-        if sym not in trim["Close"]:
-            continue
-        ser = trim["Close"][sym].ffill()
+    for cur, ser in markets.dkk_rates(trim["Close"]).items():
         if ser.dropna().empty and cur in markets.PEGGED:
             ser = pd.Series(markets.PEGGED[cur], index=ser.index)
         if ser.dropna().empty:

@@ -81,7 +81,9 @@ def demo_prices(tickers: List[str], days: int = 520, seed: int = 7) -> pd.DataFr
         out[t] = 100 * np.exp(np.cumsum(rng.normal(drift, vol, days)))
         if t.endswith("=X"):  # FX rate in DKK, low volatility; EUR is pegged
             base = {"EUR": 7.46, "GBP": 8.6, "CHF": 8.0, "SEK": 0.68, "NOK": 0.62, "JPY": 0.043, "HKD": 0.83,
-                    "SGD": 4.9, "CNY": 0.9, "ZAR": 0.36}.get(t[:3], 6.5)
+                    "SGD": 4.9, "ZAR": 0.36}.get(t[:3], 6.5)
+            if t == "CNY=X":  # yuan per US dollar
+                base = 7.1
             out[t] = base * np.exp(np.cumsum(rng.normal(0, 0.0003 if t.startswith("EUR") else 0.004, days)))
     return pd.DataFrame(out, index=idx)
 

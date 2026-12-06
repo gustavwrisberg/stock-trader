@@ -48,7 +48,7 @@ def load(extra=()):
     from trader.data import clean_prices
     fx_ccy = {s: "FX" for s in fx_syms}
     close, opn = clean_prices(close, opn, {**ccy, **fx_ccy})
-    fxs = {c: close[s].ffill() for c, s in markets.FX_SYMBOL.items() if s in close}
+    fxs = markets.dkk_rates(close)
     fx = fxs["USD"]
     for t, c in ccy.items():
         if c == "USD" or t not in close:
