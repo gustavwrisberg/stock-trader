@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper trader: max return</title>
+<meta name="description" content="A daily paper-trading experiment: does the stock-analysis skill's fundamental scoring beat plain momentum and the S&P 500?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317211d'/%3E%3Cpath d='M6 22l6-7 5 4 9-11' stroke='%233987e5' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body data-book="max">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="wordmark">Paper trader</span>
+    <nav class="tabs" aria-label="Pages">
+      <a href="./"><span class="nav-long">Live portfolios </span>America</a>
+      <a href="world.html"><span class="nav-long">Live portfolios </span>Worldwide</a>
+      <a href="max.html" aria-current="page">Max return</a>
+      <a href="research.html">Backtests</a>
+    </nav>
+    <span class="stamp" id="stamp">Loading…</span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div id="banner" class="banner" hidden></div>
+
+  <section class="hero" aria-labelledby="verdict">
+    <h1 id="verdict" class="verdict">Waiting for the first trading day.</h1>
+    <p class="lede" id="lede">One portfolio, 10,000 kr, built to make as much money as possible whatever the risk. It holds a 2x leveraged Nasdaq-100 fund while the Nasdaq-100 is above its 200-day average and the plain Nasdaq-100 fund when it is below, checked once a month.</p>
+  </section>
+
+  <section aria-label="Max return against the index fund" class="race">
+    <table class="race-table" id="race">
+      <thead><tr>
+        <th scope="col">Portfolio</th><th scope="col" class="num">Value</th><th scope="col" class="num">Total return</th>
+        <th scope="col" class="num">Today</th><th scope="col" class="num hide-sm">After tax</th>
+        <th scope="col" class="num hide-sm">Fees paid</th><th scope="col" class="num hide-sm">Worst drop</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="panel chart-panel" aria-labelledby="chart-title">
+    <div class="panel-head"><h2 id="chart-title">Value of 10,000 kr</h2></div>
+    <div class="legend" id="legend"></div>
+    <div class="chart" id="chart" role="img" aria-label="Max return value over time against the S&amp;P 500 index fund"></div>
+  </section>
+
+  <div class="split">
+    <section class="panel" aria-labelledby="hold-title">
+      <div class="panel-head"><h2 id="hold-title">What it holds</h2></div>
+      <div class="scroll"><table class="grid" id="holdings"></table></div>
+      <div id="pending" class="pending"></div>
+      <p class="foot" id="cash-line"></p>
+    </section>
+    <section class="panel" aria-labelledby="signal-title">
+      <div class="panel-head"><h2 id="signal-title">The signal</h2></div>
+      <p id="signal" class="signal-big"></p>
+      <table class="kv" id="signal-table"></table>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="log-title">
+    <div class="panel-head"><h2 id="log-title">Trade log</h2></div>
+    <div class="scroll"><table class="grid" id="log"></table></div>
+  </section>
+
+  <section class="method" aria-labelledby="how-title">
+    <h2 id="how-title">Why this rule</h2>
+    <p class="plan-lede" id="why"></p>
+    <p class="sub" id="research-intro"></p>
+    <div class="scroll"><table class="grid research" id="research-table"></table></div>
+    <p class="caveat">The leveraged fund is the Amundi Nasdaq-100 Daily (2x) Leveraged UCITS ETF. It resets its leverage every day, so in a choppy market it loses more than twice what the index loses, and a long fall can take most of the money: the same rule lost about 90% from 2000 to 2002 in the test. Before the fund existed the test uses a simulated 2x fund (twice the index's daily move, minus borrowing at the T-bill rate and the fund's 0.60% fee), which matched the real fund within half a point a year since 2009. The test is in research/max_return.md. Paper money only. This is an experiment, not investment advice.</p>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span id="gen"></span>
+  <a href="https://github.com/gustavwrisberg/stock-trader">Source on GitHub</a>
+</footer>
+
+<script src="max.js?v=1"></script>
+</body>
+</html>

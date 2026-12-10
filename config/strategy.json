@@ -26,5 +26,42 @@
     "send_email": true,
     "site_url": "https://gustavwrisberg.github.io/stock-trader/"
   },
-  "fundamentals_max_per_run": 120
+  "fundamentals_max_per_run": 120,
+  "max_return": {
+    "_note": "The Max return page: one portfolio that tries to make as much as possible, whatever the risk. Chosen in research/max_return.md: of the rules tested back to 1986 with Saxo costs and ASK tax, this one had the highest return over the whole period (15.7% a year) and since 2011 (21.0%), but lost about 90% at its worst (2000-2002).",
+    "label": "Max return",
+    "signal_index": "^NDX",
+    "sma_days": 200,
+    "check": "monthly",
+    "above": {
+      "ticker": "L8I7.DE",
+      "name": "Amundi Nasdaq-100 Daily (2x) Leveraged UCITS ETF Acc",
+      "leverage": 2,
+      "currency": "EUR",
+      "ter_pct": 0.6
+    },
+    "below": [
+      {
+        "ticker": "LYMS.DE",
+        "name": "Amundi Nasdaq-100 II UCITS ETF Acc",
+        "leverage": 1,
+        "currency": "EUR",
+        "ter_pct": 0.22
+      },
+      {
+        "ticker": "SXRV.DE",
+        "name": "iShares Nasdaq 100 UCITS ETF (Acc)",
+        "leverage": 1,
+        "currency": "EUR",
+        "ter_pct": 0.3
+      },
+      {
+        "ticker": "EQQQ.DE",
+        "name": "Invesco EQQQ Nasdaq-100 UCITS ETF",
+        "leverage": 1,
+        "currency": "EUR",
+        "ter_pct": 0.3
+      }
+    ]
+  }
 }

@@ -286,3 +286,5 @@ section[id] { scroll-margin-top: 16px; }
 @media (max-width: 640px) { .tabs a { padding: 4px 8px; font-size: 14px; } .topbar .stamp { display: none; } }
 
 @media (max-width: 640px) { .nav-long { display: none; } }
+.signal-big { font-size: 22px; font-weight: 650; letter-spacing: -.01em; margin: 0 0 14px; }
+@media (max-width: 640px) { .tabs { gap: 0; flex-wrap: wrap; } .tabs a { white-space: nowrap; padding: 4px 7px; } .wordmark { display: none; } }

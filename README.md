@@ -26,6 +26,8 @@ This repo runs that experiment every weekday with paper money, in two books of t
 | **Momentum worldwide** | Momentum alone, across all regions. |
 | **World index funds** | Spreads the money over four regional UCITS ETFs on Xetra, roughly by each region's share of world stock-market value: 64% US (Vanguard S&P 500), 15% Europe (iShares Core MSCI Europe), 7% Japan (iShares Core MSCI Japan IMI) and 14% emerging markets (iShares Core MSCI EM IMI). Once a year, in January, a fund that has drifted more than 5 percentage points from its weight is traded back. The funds and weights are in `config/broker.json` under `world_index`. |
 
+**Max return** ([max.html](https://gustavwrisberg.github.io/stock-trader/max.html), started December 2026) is one 10,000 kr portfolio that tries to make as much as possible, whatever the risk. It holds the Amundi Nasdaq-100 Daily (2x) Leveraged UCITS ETF while the Nasdaq-100 is above its 200-day average and a plain Nasdaq-100 fund when it is below, checked on the first trading day of each month. That rule had the highest return in [`research/max_return.md`](research/max_return.md): 15.7% a year from 1986 to 2026 after costs and ASK tax, against 11.5% for holding the Nasdaq-100 and 7.3% for the S&P 500. It also fell about 90% from 2000 to 2002. Settings are in `config/strategy.json` under `max_return`.
+
 The two books share prices, fundamentals and costs. Each ranks only the stocks it may buy, so a stock's rank on the America page is its rank among American stocks.
 
 ## How it works
