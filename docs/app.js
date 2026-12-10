@@ -1,6 +1,9 @@
-/* Paper trader dashboard. Reads data/dashboard.json written by run.py every weekday. */
+/* Paper trader dashboard. Reads data/dashboard.json (America) or data/dashboard_world.json (Worldwide),
+   written by run.py every weekday. The page picks its book with <body data-book="...">. */
 (() => {
   "use strict";
+  const BOOK = document.body.dataset.book || "america";
+  const WORLD = BOOK === "world";
 
   const SERIES = [
     { id: "skill", label: "Skill-scored", short: "Skill", cssVar: "--skill" },
@@ -73,7 +76,7 @@
   let D = null;
 
   // ── boot ──────────────────────────────────────────────────────────────────
-  fetch("data/dashboard.json?v=" + Date.now())
+  fetch((WORLD ? "data/dashboard_world.json" : "data/dashboard.json") + "?v=" + Date.now())
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => { D = d; CCY = d.currency || "USD"; render(); })
     .catch((err) => { console.error("render failed", err && err.stack);
@@ -84,6 +87,9 @@
     });
 
   function render() {
+    // portfolio names come from the data, so one script serves both books
+    for (const sr of SERIES) if (strat(sr.id).label) sr.label = strat(sr.id).label;
+    document.querySelectorAll("#log-tabs button[data-kind]").forEach((b) => { b.dataset.sid = strat(b.dataset.kind).label || b.dataset.sid; });
     const gen = new Date(D.generated_at);
     $("#stamp").replaceChildren(el("span", { class: "live", "aria-hidden": "true" }),
       `Prices as of ${fmtDate(D.as_of)}`);
@@ -106,21 +112,22 @@
   // ── hero verdict ────────────────────────────────────────────────────────
   function renderHero() {
     const s = stat("skill"), m = stat("momentum"), b = stat("index");
+    const idx = WORLD ? "index funds" : "index fund";
     const v = $("#verdict");
     const who = (cls, txt) => el("span", { class: "who " + cls, text: txt });
     if (!s.days || s.days < 2) {
       v.replaceChildren("Day one. ", who("skill", "Skill-scored"), ", ", who("momentum", "momentum"), " and the ",
-        who("spy", "index fund"), ` each start with ${money(D.config.starting_cash)}.`);
+        who("spy", idx), ` each start with ${money(D.config.starting_cash)}.`);
     } else {
       const vsSpy = s.total_return_pct - b.total_return_pct, vsMom = s.total_return_pct - m.total_return_pct;
       const rel = (d) => (d >= 0 ? "ahead of " : "behind ");
-      v.replaceChildren(who("skill", "Skill-scored"), " is ", rel(vsSpy), "the ", who("spy", "index fund"), ` by ${pts(vsSpy)} and `,
+      v.replaceChildren(who("skill", "Skill-scored"), " is ", rel(vsSpy), "the ", who("spy", idx), ` by ${pts(vsSpy)} and `,
         rel(vsMom), who("momentum", "momentum"), ` by ${pts(vsMom)}.`);
     }
     const start = D.strategies[0].started;
     const pend = D.strategies.reduce((n, x) => n + (x.pending || []).length, 0);
     $("#lede").textContent = (s.days > 1)
-      ? `${s.days} trading days since ${fmtDate(start)}. Each portfolio started with ${money(D.config.starting_cash)} on a simulated Saxo aktiesparekonto, paying real fees, currency costs and tax. Skill-scored is now ${money(s.value)}, Momentum only ${money(m.value)}, and the index fund ${money(b.value)}.`
+      ? `${s.days} trading days since ${fmtDate(start)}. Each portfolio started with ${money(D.config.starting_cash)} on a simulated Saxo aktiesparekonto, paying real fees, currency costs and tax. ${strat("skill").label} is now ${money(s.value)}, ${strat("momentum").label} ${money(m.value)}, and the ${idx} ${money(b.value)}.`
       : `Each portfolio starts with ${money(D.config.starting_cash)} on a simulated Saxo aktiesparekonto, paying real fees, currency costs and tax. Orders are decided after the US close and fill at each market's next open` + (pend ? `: ${pend} orders are waiting for it now.` : ".");
   }
 
@@ -282,7 +289,7 @@
       el("td", { class: "num" }, el("span", { class: signCls(h.pnl_pct), text: pct(h.pnl_pct) }),
         el("span", { class: "name", text: "since " + fmtDate(h.entry_date, { day: "numeric", month: "short" }) })),
       el("td", { class: "num " + signCls(h.day_pct), text: pct(h.day_pct) }),
-      el("td", {}, sid === "index" ? el("span", { class: "out", text: "Index fund" }) : scoreCell(h.composite, h.grade, false)),
+      el("td", {}, sid === "index" ? el("span", { class: "out", text: WORLD ? `Index fund, ${(h.weight_pct || 0).toFixed(0)}%` : "Index fund" }) : scoreCell(h.composite, h.grade, false)),
     ));
     t.replaceChildren(
       el("thead", {}, el("tr", {}, el("th", { text: "Holding" }), el("th", { class: "num", text: "Shares" }), el("th", { class: "num", text: "Value" }),
@@ -497,7 +504,7 @@
 
   function renderRules() {
     const c = D.config, br = D.broker || {};
-    $("#rules").textContent = `Each active portfolio holds ${c.holdings} stocks, bought in whole shares. It trades once a ${c.rebalance === "quarterly" ? "quarter" : "month"}: a holding stays while it ranks in the top ${c.keep_while_rank_within}, and only the gaps are filled, so there are no small top-up trades that would each pay a minimum fee. The one exception is a red-flag veto, which sells at the next open on any day.`;
+    $("#rules").textContent = (WORLD ? `The two stock portfolios may buy any of the ${D.universe.length} stocks on the list, from every region. The index portfolio buys regional funds at fixed weights and moves them back to those weights each January if one has drifted more than ${D.world_index ? D.world_index.drift_pct : 5} percentage points. ` : `The two stock portfolios only buy American stocks (${D.universe.length} on the list). `) + `Each active portfolio holds ${c.holdings} stocks, bought in whole shares. It trades once a ${c.rebalance === "quarterly" ? "quarter" : "month"}: a holding stays while it ranks in the top ${c.keep_while_rank_within}, and only the gaps are filled, so there are no small top-up trades that would each pay a minimum fee. The one exception is a red-flag veto, which sells at the next open on any day.`;
     const costs = [
       ["Broker and account", `${br.broker || "Saxo"}, ${br.account || "aktiesparekonto"}`],
       ["Commission, shares", `${br.stock_commission_pct}% (at least $${br.stock_commission_min_usd} in the US` + (br.stock_commission_min ? `, €${br.stock_commission_min.EUR} in Europe, £${br.stock_commission_min.GBP} in London, CHF ${br.stock_commission_min.CHF} in Switzerland)` : ")")],
@@ -506,7 +513,9 @@
       ["Spread on a market order", `about ${br.slippage_pct}%`],
       ["Dividend tax abroad", br.dividend_withholding_pct ? `Kept by the company's home country, e.g. US ${br.dividend_withholding_pct.US}%, Germany ${br.dividend_withholding_pct.DE}%, Switzerland ${br.dividend_withholding_pct.CH}%, UK ${br.dividend_withholding_pct.GB}%; not refundable on an ASK` : `${br.us_dividend_withholding_pct}% withheld, not refundable on an ASK`],
       ["ASK tax", `${br.ask_tax_pct}% of each year's gain, losses carried forward (deposit limit ${money(br.ask_deposit_cap_dkk)} in 2026)`],
-      ["Index fund", br.etf ? `${br.etf.name}, ${br.etf.ter_pct}% a year` : "–"],
+      ...(WORLD && D.world_index
+        ? D.world_index.funds.map((f) => [`Index fund, ${f.region}`, `${f.weight_pct}%: ${f.name}, ${f.ter_pct}% a year`])
+        : [["Index fund", br.etf ? `${br.etf.name}, ${br.etf.ter_pct}% a year` : "–"]]),
     ];
     $("#cost-table").replaceChildren(el("tbody", {}, costs.map(([k, v]) => el("tr", {}, el("th", { scope: "row", text: k }), el("td", { text: v })))));
     const R = D.research;

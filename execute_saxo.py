@@ -80,7 +80,7 @@ def live_price(ticker: str):
 def model_target(strategy: str):
     """Whole-share holdings the paper model wants after its queued orders, plus the prices it used."""
     ports = load_json(ROOT / "data/portfolios.json", {})
-    dash = load_json(ROOT / "docs/data/dashboard.json", {})
+    dash = load_json(ROOT / ("docs/data/dashboard_world.json" if strategy.startswith("w_") else "docs/data/dashboard.json"), {})
     if strategy not in ports:
         raise SystemExit(f"strategy {strategy!r} not found in data/portfolios.json")
     p = ports[strategy]

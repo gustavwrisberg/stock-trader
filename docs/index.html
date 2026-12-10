@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paper trader: skill-scored vs momentum vs S&amp;P 500</title>
+<title>Paper trader America: skill-scored vs momentum vs S&amp;P 500</title>
 <meta name="description" content="A daily paper-trading experiment: does the stock-analysis skill's fundamental scoring beat plain momentum and the S&P 500?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,14 +11,15 @@
 <link rel="stylesheet" href="style.css?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317211d'/%3E%3Cpath d='M6 22l6-7 5 4 9-11' stroke='%233987e5' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
-<body>
+<body data-book="america">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
   <div class="wrap topbar-inner">
     <span class="wordmark">Paper trader</span>
     <nav class="tabs" aria-label="Pages">
-      <a href="./" aria-current="page">Live portfolios</a>
+      <a href="./" aria-current="page">Live portfolios America</a>
+      <a href="world.html">Live portfolios Worldwide</a>
       <a href="research.html">Backtests</a>
     </nav>
     <span class="stamp" id="stamp">Loading…</span>
@@ -30,7 +31,7 @@
 
   <section class="hero" aria-labelledby="verdict">
     <h1 id="verdict" class="verdict">Waiting for the first trading day.</h1>
-    <p class="lede" id="lede">Three portfolios start with 10,000 kr each on a simulated Saxo aktiesparekonto. One picks stocks with the stock-analysis skill's fundamental scores plus momentum, one uses momentum alone, and one just holds an S&amp;P 500 index fund.</p>
+    <p class="lede" id="lede">Three portfolios start with 10,000 kr each on a simulated Saxo aktiesparekonto and buy only American stocks. One picks stocks with the stock-analysis skill's fundamental scores plus momentum, one uses momentum alone, and one just holds an S&amp;P 500 index fund.</p>
   </section>
 
   <section aria-label="Portfolio comparison" class="race">
@@ -118,10 +119,10 @@
     <div class="panel-head">
       <h2 id="log-title">Trade log</h2>
       <div class="seg" role="group" aria-label="Show trades for" id="log-tabs">
-        <button type="button" data-sid="all" aria-pressed="true">Both</button>
-        <button type="button" data-sid="Skill-scored">Skill-scored</button>
-        <button type="button" data-sid="Momentum only">Momentum</button>
-        <button type="button" data-sid="S&amp;P 500 index fund">Index fund</button>
+        <button type="button" data-sid="all" aria-pressed="true">All</button>
+        <button type="button" data-kind="skill" data-sid="Skill-scored">Skill-scored</button>
+        <button type="button" data-kind="momentum" data-sid="Momentum only">Momentum</button>
+        <button type="button" data-kind="index" data-sid="S&amp;P 500 index fund">Index fund</button>
       </div>
     </div>
     <div class="scroll"><table class="grid" id="log"></table></div>
@@ -130,7 +131,7 @@
 
   <section class="method" aria-labelledby="how-title">
     <h2 id="how-title">The plan</h2>
-    <p class="plan-lede">This tests a strategy you could actually run: about 110 large companies from the US, Europe and Asia on a Saxo aktiesparekonto, with every fee, currency charge and tax included, against the index fund you would otherwise buy.</p>
+    <p class="plan-lede">This tests a strategy you could actually run: the large American companies on the list, on a Saxo aktiesparekonto, with every fee, currency charge and tax included, against the index fund you would otherwise buy.</p>
     <div class="method-cols">
       <div>
         <h3>Quality, from the skill</h3>
@@ -169,6 +170,6 @@
   <a href="https://github.com/gustavwrisberg/stock-trader">Source on GitHub</a>
 </footer>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

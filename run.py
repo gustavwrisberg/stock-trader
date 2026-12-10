@@ -28,8 +28,17 @@ from trader.scoring import SKILL_DIR, score_company
 
 ROOT = Path(__file__).resolve().parent
 SCHEMA = 2
-STRATS = ("skill", "momentum", "index")
-LABELS = {"skill": "Skill-scored", "momentum": "Momentum only", "index": "S&P 500 index fund"}
+# Two books of three portfolios each. "America" ranks only American stocks (region Americas) and holds the
+# S&P 500 fund; "Worldwide" ranks every stock on the list and spreads its index money over regional funds.
+STRATS = ("skill", "momentum", "index", "w_skill", "w_momentum", "w_index")
+LABELS = {"skill": "Skill-scored", "momentum": "Momentum only", "index": "S&P 500 index fund",
+          "w_skill": "Skill-scored worldwide", "w_momentum": "Momentum worldwide", "w_index": "World index funds"}
+BOOKS = {"america": ("skill", "momentum", "index"), "world": ("w_skill", "w_momentum", "w_index")}
+
+
+def kind(sid: str) -> str:
+    """skill, momentum or index, whichever book the portfolio is in."""
+    return sid[2:] if sid.startswith("w_") else sid
 
 
 def load_json(path: Path, default):
@@ -61,6 +70,49 @@ def skill_version() -> str:
         return "vendored"
 
 
+def world_index_orders(p, total, as_of, day, spec, mk, est_cost_fund):
+    """Orders that keep the world-index portfolio at its target weights: buy every fund on the first day,
+    then once a year (first run of a new year) sell what has drifted more than drift_pct above its target
+    and buy what has drifted below it. Pending orders block new ones."""
+    if p["pending"]:
+        return []
+    funds = spec["funds"]
+    first = not p["positions"]
+    yearly = p.get("last_period") != str(day.year)
+    if not first and not yearly:
+        return []
+    p["last_period"] = str(day.year)
+    weights = {f["ticker"]: f["weight_pct"] / 100 for f in funds}
+    value = {t: pos["shares"] * (mk.last_close(t, day) or pos["entry_price"]) * mk.rate(mk.ccy.get(t, "EUR"), day)
+             for t, pos in p["positions"].items()}
+    orders = []
+    if first:
+        for f in funds:
+            orders.append({"ticker": f["ticker"], "side": 1, "placed": as_of, "budget_dkk": round(p["cash"] * weights[f["ticker"]], 2),
+                           "reason": f"Start: {f['weight_pct']}% in {f['region']} ({f['name']})"})
+        return orders
+    drift = spec.get("drift_pct", 5) / 100
+    for t, v in value.items():  # funds no longer in the spec are sold
+        if t not in weights:
+            orders.append({"ticker": t, "side": -1, "placed": as_of, "reason": "Yearly rebalance: fund no longer in the mix"})
+    for f in funds:
+        t, w = f["ticker"], weights[f["ticker"]]
+        now_w = value.get(t, 0) / total if total else 0
+        gap_dkk = (w - now_w) * total
+        unit = est_cost_fund(t)
+        if not unit:
+            continue
+        if now_w - w > drift:
+            n = int(-gap_dkk // unit)
+            if n > 0:
+                orders.append({"ticker": t, "side": -1, "shares": n, "placed": as_of,
+                               "reason": f"Yearly rebalance: {now_w * 100:.0f}% vs target {w * 100:.0f}%"})
+        elif w - now_w > drift:
+            orders.append({"ticker": t, "side": 1, "placed": as_of, "budget_dkk": round(gap_dkk, 2),
+                           "reason": f"Yearly rebalance: {now_w * 100:.0f}% vs target {w * 100:.0f}%"})
+    return orders
+
+
 def period_key(day: pd.Timestamp, rebalance: str) -> str:
     return f"{day.year}-Q{(day.month - 1) // 3 + 1}" if rebalance == "quarterly" else f"{day.year}-{day.month:02d}"
 
@@ -84,14 +136,17 @@ def main() -> None:
 
     state_dir = ROOT / ("demo/data" if args.demo else "data")
     site_json = ROOT / ("demo/dashboard.json" if args.demo else "docs/data/dashboard.json")
+    site_json_world = site_json.with_name("dashboard_world.json")
+    world_funds = broker["world_index"]["funds"]
     state_dir.mkdir(parents=True, exist_ok=True)
 
     # ── 1. Market data ────────────────────────────────────────────────────────
     ccy = {t: markets.currency(t, universe["tickers"][t]) for t in tickers}
     ccy.update({"SPY": "USD", etf: broker["etf"]["currency"]})
+    ccy.update({f["ticker"]: f["currency"] for f in world_funds})
     country = {t: markets.country(t, universe["tickers"][t]) for t in tickers}
     fx_syms = markets.fx_symbols(set(ccy.values()) | {"USD", "EUR"})
-    want = tickers + [etf, "SPY"] + fx_syms
+    want = list(dict.fromkeys(tickers + [etf, "SPY"] + [f["ticker"] for f in world_funds] + fx_syms))
     print(f"Fetching {len(want)} series")
     mkt = feed.demo_market(want) if args.demo else feed.fetch_market(want)
     if args.demo and args.demo_offset:
@@ -176,7 +231,15 @@ def main() -> None:
                 row.update(sc)
                 row["fundamentals_fetched"] = f["fetched_at"][:10]
         rows[t] = row
-    order = rank_universe(rows, cfg)
+    # each book ranks its own pool, so a rank and percentile mean "among the stocks this book can buy"
+    region_of = {t: markets.region(t, universe["tickers"][t]) for t in tickers}
+    book_rows = {"america": {t: dict(r) for t, r in rows.items() if region_of[t] == "Americas"},
+                 "world": {t: dict(r) for t, r in rows.items()}}
+    order = {}
+    for book, sids in BOOKS.items():
+        o = rank_universe(book_rows[book], cfg)
+        order.update({sid: o[kind(sid)] for sid in sids if kind(sid) in o})
+    rows_of = {sid: book_rows[b] for b, sids in BOOKS.items() for sid in sids}
 
     # ── 3. Portfolios ─────────────────────────────────────────────────────────
     ports_path = state_dir / "portfolios.json"
@@ -196,6 +259,7 @@ def main() -> None:
 
     eq_path = state_dir / "equity.csv"
     eq = pd.read_csv(eq_path, index_col="date") if eq_path.exists() else pd.DataFrame(columns=list(STRATS) + ["fx"])
+    eq = eq.reindex(columns=list(STRATS) + ["fx"])  # portfolios added later have blank history before their start
 
     est_cost = {}
     for t in tickers:
@@ -204,6 +268,13 @@ def main() -> None:
             r = mk.rate(ccy[t], as_of_ts)
             est_cost[t] = px * r * (1 + cm.fx_pct(ccy[t]) + cm.slippage_pct) + \
                 cm.min_commission_dkk(ccy[t], r, mk.rate("EUR", as_of_ts))
+
+    def est_cost_fund(t):
+        px = mk.last_close(t, as_of_ts)
+        if not px:
+            return None
+        r = mk.rate(ccy[t], as_of_ts)
+        return px * r * (1 + cm.fx_pct(ccy[t]) + cm.slippage_pct) + cm.min_commission_dkk(ccy[t], r, mk.rate("EUR", as_of_ts))
 
     events = []
     for sid in STRATS:
@@ -215,16 +286,18 @@ def main() -> None:
             events.append({"strategy": label, **e})
         events += pf.fill_pending(p, mk, label)
         if as_of_ts.year > p["year"]:
-            prev = eq[eq.index < f"{as_of_ts.year}-01-01"]
-            if len(prev) and sid in prev:
-                events.append(pf.year_end_tax(p, float(prev[sid].iloc[-1]), as_of_ts.year, label, as_of))
+            prev = eq[eq.index < f"{as_of_ts.year}-01-01"][sid].dropna() if sid in eq else pd.Series(dtype=float)
+            if len(prev):
+                events.append(pf.year_end_tax(p, float(prev.iloc[-1]), as_of_ts.year, label, as_of))
             else:
                 p["year"], p["year_start_value"] = as_of_ts.year, pf.value(p, mk, as_of_ts)
         cover = pf.tax_cover_order(p, mk, as_of_ts, as_of)
         if cover:
             p["pending"].append(cover)
         total = pf.value(p, mk, as_of_ts)
-        if sid == "index":
+        if sid == "w_index":
+            p["pending"] += world_index_orders(p, total, as_of, as_of_ts, broker["world_index"], mk, est_cost_fund)
+        elif sid == "index":
             if not p["positions"] and not p["pending"]:
                 p["pending"] = [{"ticker": index_ticker, "side": 1, "placed": as_of, "budget_dkk": p["cash"],
                                  "reason": "Buy and hold: the index fund a Danish investor can actually buy"}]
@@ -233,7 +306,7 @@ def main() -> None:
             new_period = p["last_period"] != pk
             pending_t = {o["ticker"] for o in p["pending"]}
             orders = []
-            for o in decide_orders(p, order[sid], rows, cfg, sid, total, est_cost, as_of, new_period):
+            for o in decide_orders(p, order[sid], rows_of[sid], cfg, kind(sid), total, est_cost, as_of, new_period):
                 if o["ticker"] in pending_t and o["side"] < 0:  # a full exit replaces a partial tax-cover sale
                     p["pending"] = [x for x in p["pending"] if x["ticker"] != o["ticker"]]
                 elif o["ticker"] in pending_t:
@@ -261,7 +334,7 @@ def main() -> None:
 
     # ── 4. Alerts ─────────────────────────────────────────────────────────────
     drop = cfg["alerts"]["daily_drop_pct"]
-    held = {t for sid in ("skill", "momentum") for t in ports[sid]["positions"]}
+    held = {t for sid in STRATS if kind(sid) != "index" for t in ports[sid]["positions"]}
     alerts = []
     for t in sorted(held):
         s = sig.get(t, {})
@@ -278,7 +351,8 @@ def main() -> None:
             px = mk.last_close(t, as_of_ts) or pos.get("entry_price")
             v = pos["shares"] * px * mk.rate(c, as_of_ts)
             r = rows.get(t, {})
-            out.append({"ticker": t, "name": r.get("name") or broker["etf"]["name"] if t == etf else r.get("name", t),
+            fund_name = {f["ticker"]: f["name"] for f in world_funds} | {etf: broker["etf"]["name"]}
+            out.append({"ticker": t, "name": fund_name.get(t) or r.get("name", t),
                         "shares": pos["shares"], "price": round(px, 2), "currency": c, "value": round(v, 2),
                         "weight_pct": round(v / total * 100, 1) if total else 0, "entry_price": round(pos["entry_price"], 2),
                         "entry_date": pos["entry_date"], "cost_dkk": round(pos["cost_dkk"], 2),
@@ -286,35 +360,37 @@ def main() -> None:
                         "day_pct": round(r.get("day_pct", 0) or 0, 2), "composite": r.get("composite"), "grade": r.get("grade")})
         return sorted(out, key=lambda h: -h["value"])
 
+    fund_names = {f["ticker"]: f["name"] for f in world_funds} | {etf: broker["etf"]["name"]}
     strategies = []
     for sid in STRATS:
         p, total = ports[sid], vals[sid]
         accrued = pf.accrued_tax(p, total)
         costs = {k: round(v, 2) for k, v in p["costs"].items()}
         strategies.append({
-            "id": sid, "label": LABELS[sid], "cash": round(p["cash"], 2), "started": p["started"],
+            "id": sid, "kind": kind(sid), "label": LABELS[sid], "cash": round(p["cash"], 2), "started": p["started"],
             "stats": perf_stats(eq_dt[sid]), "holdings": holding_rows(p, total),
-            "pending": [{**o, "name": rows.get(o["ticker"], {}).get("name") or broker["etf"]["name"]} for o in p["pending"]],
+            "pending": [{**o, "name": fund_names.get(o["ticker"]) or rows.get(o["ticker"], {}).get("name") or o["ticker"]}
+                        for o in p["pending"]],
             "costs": costs, "costs_total": round(sum(costs.values()) - costs["tax"], 2), "tax_paid": costs["tax"],
             "dividends_net": round(p["dividends_net"], 2), "tax_accrued": round(accrued, 2),
-            "after_tax_value": round(total - accrued, 2), "next_rebalance": None if sid == "index" else cfg.get("rebalance", "monthly"),
+            "after_tax_value": round(total - accrued, 2),
+            "next_rebalance": ("yearly" if sid == "w_index" else None) if kind(sid) == "index" else cfg.get("rebalance", "monthly"),
         })
 
-    def clean(r):
+    def clean(r, sids):
         out = {k: v for k, v in r.items() if k not in ("sma200",)}
         for k in ("price", "day_pct", "mom_pct"):
             if out.get(k) is not None:
                 out[k] = round(out[k], 2)
-        out["held_by"] = [s for s in ("skill", "momentum") if r["ticker"] in ports[s]["positions"]]
+        out["held_by"] = [kind(s) for s in sids if kind(s) != "index" and r["ticker"] in ports[s]["positions"]]
         out["share_cost_dkk"] = round(est_cost[r["ticker"]]) if r["ticker"] in est_cost else None
         out["currency"] = ccy.get(r["ticker"], "USD")
         out["country"] = country.get(r["ticker"], "US")
-        out["region"] = markets.region(r["ticker"], universe["tickers"].get(r["ticker"]))
+        out["region"] = region_of.get(r["ticker"], "Americas")
         return out
 
     research = load_json(ROOT / "research/decision.json", None)
-    recent = tdf.tail(400).iloc[::-1].to_dict(orient="records") if not tdf.empty else []
-    dashboard = {
+    base = {
         "generated_at": now.isoformat(timespec="seconds") + "Z",
         "as_of": as_of, "demo": args.demo, "data_source": SOURCE,
         "currency": "DKK", "fx_usd": round(fx_today, 4), "fx": fx_now,
@@ -322,17 +398,30 @@ def main() -> None:
         "skill": {"name": "stock-analysis", "repo": "https://github.com/alirezarezvani/claude-skills",
                   "path": "finance/skills/stock-analysis", "version": skill_version()},
         "config": {k: v for k, v in cfg.items() if not k.startswith("_")},
-        "strategies": strategies,
-        "equity": [{"date": d, **{k: (None if pd.isna(v) else v) for k, v in r.items() if k != "fx"}} for d, r in eq.iterrows()],
-        "trades": recent, "alerts": alerts,
         "research": research,
-        "universe": sorted((clean(r) for r in rows.values()),
-                           key=lambda r: (r.get("skill_rank") or 999, -(r.get("composite") or -1))),
     }
-    write_json(site_json, dashboard)
-    print(f"Wrote {site_json.relative_to(ROOT)}: {len(events)} events, {len(alerts)} alerts")
+    for book, sids in BOOKS.items():
+        labels = {LABELS[s] for s in sids}
+        # the site addresses a book's portfolios as skill / momentum / index whichever book it is
+        strats = [{**s, "id": s["kind"]} for s in strategies if s["id"] in sids]
+        bt = tdf[tdf["strategy"].isin(labels)] if not tdf.empty and "strategy" in tdf else pd.DataFrame()
+        recent = bt.tail(400).iloc[::-1].to_dict(orient="records") if not bt.empty else []
+        book_alerts = [a for a in alerts if any(a.startswith(t + " ") for s in sids for t in ports[s]["positions"])]
+        eq_book = eq[list(sids)].dropna(how="all")
+        dashboard = {**base, "book": book, "strategies": strats,
+                     "equity": [{"date": d, **{kind(k): (None if pd.isna(v) else v) for k, v in r.items()}}
+                                for d, r in eq_book.iterrows()],
+                     "trades": recent, "alerts": book_alerts,
+                     "universe": sorted((clean(r, sids) for r in book_rows[book].values()),
+                                        key=lambda r: (r.get("skill_rank") or 999, -(r.get("composite") or -1)))}
+        if book == "world":
+            dashboard["world_index"] = {k: v for k, v in broker["world_index"].items() if not k.startswith("_")}
+        out_path = site_json if book == "america" else site_json_world
+        write_json(out_path, dashboard)
+        print(f"Wrote {out_path.relative_to(ROOT)}: {len(recent)} trades, {len(book_alerts)} alerts")
+    print(f"{len(events)} events today, {len(alerts)} alerts")
     for s in strategies:
-        print(f"  {s['label']:<20} {s['stats'].get('value', 0):>10,.2f} kr  pending {[o['ticker'] for o in s['pending']]}")
+        print(f"  {s['label']:<24} {s['stats'].get('value', 0):>10,.2f} kr  pending {[o['ticker'] for o in s['pending']]}")
 
     if (events or alerts) and cfg["alerts"].get("send_email") and not args.no_email and not args.demo:
         send_summary(as_of, events, alerts, strategies, cfg)
@@ -347,7 +436,7 @@ def send_summary(as_of, events, alerts, strategies, cfg):
     lines = [f"Paper trader - {as_of}", ""]
     for s in strategies:
         st = s["stats"]
-        lines.append(f"{s['label']:<20} {st.get('value', 0):>10,.2f} kr   {st.get('total_return_pct', 0):+.2f}% total   {st.get('day_pct', 0):+.2f}% today")
+        lines.append(f"{s['label']:<24} {st.get('value', 0):>10,.2f} kr   {st.get('total_return_pct', 0):+.2f}% total   {st.get('day_pct', 0):+.2f}% today")
     if alerts:
         lines += ["", "Alerts:"] + [f"  ! {a}" for a in alerts]
     if events:

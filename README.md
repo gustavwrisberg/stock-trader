@@ -2,19 +2,31 @@
 
 **Does picking stocks with an AI analysis skill beat just buying an index fund, once every real cost is paid?**
 
-This repo runs that experiment every weekday with paper money. Three portfolios start with 10,000 kr each on a simulated Saxo *aktiesparekonto*, the Danish tax-advantaged share account. They pay the same commissions, currency charges and taxes a Danish investor would, and their results are published to a website.
+This repo runs that experiment every weekday with paper money, in two books of three portfolios. Each portfolio starts with 10,000 kr on a simulated Saxo *aktiesparekonto*, the Danish tax-advantaged share account. They pay the same commissions, currency charges and taxes a Danish investor would, and their results are published to a website.
 
-**Dashboard:** https://gustavwrisberg.github.io/stock-trader/
+**Dashboard:** https://gustavwrisberg.github.io/stock-trader/ (America) and [world.html](https://gustavwrisberg.github.io/stock-trader/world.html) (Worldwide)
 
 > Paper money only. This is an experiment, not investment advice.
 
-## The three contenders
+## The contenders
+
+**Live portfolios America** (running since November 2026) only buys American stocks: the companies on the watchlist whose home is in the Americas (US, Canada, Brazil).
 
 | Portfolio | How it picks |
 |---|---|
-| **Skill-scored** | Scores the watchlist (the original 113 large companies plus the biggest Saxo-tradable stocks in Europe, Asia and Africa) with the [stock-analysis skill](https://github.com/alirezarezvani/claude-skills/tree/main/finance/skills/stock-analysis), which grades each company's fundamentals against its own sector. Ranks them half on that score and half on 12-month price momentum, and holds the top 4. |
+| **Skill-scored** | Scores the American stocks with the [stock-analysis skill](https://github.com/alirezarezvani/claude-skills/tree/main/finance/skills/stock-analysis), which grades each company's fundamentals against its own sector. Ranks them half on that score and half on 12-month price momentum, and holds the top 4. |
 | **Momentum only** | The same rules without the skill. If Skill-scored doesn't beat this one, the skill isn't adding anything. |
 | **S&P 500 index fund** | Buys Vanguard S&P 500 UCITS ETF once and holds it. This is the "do nothing" alternative every strategy has to beat. |
+
+**Live portfolios Worldwide** (started December 2026) uses the same rules on every stock on the list: the original 113 plus the biggest Saxo-tradable stocks in Europe, Asia and Africa.
+
+| Portfolio | How it picks |
+|---|---|
+| **Skill-scored worldwide** | Skill score plus momentum, ranked across all regions. |
+| **Momentum worldwide** | Momentum alone, across all regions. |
+| **World index funds** | Spreads the money over four regional UCITS ETFs on Xetra, roughly by each region's share of world stock-market value: 64% US (Vanguard S&P 500), 15% Europe (iShares Core MSCI Europe), 7% Japan (iShares Core MSCI Japan IMI) and 14% emerging markets (iShares Core MSCI EM IMI). Once a year, in January, a fund that has drifted more than 5 percentage points from its weight is traded back. The funds and weights are in `config/broker.json` under `world_index`. |
+
+The two books share prices, fundamentals and costs. Each ranks only the stocks it may buy, so a stock's rank on the America page is its rank among American stocks.
 
 ## How it works
 

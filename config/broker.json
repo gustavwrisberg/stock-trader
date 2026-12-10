@@ -71,5 +71,43 @@
       "stock_commission_min_usd": 13.0,
       "fx_fee_pct": 0.25
     }
+  },
+  "world_index": {
+    "_note": "The worldwide book's index portfolio: regional UCITS ETFs on Xetra, weighted roughly by each region's share of world stock-market value (MSCI ACWI, late 2026), with Canada and the small Pacific ex-Japan slice folded into the US and Japan because a 300-400 kr sleeve can't buy one share. Rebalanced back to these weights once a year, in January, if a fund has drifted more than 5 percentage points.",
+    "drift_pct": 5,
+    "funds": [
+      {
+        "ticker": "VUAA.DE",
+        "name": "Vanguard S&P 500 UCITS ETF (USD) Acc",
+        "region": "US",
+        "weight_pct": 64,
+        "currency": "EUR",
+        "ter_pct": 0.07
+      },
+      {
+        "ticker": "EUNK.DE",
+        "name": "iShares Core MSCI Europe UCITS ETF EUR (Acc)",
+        "region": "Europe",
+        "weight_pct": 15,
+        "currency": "EUR",
+        "ter_pct": 0.12
+      },
+      {
+        "ticker": "EUNN.DE",
+        "name": "iShares Core MSCI Japan IMI UCITS ETF (Acc)",
+        "region": "Japan",
+        "weight_pct": 7,
+        "currency": "EUR",
+        "ter_pct": 0.12
+      },
+      {
+        "ticker": "IS3N.DE",
+        "name": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
+        "region": "Emerging markets",
+        "weight_pct": 14,
+        "currency": "EUR",
+        "ter_pct": 0.18
+      }
+    ]
   }
 }
