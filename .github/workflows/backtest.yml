@@ -6,7 +6,7 @@ on:
       script:
         description: "Which research script to run"
         type: choice
-        options: [backtest, skill_backtest, skill_backtest_2011]
+        options: [backtest, skill_backtest, skill_backtest_2011, max_return]
         default: backtest
 
 permissions:
