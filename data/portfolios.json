@@ -263,5 +263,33 @@
   },
   "dividends_net": 0.0,
   "deposits": 10000.0
+ },
+ "max": {
+  "cash": 10000.0,
+  "positions": {},
+  "pending": [
+   {
+    "ticker": "LYMS.DE",
+    "side": 1,
+    "placed": "2026-12-09",
+    "budget_dkk": 10000.0,
+    "reason": "Start: Nasdaq-100 -4.7% vs its 200-day average: plain 1x fund"
+   }
+  ],
+  "started": "2026-12-09",
+  "last_run": "2026-12-09",
+  "last_period": "2026-12",
+  "year": 2026,
+  "year_start_value": 10000.0,
+  "loss_carry": 0.0,
+  "costs": {
+   "commission": 0.0,
+   "fx_fee": 0.0,
+   "slippage": 0.0,
+   "withholding": 0.0,
+   "tax": 0.0
+  },
+  "dividends_net": 0.0,
+  "deposits": 10000.0
  }
 }
