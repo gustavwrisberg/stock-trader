@@ -52,10 +52,14 @@ def leveraged(r: pd.Series, lev: float, cash_daily: pd.Series, ter: float) -> pd
     return lev * r - (lev - 1) * cash_daily - ter / 252
 
 
-def rotation(idx: pd.Series, fund_r: pd.Series, sma_days=200, band=0.0, trend=True) -> tuple:
+def rotation(idx: pd.Series, fund_r: pd.Series, sma_days=200, band=0.0, trend=True, monthly=False,
+             below_r: pd.Series | None = None) -> tuple:
     """Run a hold-the-fund-above-the-average rule on daily data with costs and ASK tax.
     The signal is read at the close and acted on at the next close (one day of delay, no look-ahead).
+    monthly: only look at the signal on the last trading day of each month.
+    below_r: hold this (e.g. the 1x fund) below the average instead of cash.
     Returns (daily value in kr, number of switches)."""
+    month_end = pd.Series(idx.index, index=idx.index).groupby([idx.index.year, idx.index.month]).transform("max") == idx.index
     sma = idx.rolling(sma_days).mean()
     above = idx > sma * (1 + band)
     below = idx < sma * (1 - band)
@@ -66,6 +70,8 @@ def rotation(idx: pd.Series, fund_r: pd.Series, sma_days=200, band=0.0, trend=Tr
     for i, d in enumerate(dates):
         if i > 0 and invested:
             value *= 1 + float(fund_r.iloc[i])
+        elif i > 0 and below_r is not None:
+            value *= 1 + float(below_r.iloc[i])
         if i > 0 and d.year != dates[i - 1].year:
             tax, loss_carry = ask_tax(value - year_start, loss_carry, 0.17)
             value -= tax
@@ -76,7 +82,7 @@ def rotation(idx: pd.Series, fund_r: pd.Series, sma_days=200, band=0.0, trend=Tr
             value -= fee
             invested, switches = want, switches + 1
         out.append(value)
-        if i >= sma_days - 1:
+        if i >= sma_days - 1 and (not monthly or month_end.iloc[i]):
             if not trend:
                 want = True
             elif above.iloc[i]:
@@ -130,6 +136,10 @@ def main():
     eur = px["EURUSD=X"].reindex(days).ffill()
     for real in ("LQQ.PA", "L8I7.DE"):
         s = px[real].dropna() if real in px else pd.Series(dtype=float)
+        jump = s / s.shift(1)
+        for d, j in jump[(jump < 0.2) | (jump > 5)].items():  # an unadjusted share split
+            s[s.index < d] = s[s.index < d] * j
+            notes.append(f"{real}: adjusted an unadjusted split of {1 / j:.0f}:1 on {d.date()}")
         if len(s) > 500:
             ndx_eur = (ndx / eur).dropna()
             syn = (1 + leveraged(ndx_eur.pct_change().fillna(0), 2, cash.reindex(ndx_eur.index).ffill(), 0.006)).cumprod()
@@ -150,10 +160,17 @@ def main():
             rows.append(summary(v, "Nasdaq-100, buy and hold", "1x index fund, the plain benchmark", k))
             v, k = rotation(idx, two, trend=False)
             rows.append(summary(v, "Nasdaq-100 2x, buy and hold", "Amundi LQQ never sold", k))
-            for band in (0.0, 0.02):
+            for band in (0.0, 0.02, 0.05):
                 v, k = rotation(idx, two, band=band)
                 lab = "Nasdaq-100 2x above 200-day average" + (f", {band:.0%} band" if band else "")
                 rows.append(summary(v, lab, "cash below the average", k))
+            v, k = rotation(idx, two, monthly=True)
+            rows.append(summary(v, "Nasdaq-100 2x above 200-day average, checked monthly", "cash below the average", k))
+            v, k = rotation(idx, two, band=0.02, below_r=one)
+            rows.append(summary(v, "Nasdaq-100 2x above 200-day average, 1x below, 2% band",
+                                "never in cash: steps down to the plain fund", k))
+            v, k = rotation(idx, two, monthly=True, below_r=one)
+            rows.append(summary(v, "Nasdaq-100 2x above 200-day average, 1x below, monthly", "never in cash", k))
             v, k = rotation(idx, one)
             rows.append(summary(v, "Nasdaq-100 1x above 200-day average", "cash below the average", k))
             v, k = rotation(idx, three)
@@ -186,7 +203,7 @@ def main():
         notes.append(f"Stock momentum part failed: {exc}")
         print(notes[-1])
 
-    rows.sort(key=lambda r: -(r["cagr_2011_now_pct"] or -99))
+    rows.sort(key=lambda r: -(r["cagr_2000_now_pct"] if r["cagr_2000_2010_pct"] is not None else -99))
     res = {"generated": pd.Timestamp.now().strftime("%Y-%m-%d"), "notes": notes, "rows": rows}
     (OUT / "max_return.json").write_text(json.dumps(res, indent=1))
     cols = ["name", "from", "cagr_pct", "cagr_2000_now_pct", "cagr_2000_2010_pct", "cagr_2011_now_pct",
