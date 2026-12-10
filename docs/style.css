@@ -284,3 +284,5 @@ h3 { font-size: 16px; font-weight: 700; margin: 0 0 8px; }
 section[id] { scroll-margin-top: 16px; }
 .panel .why { margin-bottom: 16px; }
 @media (max-width: 640px) { .tabs a { padding: 4px 8px; font-size: 14px; } .topbar .stamp { display: none; } }
+
+@media (max-width: 640px) { .nav-long { display: none; } }
