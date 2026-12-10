@@ -45,14 +45,15 @@
   }
 
   function render() {
-    const s = D.strategy, st = s.stats || {}, sig = D.signal;
+    const s = D.strategy, st = s.stats || {};
     $("#stamp").replaceChildren(el("span", { class: "live", "aria-hidden": "true" }), `Prices as of ${fmtDate(D.as_of)}`);
     $("#gen").textContent = `Last run ${new Date(D.generated_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}`;
     if (D.demo) { const b = $("#banner"); b.hidden = false; b.textContent = "Demo data. These numbers are simulated."; }
     const rows = rebased();
     const spNow = rows.length ? rows[rows.length - 1].sp500 : null;
     const spRet = spNow ? (spNow / D.config.starting_cash - 1) * 100 : null;
-    const mode = sig.above ? "2x Nasdaq-100" : "plain Nasdaq-100";
+    const first = (s.pending.find((o) => o.side > 0) || s.holdings[0] || {});
+    const mode = first.name || first.ticker || "the top-ranked stock";
     $("#verdict").textContent = !st.days || st.days < 2
       ? `Day one. All ${money(D.config.starting_cash)} goes into ${mode}.`
       : `Max return is ${pct(st.total_return_pct)}` + (spRet != null ? `, against ${pct(spRet)} for the S&P 500 fund.` : ".");
@@ -74,7 +75,7 @@
 
     chart(rows);
     holdings(s);
-    signal(sig);
+    ranking();
     log();
     research();
   }
@@ -119,7 +120,7 @@
 
   function holdings(s) {
     const t = $("#holdings");
-    t.replaceChildren(el("thead", {}, el("tr", {}, el("th", { text: "Fund" }), el("th", { class: "num", text: "Shares" }), el("th", { class: "num", text: "Value" }), el("th", { class: "num", text: "Return" }))),
+    t.replaceChildren(el("thead", {}, el("tr", {}, el("th", { text: "Stock" }), el("th", { class: "num", text: "Shares" }), el("th", { class: "num", text: "Value" }), el("th", { class: "num", text: "Return" }))),
       el("tbody", {}, s.holdings.length ? s.holdings.map((h) => el("tr", {},
         el("td", {}, el("span", { class: "tick", text: h.ticker }), el("span", { class: "name", text: h.name })),
         el("td", { class: "num", text: h.shares }), el("td", { class: "num", text: money(h.value) }),
@@ -134,24 +135,17 @@
     $("#cash-line").textContent = `Cash ${money(s.cash)}. Fees paid so far ${money(s.costs_total)} (commission ${money(c.commission)}, currency ${money(c.fx)}, spread ${money(c.slippage)}). ASK tax building up this year ${money(s.tax_accrued)}.`;
   }
 
-  function signal(sig) {
-    const r = D.rules;
+  function ranking() {
     const next = new Date(D.as_of + "T12:00:00Z"); next.setUTCMonth(next.getUTCMonth() + 1, 1);
-    const held = (D.strategy.holdings[0] || {}).ticker || ((D.strategy.pending.find((o) => o.side > 0) || {}).ticker);
-    const heldLev = held === r.above.ticker ? "2x" : held ? "1x" : null;
-    const wants = sig.above ? "2x" : "1x";
-    $("#signal").replaceChildren(el("span", { class: sig.above ? "up" : "down", text: sig.above ? "Nasdaq-100 above its average" : "Nasdaq-100 below its average" }));
-    $("#signal").after(el("p", { class: "sub", text: !heldLev ? "" : heldLev === wants
-      ? `Holding ${heldLev}, which matches today's reading.`
-      : `Holding ${heldLev} until the next check. If the index is still ${sig.above ? "above" : "below"} its average then, it switches to ${wants}.` }));
-    $("#signal-table").replaceChildren(el("tbody", {}, [
-      ["Nasdaq-100 close", `${sig.close.toLocaleString("en-US")} on ${fmtDate(sig.date)}`],
-      [`${r.sma_days}-day average`, sig.sma.toLocaleString("en-US")],
-      ["Distance", pct(sig.pct_vs_sma)],
-      ["Above the average", `${r.above.name}, ${r.above.ter_pct}% a year`],
-      ["Below the average", `${sig.above ? r.below[0].name : sig.hold.name}, plain 1x`],
-      ["Next check", `First trading day of ${next.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}`],
-    ].map(([k, v]) => el("tr", {}, el("th", { scope: "row", text: k }), el("td", { text: v })))));
+    const top = D.ranking || [];
+    const held = (D.strategy.holdings[0] || {}).ticker;
+    $("#signal").textContent = top.length ? `${top[0].name} leads, ${pct(top[0].mom_pct, 0)} in a year` : "No stock passes the trend filter";
+    $("#signal-table").replaceChildren(
+      el("thead", {}, el("tr", {}, el("th", { text: "Rank" }), el("th", { text: "Stock" }), el("th", { class: "num", text: "12-1 month, in kr" }))),
+      el("tbody", {}, top.map((r, i) => el("tr", {},
+        el("td", { text: i + 1 }), el("td", {}, el("span", { class: "tick", text: r.ticker }), el("span", { class: "name", text: (r.name || "") + (r.ticker === held ? " (held)" : "") })),
+        el("td", { class: "num " + cls(r.mom_pct), text: pct(r.mom_pct, 0) })))));
+    $("#signal-note").textContent = `Momentum is the price change from 12 months ago to 1 month ago, in kroner, among stocks above their own 200-day average. The holding switches only at a monthly check; next check: first trading day of ${next.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}.`;
   }
 
   function log() {
@@ -162,7 +156,7 @@
         el("td", { text: fmtDate(t.date, { day: "numeric", month: "short" }) }),
         el("td", {}, el("b", { text: t.action === "BUY" ? "Buy " : t.action === "SELL" ? "Sell " : t.action + " " }), el("span", { class: "tick", text: t.ticker }), t.shares ? `, ${+t.shares} shares` : ""),
         el("td", { class: "num", text: t.value ? money(t.value) : "–" }), el("td", { class: "num", text: t.fee ? money(t.fee, 2) : "–" }),
-        el("td", { class: "num hide-sm", text: t.price ? eur(t.price) : "–" }), el("td", { class: "out", text: t.reason }))) :
+        el("td", { class: "num hide-sm", text: t.price ? (+t.price).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + (t.currency || "") : "–" }), el("td", { class: "out", text: t.reason }))) :
         [el("tr", {}, el("td", { colspan: 6, class: "empty", text: "No trades yet. The first order fills at the next market open." }))]));
   }
 
@@ -171,12 +165,13 @@
     const R = D.research;
     if (!R || !R.rows) return;
     $("#research-intro").textContent = "Every rule tested, from 10,000 kr with Saxo's fees, currency costs and the 17% ASK tax. Yearly returns. Leveraged funds are simulated before they existed. The stock-picking rows only start in 2012, so they miss the 2000 and 2008 crashes.";
-    const chosen = "Nasdaq-100 2x above 200-day average, 1x below, monthly";
+    const chosen = "Top 1 stock, 12-1 month momentum, monthly";
     $("#research-table").replaceChildren(
       el("thead", {}, el("tr", {}, el("th", { text: "Rule" }), el("th", { class: "num", text: "1986–2026" }), el("th", { class: "num", text: "2000–2010" }),
         el("th", { class: "num", text: "2011–2026" }), el("th", { class: "num hide-sm", text: "Worst drop" }), el("th", { class: "num hide-sm", text: "Worst year" }))),
       el("tbody", {}, R.rows.map((r) => el("tr", { class: r.name === chosen ? "chosen" : "" },
-        el("td", {}, r.name, r.name === chosen ? el("span", { class: "pill", text: "Chosen" }) : null),
+        el("td", {}, r.name, r.name === chosen ? el("span", { class: "pill", text: "Chosen" }) : null,
+          /[23]x/.test(r.name) ? el("span", { class: "pill", text: "Leveraged: left out" }) : null),
         el("td", { class: "num", text: r.cagr_2000_2010_pct == null ? "–" : pct(r.cagr_pct) }),
         el("td", { class: "num", text: pct(r.cagr_2000_2010_pct) }), el("td", { class: "num", text: pct(r.cagr_2011_now_pct) }),
         el("td", { class: "num hide-sm", text: pct(r.max_drawdown_pct, 0) }), el("td", { class: "num hide-sm", text: pct(r.worst_year_pct, 0) })))));

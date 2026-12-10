@@ -19,7 +19,7 @@
   "4 holdings keeps each position near 2,500 kr, large enough that the $1 minimum commission stays under 0.3% of a trade.",
   "The skill's quality score cannot be backtested (no point-in-time fundamentals), so its value is measured live against the Momentum-only control.",
   "December 2026: the universe grew with the biggest Saxo-tradable stocks in Europe, Asia and Africa. Momentum is now measured on prices converted to kroner over the same calendar year for every market, so a Tokyo and a New York stock are ranked on what they returned to a Danish investor, and a stock with no new price for 10 days is not ranked. The rules above were tested on the earlier, mostly US list.",
-  "December 2026, Max return page: the rule with the highest return in research/max_return.md over 1986-2026 (15.7% a year after costs and tax) is 2x Nasdaq-100 while the index is above its 200-day average, plain Nasdaq-100 below it, checked once a month. Holding 2x without the rule made less since 2000 (4.0% a year) because it lost 99% in the dot-com crash."
+  "December 2026, Max return page (aktiesparekonto only): holds the single stock with the strongest 12-1 month momentum that is above its 200-day average, checked monthly. Best rule without leverage in research/max_return.md (21.5% a year 2012-2026 on the 2011 S&P 100 list), but the 6-1 month version made 4.4%, so the result is fragile. The leveraged Nasdaq-100 rotation made more (15.7% a year since 1986) but was dropped: no confirmation that a 2x fund is on SKAT's ABIS list."
  ],
  "rows": [
   {

@@ -32,7 +32,7 @@
 
   <section class="hero" aria-labelledby="verdict">
     <h1 id="verdict" class="verdict">Waiting for the first trading day.</h1>
-    <p class="lede" id="lede">One portfolio, 10,000 kr, built to make as much money as possible whatever the risk. It holds a 2x leveraged Nasdaq-100 fund while the Nasdaq-100 is above its 200-day average and the plain Nasdaq-100 fund when it is below, checked once a month.</p>
+    <p class="lede" id="lede">One portfolio, 10,000 kr, built to make as much money as possible whatever the risk, using only what an aktiesparekonto may hold. It puts everything in one stock: the one on the list that has risen most over the past year, as long as it is still above its 200-day average. It checks once a month.</p>
   </section>
 
   <section aria-label="Max return against the index fund" class="race">
@@ -60,9 +60,10 @@
       <p class="foot" id="cash-line"></p>
     </section>
     <section class="panel" aria-labelledby="signal-title">
-      <div class="panel-head"><h2 id="signal-title">The signal</h2></div>
+      <div class="panel-head"><h2 id="signal-title">Strongest stocks now</h2></div>
       <p id="signal" class="signal-big"></p>
-      <table class="kv" id="signal-table"></table>
+      <div class="scroll"><table class="grid" id="signal-table"></table></div>
+      <p class="foot" id="signal-note"></p>
     </section>
   </div>
 
@@ -76,7 +77,7 @@
     <p class="plan-lede" id="why"></p>
     <p class="sub" id="research-intro"></p>
     <div class="scroll"><table class="grid research" id="research-table"></table></div>
-    <p class="caveat">The leveraged fund is the Amundi Nasdaq-100 Daily (2x) Leveraged UCITS ETF. It resets its leverage every day, so in a choppy market it loses more than twice what the index loses, and a long fall can take most of the money: the same rule lost about 90% from 2000 to 2002 in the test. Before the fund existed the test uses a simulated 2x fund (twice the index's daily move, minus borrowing at the T-bill rate and the fund's 0.60% fee), which matched the real fund within half a point a year since 2009. The test is in research/max_return.md. Paper money only. This is an experiment, not investment advice.</p>
+    <p class="caveat">Why not more: the rules with a 2x leveraged Nasdaq-100 fund made the most in the test (15.7% a year since 1986), but a fund is only allowed on an aktiesparekonto if it is on SKAT's list of share-based investment companies (ABIS), and I could not confirm that a leveraged fund is on it. Ordinary listed shares are always allowed, so this page sticks to them. Holding one stock is the riskiest way to own shares: the rule fell 62% at its worst in the test, and the same rule with a 6-month look-back made only 4.4% a year, so much of the 21.5% was luck. The test only covers 2012-2026 and big US companies. The test is in research/max_return.md. Paper money only. This is an experiment, not investment advice.</p>
   </section>
 </main>
 
@@ -85,6 +86,6 @@
   <a href="https://github.com/gustavwrisberg/stock-trader">Source on GitHub</a>
 </footer>
 
-<script src="max.js?v=1"></script>
+<script src="max.js?v=2"></script>
 </body>
 </html>

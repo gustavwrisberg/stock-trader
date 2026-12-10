@@ -10,6 +10,7 @@ stock-analysis skill -> rank -> queue orders for the next open -> write site dat
 from __future__ import annotations
 
 import argparse
+import copy
 import datetime as dt
 import json
 import os
@@ -114,23 +115,18 @@ def world_index_orders(p, total, as_of, day, spec, mk, est_cost_fund):
     return orders
 
 
-def max_orders(p, total, as_of, day, signal, below):
-    """Max return: on the first run of each month (and on day one), hold the 2x fund if the index is above
-    its average and the 1x fund if not. Everything moves into the one fund that the signal picks."""
-    if p["pending"]:
-        return []
+def max_orders(p, ranked, rows, mcfg, total, est_cost, as_of, day):
+    """Max return: one stock, the top of the momentum ranking (trend filter on), switched on the first run of
+    each month. Orders left from an earlier rule for something that isn't a ranked stock are dropped."""
+    p["pending"] = [o for o in p["pending"] if o["ticker"] in rows]
     pk = f"{day.year}-{day.month:02d}"
-    if p.get("last_period") == pk and p["positions"]:
+    new_period = p.get("last_period") != pk or not p["positions"]
+    if p["pending"] or not new_period:
         return []
+    orders = decide_orders(p, ranked, rows, mcfg, "momentum", total, est_cost, as_of, True)
+    for o in orders:
+        o["reason"] = o["reason"].replace("top 1 ", "top ")
     p["last_period"] = pk
-    target = signal["hold"]["ticker"]
-    why = (f"Nasdaq-100 {signal['pct_vs_sma']:+.1f}% vs its 200-day average: "
-           + ("2x fund" if signal["above"] else "plain 1x fund"))
-    if set(p["positions"]) == {target}:
-        return []
-    orders = [{"ticker": t, "side": -1, "placed": as_of, "reason": "Switch: " + why} for t in p["positions"] if t != target]
-    orders.append({"ticker": target, "side": 1, "placed": as_of, "budget_dkk": round(total, 2),
-                   "reason": ("Start: " if not p["positions"] else "Switch: ") + why})
     return orders
 
 
@@ -160,18 +156,15 @@ def main() -> None:
     site_json_world = site_json.with_name("dashboard_world.json")
     world_funds = broker["world_index"]["funds"]
     mx = cfg["max_return"]
-    max_funds = [mx["above"]] + mx["below"]
     state_dir.mkdir(parents=True, exist_ok=True)
 
     # ── 1. Market data ────────────────────────────────────────────────────────
     ccy = {t: markets.currency(t, universe["tickers"][t]) for t in tickers}
     ccy.update({"SPY": "USD", etf: broker["etf"]["currency"]})
-    ccy.update({f["ticker"]: f["currency"] for f in world_funds + max_funds})
-    ccy[mx["signal_index"]] = "USD"
+    ccy.update({f["ticker"]: f["currency"] for f in world_funds})
     country = {t: markets.country(t, universe["tickers"][t]) for t in tickers}
     fx_syms = markets.fx_symbols(set(ccy.values()) | {"USD", "EUR"})
-    want = list(dict.fromkeys(tickers + [etf, "SPY"] + [f["ticker"] for f in world_funds + max_funds]
-                              + [mx["signal_index"]] + fx_syms))
+    want = list(dict.fromkeys(tickers + [etf, "SPY"] + [f["ticker"] for f in world_funds] + fx_syms))
     print(f"Fetching {len(want)} series")
     mkt = feed.demo_market(want) if args.demo else feed.fetch_market(want)
     if args.demo and args.demo_offset:
@@ -294,18 +287,15 @@ def main() -> None:
             est_cost[t] = px * r * (1 + cm.fx_pct(ccy[t]) + cm.slippage_pct) + \
                 cm.min_commission_dkk(ccy[t], r, mk.rate("EUR", as_of_ts))
 
-    # Max return signal: the Nasdaq-100 against its 200-day average
-    ndx = trim["Close"][mx["signal_index"]].dropna()
-    sma = ndx.rolling(mx["sma_days"]).mean()
-    max_signal = {"index": mx["signal_index"], "date": str(ndx.index[-1].date()), "close": round(float(ndx.iloc[-1]), 2),
-                  "sma": round(float(sma.iloc[-1]), 2), "above": bool(ndx.iloc[-1] > sma.iloc[-1]),
-                  "pct_vs_sma": round(float(ndx.iloc[-1] / sma.iloc[-1] - 1) * 100, 2)}
-    max_signal["hold"] = mx["above"] if max_signal["above"] else None
-    max_below = next((f for f in mx["below"] if not trim["Close"][f["ticker"]].dropna().empty), mx["below"][0])
-    if not max_signal["above"]:
-        max_signal["hold"] = max_below
-    print(f"Max return signal: {mx['signal_index']} {max_signal['pct_vs_sma']:+.1f}% vs its {mx['sma_days']}-day average "
-          f"-> {max_signal['hold']['ticker']}")
+    # Max return: its own ranking of every stock on the list, momentum only, trend filter on
+    mcfg = copy.deepcopy(cfg)
+    mcfg.update({"holdings": mx["holdings"], "keep_while_rank_within": mx["keep_while_rank_within"]})
+    mcfg["momentum"]["trend_filter"] = mx.get("trend_filter", True)
+    max_rows = {t: dict(r) for t, r in rows.items() if t not in mx.get("exclude", {})}
+    max_ranked = rank_universe(max_rows, mcfg)["momentum"]
+    max_pick = [{"ticker": t, "name": max_rows[t].get("name"), "mom_pct": round(max_rows[t]["mom_pct"], 1),
+                 "region": region_of[t], "currency": ccy.get(t)} for t in max_ranked[:5]]
+    print("Max return ranking: " + ", ".join(f"{x['ticker']} {x['mom_pct']:+.0f}%" for x in max_pick))
 
     def est_cost_fund(t):
         px = mk.last_close(t, as_of_ts)
@@ -322,6 +312,8 @@ def main() -> None:
         since = pd.Timestamp(p["last_run"]) if p["last_run"] else as_of_ts
         for e in pf.apply_corporate_actions(p, mk, since, as_of_ts):
             events.append({"strategy": label, **e})
+        if sid == "max":  # orders from the earlier fund rule are not filled
+            p["pending"] = [o for o in p["pending"] if o["ticker"] in universe["tickers"]]
         events += pf.fill_pending(p, mk, label)
         if as_of_ts.year > p["year"]:
             prev = eq[eq.index < f"{as_of_ts.year}-01-01"][sid].dropna() if sid in eq else pd.Series(dtype=float)
@@ -334,7 +326,8 @@ def main() -> None:
             p["pending"].append(cover)
         total = pf.value(p, mk, as_of_ts)
         if sid == "max":
-            p["pending"] += max_orders(p, total, as_of, as_of_ts, max_signal, max_below)
+            new = max_orders(p, max_ranked, max_rows, mcfg, total, est_cost, as_of, as_of_ts)  # may drop stale orders
+            p["pending"] = p["pending"] + new
         elif sid == "w_index":
             p["pending"] += world_index_orders(p, total, as_of, as_of_ts, broker["world_index"], mk, est_cost_fund)
         elif sid == "index":
@@ -374,7 +367,7 @@ def main() -> None:
 
     # ── 4. Alerts ─────────────────────────────────────────────────────────────
     drop = cfg["alerts"]["daily_drop_pct"]
-    held = {t for sid in STRATS if kind(sid) not in ("index", "max") for t in ports[sid]["positions"]}
+    held = {t for sid in STRATS if kind(sid) != "index" for t in ports[sid]["positions"] if t in rows}
     alerts = []
     for t in sorted(held):
         s = sig.get(t, {})
@@ -391,7 +384,7 @@ def main() -> None:
             px = mk.last_close(t, as_of_ts) or pos.get("entry_price")
             v = pos["shares"] * px * mk.rate(c, as_of_ts)
             r = rows.get(t, {})
-            fund_name = {f["ticker"]: f["name"] for f in world_funds + max_funds} | {etf: broker["etf"]["name"]}
+            fund_name = {f["ticker"]: f["name"] for f in world_funds} | {etf: broker["etf"]["name"]}
             out.append({"ticker": t, "name": fund_name.get(t) or r.get("name", t),
                         "shares": pos["shares"], "price": round(px, 2), "currency": c, "value": round(v, 2),
                         "weight_pct": round(v / total * 100, 1) if total else 0, "entry_price": round(pos["entry_price"], 2),
@@ -400,7 +393,7 @@ def main() -> None:
                         "day_pct": round(r.get("day_pct", 0) or 0, 2), "composite": r.get("composite"), "grade": r.get("grade")})
         return sorted(out, key=lambda h: -h["value"])
 
-    fund_names = {f["ticker"]: f["name"] for f in world_funds + max_funds} | {etf: broker["etf"]["name"]}
+    fund_names = {f["ticker"]: f["name"] for f in world_funds} | {etf: broker["etf"]["name"]}
     strategies = []
     for sid in STRATS:
         p, total = ports[sid], vals[sid]
@@ -466,7 +459,7 @@ def main() -> None:
     max_research = load_json(ROOT / "research/max_return.json", None)
     eq_max = eq[["max", "index"]][eq["max"].notna()]
     write_json(site_json.with_name("dashboard_max.json"), {
-        **base, "book": "max", "strategy": ms, "signal": max_signal,
+        **base, "book": "max", "strategy": ms, "ranking": max_pick,
         "rules": {k: v for k, v in mx.items() if not k.startswith("_")}, "why": mx.get("_note"),
         "equity": [{"date": d, "max": r["max"], "sp500": None if pd.isna(r["index"]) else r["index"]} for d, r in eq_max.iterrows()],
         "trades": mt.tail(200).iloc[::-1].to_dict(orient="records") if not mt.empty else [],

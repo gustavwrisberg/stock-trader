@@ -28,40 +28,15 @@
   },
   "fundamentals_max_per_run": 120,
   "max_return": {
-    "_note": "The Max return page: one portfolio that tries to make as much as possible, whatever the risk. Chosen in research/max_return.md: of the rules tested back to 1986 with Saxo costs and ASK tax, this one had the highest return over the whole period (15.7% a year) and since 2011 (21.0%), but lost about 90% at its worst (2000-2002).",
+    "_note": "The Max return page: one portfolio that tries to make as much as possible, whatever the risk, using only what an aktiesparekonto may hold. Ordinary listed shares are always allowed, so it holds one share line at a time: the stock with the strongest 12-1 month momentum (in kroner) on the whole list, if it is above its own 200-day average, checked on the first trading day of each month. In research/max_return.md this rule made 21.5% a year from 2012 to 2026 on the 2011 S&P 100 list after costs and ASK tax, the most of any rule without leverage, but fell 62% at its worst, and the 6-1 month version made only 4.4%: one stock is mostly luck. The leveraged Nasdaq-100 rules made more but are left out because a leveraged fund's place on SKAT's ABIS list could not be confirmed.",
     "label": "Max return",
-    "signal_index": "^NDX",
-    "sma_days": 200,
-    "check": "monthly",
-    "above": {
-      "ticker": "L8I7.DE",
-      "name": "Amundi Nasdaq-100 Daily (2x) Leveraged UCITS ETF Acc",
-      "leverage": 2,
-      "currency": "EUR",
-      "ter_pct": 0.6
-    },
-    "below": [
-      {
-        "ticker": "LYMS.DE",
-        "name": "Amundi Nasdaq-100 II UCITS ETF Acc",
-        "leverage": 1,
-        "currency": "EUR",
-        "ter_pct": 0.22
-      },
-      {
-        "ticker": "SXRV.DE",
-        "name": "iShares Nasdaq 100 UCITS ETF (Acc)",
-        "leverage": 1,
-        "currency": "EUR",
-        "ter_pct": 0.3
-      },
-      {
-        "ticker": "EQQQ.DE",
-        "name": "Invesco EQQQ Nasdaq-100 UCITS ETF",
-        "leverage": 1,
-        "currency": "EUR",
-        "ter_pct": 0.3
-      }
-    ]
+    "holdings": 1,
+    "keep_while_rank_within": 1,
+    "rebalance": "monthly",
+    "trend_filter": true,
+    "exclude": {
+      "C38U.SI": "a REIT trust, not a share",
+      "0823.HK": "a REIT trust, not a share"
+    }
   }
 }
