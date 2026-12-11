@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "skill": {
-  "cash": 108.45760320532872,
+  "cash": 114.18937602586462,
   "positions": {
    "TSM": {
     "shares": 1,
@@ -30,23 +30,23 @@
   },
   "pending": [],
   "started": "2026-11-23",
-  "last_run": "2026-12-09",
+  "last_run": "2026-12-10",
   "last_period": "2026-Q4",
   "year": 2026,
   "year_start_value": 10000.0,
   "loss_carry": 0.0,
   "costs": {
    "commission": 27.476360330581663,
-   "fx_fee": 24.598668420109945,
+   "fx_fee": 24.613033765524822,
    "slippage": 4.917275046498515,
-   "withholding": 0.0,
+   "withholding": 1.5274544491767883,
    "tax": 0.0
   },
-  "dividends_net": 0.0,
+  "dividends_net": 5.731772820535898,
   "deposits": 10000.0
  },
  "momentum": {
-  "cash": 426.51819188496484,
+  "cash": 432.24996470550076,
   "positions": {
    "XOM": {
     "shares": 2,
@@ -75,19 +75,19 @@
   },
   "pending": [],
   "started": "2026-11-23",
-  "last_run": "2026-12-09",
+  "last_run": "2026-12-10",
   "last_period": "2026-Q4",
   "year": 2026,
   "year_start_value": 10000.0,
   "loss_carry": 0.0,
   "costs": {
    "commission": 27.476360330581663,
-   "fx_fee": 23.805499869786665,
+   "fx_fee": 23.819865215201542,
    "slippage": 4.758720613650074,
-   "withholding": 0.0,
+   "withholding": 1.5274544491767883,
    "tax": 0.0
   },
-  "dividends_net": 0.0,
+  "dividends_net": 5.731772820535898,
   "deposits": 10000.0
  },
  "index": {
@@ -102,7 +102,7 @@
   },
   "pending": [],
   "started": "2026-11-23",
-  "last_run": "2026-12-09",
+  "last_run": "2026-12-10",
   "last_period": null,
   "year": 2026,
   "year_start_value": 10000.0,
@@ -118,48 +118,44 @@
   "deposits": 10000.0
  },
  "w_skill": {
-  "cash": 10000.0,
-  "positions": {},
-  "pending": [
-   {
-    "ticker": "8766.T",
-    "side": 1,
-    "placed": "2026-12-09",
-    "budget_dkk": 2500.0,
-    "reason": "New entry: rank #1, skill score 9.3 (Exceptional), +67% 12-1m momentum"
+  "cash": 4.096663201168667,
+  "positions": {
+   "8766.T": {
+    "shares": 99,
+    "cost_dkk": 2557.0557125087616,
+    "entry_price": 599.5996377868652,
+    "entry_date": "2026-12-10"
    },
-   {
-    "ticker": "8750.T",
-    "side": 1,
-    "placed": "2026-12-09",
-    "budget_dkk": 2500.0,
-    "reason": "New entry: rank #2, skill score 10.0 (Exceptional), +53% 12-1m momentum"
+   "8750.T": {
+    "shares": 33,
+    "cost_dkk": 2567.019428866106,
+    "entry_price": 1805.9025,
+    "entry_date": "2026-12-10"
    },
-   {
-    "ticker": "8725.T",
-    "side": 1,
-    "placed": "2026-12-09",
-    "budget_dkk": 2500.0,
-    "reason": "New entry: rank #3, skill score 10.0 (Exceptional), +52% 12-1m momentum"
+   "8725.T": {
+    "shares": 10,
+    "cost_dkk": 2343.124012542245,
+    "entry_price": 5432.715,
+    "entry_date": "2026-12-10"
    },
-   {
-    "ticker": "8630.T",
-    "side": 1,
-    "placed": "2026-12-09",
-    "budget_dkk": 2500.0,
-    "reason": "New entry: rank #4, skill score 10.0 (Exceptional), +47% 12-1m momentum"
+   "8630.T": {
+    "shares": 8,
+    "cost_dkk": 2528.7041828817187,
+    "entry_price": 7336.666499999999,
+    "entry_date": "2026-12-10"
    }
-  ],
+  },
+  "pending": [],
   "started": "2026-12-09",
-  "last_run": "2026-12-09",
+  "last_run": "2026-12-10",
   "last_period": "2026-Q4",
   "year": 2026,
   "year_start_value": 10000.0,
   "loss_carry": 0.0,
   "costs": {
-   "commission": 0.0,
-   "fx_fee": 0.0,
-   "slippage": 0.0,
+   "commission": 136.01277846097946,
+   "fx_fee": 24.588255756453496,
+   "slippage": 4.915193554512918,
    "withholding": 0.0,
    "tax": 0.0
   },
@@ -167,48 +163,44 @@
   "deposits": 10000.0
  },
  "w_momentum": {
-  "cash": 10000.0,
-  "positions": {},
-  "pending": [
-   {
-    "ticker": "SEPL.L",
-    "side": 1,
-    "placed": "2026-12-09",
-    "budget_dkk": 2500.0,
-    "reason": "New entry: rank #1, +261% 12-1m momentum"
+  "cash": 58.06189300222695,
+  "positions": {
+   "SEPL.L": {
+    "shares": 34,
+    "cost_dkk": 2509.2260763201643,
+    "entry_price": 813.4064999999999,
+    "entry_date": "2026-12-10"
    },
-   {
-    "ticker": "SOL.JO",
-    "side": 1,
-    "placed": "2026-12-09",
-    "budget_dkk": 2500.0,
-    "reason": "New entry: rank #2, +134% 12-1m momentum"
+   "SOL.JO": {
+    "shares": 30,
+    "cost_dkk": 2533.04316333149,
+    "entry_price": 21010.5,
+    "entry_date": "2026-12-10"
    },
-   {
-    "ticker": "ASX",
-    "side": 1,
-    "placed": "2026-12-09",
-    "budget_dkk": 2500.0,
-    "reason": "New entry: rank #3, +127% 12-1m momentum"
+   "ASX": {
+    "shares": 12,
+    "cost_dkk": 2652.2266566516773,
+    "entry_price": 32.04601377868652,
+    "entry_date": "2026-12-10"
    },
-   {
-    "ticker": "6098.T",
-    "side": 1,
-    "placed": "2026-12-09",
-    "budget_dkk": 2500.0,
-    "reason": "New entry: rank #4, +125% 12-1m momentum"
+   "6098.T": {
+    "shares": 3,
+    "cost_dkk": 2247.4422106944407,
+    "entry_price": 17358.675,
+    "entry_date": "2026-12-10"
    }
-  ],
+  },
+  "pending": [],
   "started": "2026-12-09",
-  "last_run": "2026-12-09",
+  "last_run": "2026-12-10",
   "last_period": "2026-Q4",
   "year": 2026,
   "year_start_value": 10000.0,
   "loss_carry": 0.0,
   "costs": {
-   "commission": 0.0,
-   "fx_fee": 0.0,
-   "slippage": 0.0,
+   "commission": 103.46836617186666,
+   "fx_fee": 24.534837258917474,
+   "slippage": 4.904515194185983,
    "withholding": 0.0,
    "tax": 0.0
   },
@@ -216,48 +208,44 @@
   "deposits": 10000.0
  },
  "w_index": {
-  "cash": 10000.0,
-  "positions": {},
-  "pending": [
-   {
-    "ticker": "VUAA.DE",
-    "side": 1,
-    "placed": "2026-12-09",
-    "budget_dkk": 6400.0,
-    "reason": "Start: 64% in US (Vanguard S&P 500 UCITS ETF (USD) Acc)"
+  "cash": 325.7073804009067,
+  "positions": {
+   "VUAA.DE": {
+    "shares": 6,
+    "cost_dkk": 5809.76363808601,
+    "entry_price": 128.73934055328368,
+    "entry_date": "2026-12-10"
    },
-   {
-    "ticker": "EUNK.DE",
-    "side": 1,
-    "placed": "2026-12-09",
-    "budget_dkk": 1500.0,
-    "reason": "Start: 15% in Europe (iShares Core MSCI Europe UCITS ETF EUR (Acc))"
+   "EUNK.DE": {
+    "shares": 2,
+    "cost_dkk": 1626.0210508801315,
+    "entry_price": 107.01347908401489,
+    "entry_date": "2026-12-10"
    },
-   {
-    "ticker": "EUNN.DE",
-    "side": 1,
-    "placed": "2026-12-09",
-    "budget_dkk": 700.0,
-    "reason": "Start: 7% in Japan (iShares Core MSCI Japan IMI UCITS ETF (Acc))"
+   "EUNN.DE": {
+    "shares": 1,
+    "cost_dkk": 556.6417318080895,
+    "entry_price": 71.29563213729858,
+    "entry_date": "2026-12-10"
    },
-   {
-    "ticker": "IS3N.DE",
-    "side": 1,
-    "placed": "2026-12-09",
-    "budget_dkk": 1400.0,
-    "reason": "Start: 14% in Emerging markets (iShares Core MSCI EM IMI UCITS ETF USD (Acc))"
+   "IS3N.DE": {
+    "shares": 5,
+    "cost_dkk": 1681.866198824862,
+    "entry_price": 44.296135259628294,
+    "entry_date": "2026-12-10"
    }
-  ],
+  },
+  "pending": [],
   "started": "2026-12-09",
-  "last_run": "2026-12-09",
+  "last_run": "2026-12-10",
   "last_period": "2026",
   "year": 2026,
   "year_start_value": 10000.0,
   "loss_carry": 0.0,
   "costs": {
-   "commission": 0.0,
-   "fx_fee": 0.0,
-   "slippage": 0.0,
+   "commission": 89.90704553604125,
+   "fx_fee": 23.90121090788791,
+   "slippage": 4.777853254949556,
    "withholding": 0.0,
    "tax": 0.0
   },
@@ -269,15 +257,15 @@
   "positions": {},
   "pending": [
    {
-    "ticker": "LYMS.DE",
+    "ticker": "SEPL.L",
     "side": 1,
-    "placed": "2026-12-09",
+    "placed": "2026-12-10",
     "budget_dkk": 10000.0,
-    "reason": "Start: Nasdaq-100 -4.7% vs its 200-day average: plain 1x fund"
+    "reason": "New entry: rank #1, +260% 12-1m momentum"
    }
   ],
   "started": "2026-12-09",
-  "last_run": "2026-12-09",
+  "last_run": "2026-12-10",
   "last_period": "2026-12",
   "year": 2026,
   "year_start_value": 10000.0,
