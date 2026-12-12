@@ -22,3 +22,4 @@ date,strategy,ticker,action,shares,price,currency,value,fee,commission,fx_fee,sl
 2026-12-10,World index funds,EUNK.DE,BUY,2.0,107.0135,EUR,1599.55,27.27,22.48,4.0,0.8,Start: 15% in Europe (iShares Core MSCI Europe UCITS ETF EUR (Acc))
 2026-12-10,World index funds,EUNN.DE,BUY,1.0,71.2956,EUR,532.83,24.08,22.48,1.33,0.27,Start: 7% in Japan (iShares Core MSCI Japan IMI UCITS ETF (Acc))
 2026-12-10,World index funds,IS3N.DE,BUY,5.0,44.2961,EUR,1655.25,27.44,22.48,4.14,0.83,Start: 14% in Emerging markets (iShares Core MSCI EM IMI UCITS ETF USD (Acc))
+2026-12-11,Max return,SEPL.L,BUY,138.0,803.4015,GBp,9938.44,56.77,26.96,24.85,4.97,"New entry: rank #1, +260% 12-1m momentum"
