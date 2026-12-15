@@ -97,13 +97,6 @@ def dkk_rates(close) -> Dict[str, "object"]:
     return out
 
 
-def saxo_lookup(ticker: str) -> Tuple[str, List[str]]:
-    """(symbol as Saxo writes it, allowed exchange codes). 'BRK-B' -> 'BRK.B' on a US exchange; 'MC.PA' -> 'MC' on xpar."""
-    base, suf = _split(ticker)
-    if suf:
-        return base.replace("-", ".").upper(), SUFFIX[suf][2]
-    return ticker.replace("-", ".").upper(), US_EXCHANGES
-
 
 EUROPE = {"GB", "DE", "FR", "NL", "IT", "ES", "BE", "FI", "IE", "CH", "DK", "SE", "NO", "PT", "AT", "LU"}
 ASIA = {"JP", "CN", "HK", "TW", "KR", "IN", "SG", "ID", "TH", "MY", "PH"}
