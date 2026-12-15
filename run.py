@@ -178,12 +178,23 @@ def main() -> None:
     us = [t for t in tickers if ccy[t] == "USD"]
     cov = close_all[us].notna().sum(axis=1)
     print("US-listed stocks with a close, last 4 days: " + ", ".join(f"{d.date()} {int(n)}/{len(us)}" for d, n in cov.tail(4).items()))
-    as_of_ts = cov[cov >= 0.8 * len(us)].index[-1]
+    full = cov[cov >= 0.8 * len(us)]
+    # a run before the US close sees today's half-finished prices: use the last finished day instead
+    from zoneinfo import ZoneInfo
+    ny_now = dt.datetime.now(ZoneInfo("America/New_York"))
+    closed = ny_now.replace(hour=16, minute=15, second=0, microsecond=0)
+    if not args.demo and len(full) > 1 and full.index[-1].date() >= ny_now.date() and ny_now < closed:
+        print(f"US market still open ({ny_now:%H:%M} New York): using {full.index[-2].date()}, not today's partial prices")
+        full = full.iloc[:-1]
+    as_of_ts = full.index[-1]
     as_of = as_of_ts.strftime("%Y-%m-%d")
     if args.skip_if_done:
         done = load_json(state_dir / "portfolios.json", {})
-        if all(done.get(sid, {}).get("last_run") == as_of for sid in STRATS):
-            print(f"Already ran for {as_of}; nothing to do.")
+        last = load_json(ROOT / "docs/data/dashboard.json", {}).get("generated_at", "")
+        close_utc = dt.datetime.combine(as_of_ts.date(), dt.time(16, 15), ZoneInfo("America/New_York")).astimezone(dt.timezone.utc)
+        after_close = bool(last) and dt.datetime.fromisoformat(last.rstrip("Z")).replace(tzinfo=dt.timezone.utc) >= close_utc
+        if after_close and all(done.get(sid, {}).get("last_run") == as_of for sid in STRATS):
+            print(f"Already ran for {as_of} after the close; nothing to do.")
             return
     trim = {k: v[v.index <= as_of_ts] for k, v in mkt.items()}
     fx = {}
