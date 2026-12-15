@@ -139,6 +139,8 @@ def main() -> None:
     ap.add_argument("--demo", action="store_true", help="offline synthetic data; writes to demo/")
     ap.add_argument("--refresh-fundamentals", action="store_true")
     ap.add_argument("--no-email", action="store_true")
+    ap.add_argument("--skip-if-done", action="store_true",
+                    help="exit without changes if every portfolio already ran for the latest trading day (backup schedules)")
     ap.add_argument("--demo-offset", type=int, default=0, help=argparse.SUPPRESS)
     args = ap.parse_args()
 
@@ -178,6 +180,11 @@ def main() -> None:
     print("US-listed stocks with a close, last 4 days: " + ", ".join(f"{d.date()} {int(n)}/{len(us)}" for d, n in cov.tail(4).items()))
     as_of_ts = cov[cov >= 0.8 * len(us)].index[-1]
     as_of = as_of_ts.strftime("%Y-%m-%d")
+    if args.skip_if_done:
+        done = load_json(state_dir / "portfolios.json", {})
+        if all(done.get(sid, {}).get("last_run") == as_of for sid in STRATS):
+            print(f"Already ran for {as_of}; nothing to do.")
+            return
     trim = {k: v[v.index <= as_of_ts] for k, v in mkt.items()}
     fx = {}
     for cur, ser in markets.dkk_rates(trim["Close"]).items():

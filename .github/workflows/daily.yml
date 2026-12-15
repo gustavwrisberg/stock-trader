@@ -4,6 +4,10 @@ on:
   schedule:
     # Weekdays at 21:40 UTC: after the US close in both summer (20:00 UTC) and winter (21:00 UTC).
     - cron: "40 21 * * 1-5"
+    # Backups: GitHub delays or drops scheduled runs when it is busy (the Monday 14 Dec 2026 run never came).
+    # They only do something if the main run hasn't happened for the latest trading day.
+    - cron: "15 1 * * 2-6"
+    - cron: "15 5 * * 2-6"
   workflow_dispatch:
     inputs:
       refresh_fundamentals:
@@ -40,7 +44,7 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Run the paper trader
-        run: python run.py ${{ inputs.refresh_fundamentals && '--refresh-fundamentals' || '' }}
+        run: python run.py ${{ inputs.refresh_fundamentals && '--refresh-fundamentals' || '' }} ${{ github.event_name == 'schedule' && '--skip-if-done' || '' }}
 
       - name: Commit results
         run: |
