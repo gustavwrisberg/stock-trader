@@ -72,7 +72,8 @@ def simulate(close, opn, fx, tickers, cm: CostModel, n=5, freq="M", band=None, l
     vals, costs_paid, traded = [], 0.0, 0.0
     pending = None
     year_start_val, loss_carry = capital, 0.0
-    period = (lambda d: (d.year, d.month)) if freq == "M" else (lambda d: (d.year, (d.month - 1) // 3))
+    period = {"W": lambda d: tuple(d.isocalendar()[:2]), "M": lambda d: (d.year, d.month),
+              "Y": lambda d: d.year}.get(freq, lambda d: (d.year, (d.month - 1) // 3))
     last_period = None
     mom = close[tickers].shift(skip) / close[tickers].shift(lookback) - 1
     sma = close[tickers].rolling(200).mean()
