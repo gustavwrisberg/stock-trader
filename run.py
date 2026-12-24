@@ -31,18 +31,26 @@ ROOT = Path(__file__).resolve().parent
 SCHEMA = 2
 # Two books of three portfolios each. "America" ranks only American stocks (region Americas) and holds the
 # S&P 500 fund; "Worldwide" ranks every stock on the list and spreads its index money over regional funds.
-STRATS = ("skill", "momentum", "index", "w_skill", "w_momentum", "w_index", "max", "weekly")
+STRATS = ("skill", "momentum", "index", "w_skill", "w_momentum", "w_index", "max", "wk_skill", "weekly")
 # one-portfolio pages: portfolio id -> its section in config/strategy.json
-SINGLES = {"max": "max_return", "weekly": "weekly"}
+SINGLES = {"max": "max_return"}
 LABELS = {"skill": "Skill-scored", "momentum": "Momentum only", "index": "S&P 500 index fund",
           "w_skill": "Skill-scored worldwide", "w_momentum": "Momentum worldwide", "w_index": "World index funds",
-          "max": "Max return", "weekly": "Weekly momentum"}
-BOOKS = {"america": ("skill", "momentum", "index"), "world": ("w_skill", "w_momentum", "w_index")}
+          "max": "Max return", "wk_skill": "Skill-scored weekly", "weekly": "Momentum weekly"}
+BOOKS = {"america": ("skill", "momentum", "index"), "world": ("w_skill", "w_momentum", "w_index"),
+         # the Weekly page shows the Worldwide page's index portfolio as its yardstick
+         "weekly": ("wk_skill", "weekly", "w_index")}
+# a book's settings that differ from the main ones (section of config/strategy.json)
+BOOK_CFG = {"weekly": "weekly"}
+# bump a portfolio's rule tag when its rules change: unfilled orders from the old rules are then dropped
+RULE_TAG = {"wk_skill": "weekly-world-v1", "weekly": "weekly-world-v1"}
 
 
 def kind(sid: str) -> str:
     """skill, momentum or index, whichever book the portfolio is in."""
-    return sid[2:] if sid.startswith("w_") else sid
+    if sid == "weekly":
+        return "momentum"
+    return sid.split("_", 1)[1] if sid.startswith(("w_", "wk_")) else sid
 
 
 def load_json(path: Path, default):
@@ -175,6 +183,9 @@ def research_table(sid: str):
 
 
 def period_key(day: pd.Timestamp, rebalance: str) -> str:
+    if rebalance == "weekly":
+        iso = day.isocalendar()
+        return f"{iso[0]}-W{iso[1]:02d}"
     return f"{day.year}-Q{(day.month - 1) // 3 + 1}" if rebalance == "quarterly" else f"{day.year}-{day.month:02d}"
 
 
@@ -313,12 +324,22 @@ def main() -> None:
     # each book ranks its own pool, so a rank and percentile mean "among the stocks this book can buy"
     region_of = {t: markets.region(t, universe["tickers"][t]) for t in tickers}
     book_rows = {"america": {t: dict(r) for t, r in rows.items() if region_of[t] == "Americas"},
-                 "world": {t: dict(r) for t, r in rows.items()}}
-    order = {}
+                 "world": {t: dict(r) for t, r in rows.items()},
+                 "weekly": {t: dict(r) for t, r in rows.items()}}
+    book_cfg = {}
+    for book in BOOKS:
+        bc = copy.deepcopy(cfg)
+        bc.update({k: v for k, v in cfg.get(BOOK_CFG.get(book, ""), {}).items() if not k.startswith("_")})
+        book_cfg[book] = bc
+    order, rows_of, cfg_of = {}, {}, {}
     for book, sids in BOOKS.items():
-        o = rank_universe(book_rows[book], cfg)
-        order.update({sid: o[kind(sid)] for sid in sids if kind(sid) in o})
-    rows_of = {sid: book_rows[b] for b, sids in BOOKS.items() for sid in sids}
+        o = rank_universe(book_rows[book], book_cfg[book])
+        for sid in sids:
+            if sid in rows_of:  # a portfolio shown on two pages belongs to the first
+                continue
+            rows_of[sid], cfg_of[sid] = book_rows[book], book_cfg[book]
+            if kind(sid) in o:
+                order[sid] = o[kind(sid)]
 
     # ── 3. Portfolios ─────────────────────────────────────────────────────────
     ports_path = state_dir / "portfolios.json"
@@ -380,6 +401,10 @@ def main() -> None:
             events.append({"strategy": label, **e})
         if sid in SINGLES:  # orders for something that isn't a stock on the list (an earlier rule's fund) are not filled
             p["pending"] = [o for o in p["pending"] if o["ticker"] in universe["tickers"]]
+        if sid in RULE_TAG and p.get("rule") != RULE_TAG[sid]:  # rules changed: start over from the new ranking
+            if p["pending"]:
+                print(f"  {label}: rules changed, dropping unfilled orders {[o['ticker'] for o in p['pending']]}")
+            p["pending"], p["last_period"], p["rule"] = [], None, RULE_TAG[sid]
         events += pf.fill_pending(p, mk, label)
         if as_of_ts.year > p["year"]:
             prev = eq[eq.index < f"{as_of_ts.year}-01-01"][sid].dropna() if sid in eq else pd.Series(dtype=float)
@@ -403,11 +428,12 @@ def main() -> None:
                 p["pending"] = [{"ticker": index_ticker, "side": 1, "placed": as_of, "budget_dkk": p["cash"],
                                  "reason": "Buy and hold: the index fund a Danish investor can actually buy"}]
         else:
-            pk = period_key(as_of_ts, cfg.get("rebalance", "monthly"))
+            bc = cfg_of[sid]
+            pk = period_key(as_of_ts, bc.get("rebalance", "monthly"))
             new_period = p["last_period"] != pk
             pending_t = {o["ticker"] for o in p["pending"]}
             orders = []
-            for o in decide_orders(p, order[sid], rows_of[sid], cfg, kind(sid), total, est_cost, as_of, new_period):
+            for o in decide_orders(p, order[sid], rows_of[sid], bc, kind(sid), total, est_cost, as_of, new_period):
                 if o["ticker"] in pending_t and o["side"] < 0:  # a full exit replaces a partial tax-cover sale
                     p["pending"] = [x for x in p["pending"] if x["ticker"] != o["ticker"]]
                 elif o["ticker"] in pending_t:
@@ -476,7 +502,7 @@ def main() -> None:
             "dividends_net": round(p["dividends_net"], 2), "tax_accrued": round(accrued, 2),
             "after_tax_value": round(total - accrued, 2),
             "next_rebalance": cfg[SINGLES[sid]].get("rebalance", "monthly") if sid in SINGLES else ("yearly" if sid == "w_index" else None) if kind(sid) == "index"
-            else cfg.get("rebalance", "monthly"),
+            else cfg_of.get(sid, cfg).get("rebalance", "monthly"),
         })
 
     def clean(r, sids):
@@ -511,14 +537,15 @@ def main() -> None:
         book_alerts = [a for a in alerts if any(a.startswith(t + " ") for s in sids for t in ports[s]["positions"])]
         eq_book = eq[list(sids)].dropna(how="all")
         dashboard = {**base, "book": book, "strategies": strats,
+                     "config": {k: v for k, v in book_cfg[book].items() if not k.startswith("_")},
                      "equity": [{"date": d, **{kind(k): (None if pd.isna(v) else v) for k, v in r.items()}}
                                 for d, r in eq_book.iterrows()],
                      "trades": recent, "alerts": book_alerts,
                      "universe": sorted((clean(r, sids) for r in book_rows[book].values()),
                                         key=lambda r: (r.get("skill_rank") or 999, -(r.get("composite") or -1)))}
-        if book == "world":
+        if book in ("world", "weekly"):
             dashboard["world_index"] = {k: v for k, v in broker["world_index"].items() if not k.startswith("_")}
-        out_path = site_json if book == "america" else site_json_world
+        out_path = {"america": site_json, "world": site_json_world}.get(book, site_json.with_name(f"dashboard_{book}.json"))
         write_json(out_path, dashboard)
         print(f"Wrote {out_path.relative_to(ROOT)}: {len(recent)} trades, {len(book_alerts)} alerts")
     # one-portfolio pages: their own small dashboards

@@ -41,12 +41,9 @@
     "pool": "all"
   },
   "weekly": {
-    "_note": "The Weekly page: trades more often than the others. It checks every week, holds the 2 American stocks with the strongest 12-1 month momentum and keeps a stock while it ranks in the top 4. In research/trade_frequency.md this was the best weekly rule: 16.6% a year from 2012 to 2026 on the 2011 S&P 100 list after costs and ASK tax (the live quarterly rule made 15.9% there). Weekly trading in general did worse: on average 1.8% a year against 11.5% for monthly and 12.3% for quarterly, because fees and the spread ate 7-10% a year. This one holds up because its keep band stops most of the weekly trades.",
-    "label": "Weekly momentum",
-    "pool": "Americas",
+    "_note": "The Weekly page: a third book that trades more often. Two portfolios, both on every stock on the list (all regions): skill score + momentum, and momentum alone. Each checks every week, holds 2 stocks and keeps a stock while it ranks in the top 4. The momentum rule was the best weekly rule in research/trade_frequency.md (16.6% a year 2012-2026 on the 2011 S&P 100 list after costs and ASK tax); weekly trading in general did much worse (1.8% a year on average against 12.3% quarterly). The skill version and the worldwide list have not been backtested weekly. The index shown is the Worldwide page's world index portfolio.",
     "holdings": 2,
     "keep_while_rank_within": 4,
-    "rebalance": "weekly",
-    "trend_filter": false
+    "rebalance": "weekly"
   }
 }

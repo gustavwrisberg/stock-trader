@@ -3,7 +3,7 @@
 (() => {
   "use strict";
   const BOOK = document.body.dataset.book || "america";
-  const WORLD = BOOK === "world";
+  const WORLD = BOOK === "world" || BOOK === "weekly";  // every stock on the list, world index funds as yardstick
 
   const SERIES = [
     { id: "skill", label: "Skill-scored", short: "Skill", cssVar: "--skill" },
@@ -76,7 +76,7 @@
   let D = null;
 
   // ── boot ──────────────────────────────────────────────────────────────────
-  fetch((WORLD ? "data/dashboard_world.json" : "data/dashboard.json") + "?v=" + Date.now())
+  fetch((document.body.dataset.file || (WORLD ? "data/dashboard_world.json" : "data/dashboard.json")) + "?v=" + Date.now())
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => { D = d; CCY = d.currency || "USD"; render(); })
     .catch((err) => { console.error("render failed", err && err.stack);
@@ -347,7 +347,7 @@
     }
     if (!ul.children.length) {
       ul.append(el("li", {}, el("span", { class: "what", text: "No trades today." }),
-        el("span", { class: "why", text: `Trading happens once a ${D.config.rebalance === "quarterly" ? "quarter" : "month"}; between rebalances the bot only sells on a red-flag veto.` })));
+        el("span", { class: "why", text: `Trading happens once a ${({ quarterly: "quarter", weekly: "week" })[D.config.rebalance] || "month"}; between rebalances the bot only sells on a red-flag veto.` })));
     }
     const mv = D.universe.filter((r) => r.day_pct != null).sort((a, b) => b.day_pct - a.day_pct);
     if (mv.length > 2) {
@@ -504,7 +504,7 @@
 
   function renderRules() {
     const c = D.config, br = D.broker || {};
-    $("#rules").textContent = (WORLD ? `The two stock portfolios may buy any of the ${D.universe.length} stocks on the list, from every region. The index portfolio buys regional funds at fixed weights and moves them back to those weights each January if one has drifted more than ${D.world_index ? D.world_index.drift_pct : 5} percentage points. ` : `The two stock portfolios only buy American stocks (${D.universe.length} on the list). `) + `Each active portfolio holds ${c.holdings} stocks, bought in whole shares. It trades once a ${c.rebalance === "quarterly" ? "quarter" : "month"}: a holding stays while it ranks in the top ${c.keep_while_rank_within}, and only the gaps are filled, so there are no small top-up trades that would each pay a minimum fee. The one exception is a red-flag veto, which sells at the next open on any day.`;
+    $("#rules").textContent = (WORLD ? `The two stock portfolios may buy any of the ${D.universe.length} stocks on the list, from every region. ${BOOK === "weekly" ? "The index portfolio shown is the Worldwide page's, for comparison; it" : "The index portfolio"} buys regional funds at fixed weights and moves them back to those weights each January if one has drifted more than ${D.world_index ? D.world_index.drift_pct : 5} percentage points. ` : `The two stock portfolios only buy American stocks (${D.universe.length} on the list). `) + `Each active portfolio holds ${c.holdings} stocks, bought in whole shares. It trades once a ${({ quarterly: "quarter", weekly: "week" })[c.rebalance] || "month"}: a holding stays while it ranks in the top ${c.keep_while_rank_within}, and only the gaps are filled, so there are no small top-up trades that would each pay a minimum fee. The one exception is a red-flag veto, which sells at the next open on any day.`;
     const costs = [
       ["Broker and account", `${br.broker || "Saxo"}, ${br.account || "aktiesparekonto"}`],
       ["Commission, shares", `${br.stock_commission_pct}% (at least $${br.stock_commission_min_usd} in the US` + (br.stock_commission_min ? `, €${br.stock_commission_min.EUR} in Europe, £${br.stock_commission_min.GBP} in London, CHF ${br.stock_commission_min.CHF} in Switzerland)` : ")")],
