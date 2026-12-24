@@ -7016,7 +7016,7 @@
   }
  },
  "ABBN.SW": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "infra-capitalgoods",
   "metrics": {
    "roe_pct": {
@@ -7025,7 +7025,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": -2.51,
+    "value": -4.14,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -7086,23 +7086,29 @@
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 25.83,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
    }
   },
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 67.54,
-   "pe0": 30.699999,
-   "pb0": 8.930445,
-   "ev_ebitda0": 16.953,
-   "mcap_to_ev": 0.9745263706024928,
+   "price0": 70.1,
+   "pe0": 31.863634,
+   "pb0": 9.268939,
+   "ev_ebitda0": 17.586,
+   "mcap_to_ev": 0.9747872878685744,
    "fcf_to_ni": 0.9438107308829742,
    "period": "FY2025",
    "sector": "infra-capitalgoods"
   }
  },
  "CFR.SW": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "fmcg-consumer",
   "metrics": {
    "roe_pct": {
@@ -7111,7 +7117,7 @@
     "period": "FY2026"
    },
    "dilution_5y_pct": {
-    "value": 3.09,
+    "value": 2.24,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026",
     "note": "3-year share-count change (5y proxy)"
@@ -7172,23 +7178,29 @@
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026",
     "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 121.6,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
    }
   },
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 163.2,
-   "pe0": 24.764793,
-   "pb0": 4.429836,
-   "ev_ebitda0": 15.619,
-   "mcap_to_ev": 0.9997051123867478,
+   "price0": 167.0,
+   "pe0": 25.341425,
+   "pb0": 4.5329814,
+   "ev_ebitda0": 15.538,
+   "mcap_to_ev": 1.0283401883059755,
    "fcf_to_ni": 1.0907003444316876,
    "period": "FY2026",
    "sector": "fmcg-consumer"
   }
  },
  "SIKA.SW": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "chemicals-cement",
   "metrics": {
    "roe_pct": {
@@ -7197,7 +7209,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": 4.4,
+    "value": 4.57,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -7209,12 +7221,12 @@
     "note": "EBIT / (total assets - current liabilities)"
    },
    "opm_pct": {
-    "value": 13.6,
+    "value": 13.55,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
    },
    "gross_margin_pct": {
-    "value": 54.94,
+    "value": 54.75,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
    },
@@ -7224,7 +7236,7 @@
     "period": "FY2025"
    },
    "fcf_margin_pct": {
-    "value": 11.9,
+    "value": 11.86,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
    },
@@ -7254,7 +7266,13 @@
     "period": "FY2025"
    },
    "revenue_cagr_5y_pct": {
-    "value": 2.21,
+    "value": 2.32,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": -3.75,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year CAGR (5y proxy)"
@@ -7263,18 +7281,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 192.55,
-   "pe0": 29.714506,
-   "pb0": 4.5334682,
-   "ev_ebitda0": 18.554,
-   "mcap_to_ev": 0.8476767861590376,
+   "price0": 194.8,
+   "pe0": 30.06173,
+   "pb0": 4.5864434,
+   "ev_ebitda0": 18.693,
+   "mcap_to_ev": 0.8512115957097302,
    "fcf_to_ni": 1.2763409961685823,
    "period": "FY2025",
    "sector": "chemicals-cement"
   }
  },
  "LONN.SW": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "pharma-healthcare",
   "metrics": {
    "roe_pct": {
@@ -7283,7 +7301,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": -5.97,
+    "value": -5.54,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -7349,18 +7367,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 704.0,
-   "pe0": 46.65341,
-   "pb0": 6.0495133,
-   "ev_ebitda0": 22.1,
-   "mcap_to_ev": 0.9309016033297719,
+   "price0": 715.0,
+   "pe0": 47.382374,
+   "pb0": 6.144037,
+   "ev_ebitda0": 22.427,
+   "mcap_to_ev": 0.9316627403051321,
    "fcf_to_ni": null,
    "period": "FY2025",
    "sector": "pharma-healthcare"
   }
  },
  "BABA": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "retail-ecommerce",
   "metrics": {
    "roe_pct": {
@@ -7369,7 +7387,7 @@
     "period": "FY2026"
    },
    "dilution_5y_pct": {
-    "value": -9.48,
+    "value": -8.9,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026",
     "note": "3-year share-count change (5y proxy)"
@@ -7381,12 +7399,12 @@
     "note": "EBIT / (total assets - current liabilities)"
    },
    "opm_pct": {
-    "value": 6.04,
+    "value": 5.83,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026"
    },
    "gross_margin_pct": {
-    "value": 41.28,
+    "value": 39.81,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026"
    },
@@ -7396,7 +7414,7 @@
     "period": "FY2026"
    },
    "fcf_margin_pct": {
-    "value": -5.14,
+    "value": -4.96,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026"
    },
@@ -7426,7 +7444,13 @@
     "period": "FY2026"
    },
    "revenue_cagr_5y_pct": {
-    "value": 5.86,
+    "value": 5.62,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 17.05,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026",
     "note": "3-year CAGR (5y proxy)"
@@ -7435,18 +7459,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 82.9,
-   "pe0": 12.31798,
-   "pb0": 1.1265315,
-   "ev_ebitda0": 0.794,
-   "mcap_to_ev": 2.0250220603684856,
+   "price0": 85.12,
+   "pe0": 12.647846,
+   "pb0": 1.1566992,
+   "ev_ebitda0": 0.836,
+   "mcap_to_ev": 1.9763241475770963,
    "fcf_to_ni": -0.4789620788638767,
    "period": "FY2026",
    "sector": "retail-ecommerce"
   }
  },
  "PDD": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "retail-ecommerce",
   "metrics": {
    "roe_pct": {
@@ -7455,7 +7479,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": 7.87,
+    "value": 2.92,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -7511,15 +7535,21 @@
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 44.4,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
    }
   },
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 87.45,
-   "pe0": 9.641676,
-   "pb0": 1.7284132,
-   "ev_ebitda0": -3.113,
+   "price0": 89.88,
+   "pe0": 9.909592,
+   "pb0": 1.7764411,
+   "ev_ebitda0": -3.08,
    "mcap_to_ev": null,
    "fcf_to_ni": 1.0812639786463432,
    "period": "FY2025",
@@ -7527,7 +7557,7 @@
   }
  },
  "JD": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "retail-ecommerce",
   "metrics": {
    "roe_pct": {
@@ -7536,7 +7566,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": -12.56,
+    "value": -6.38,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -7597,23 +7627,29 @@
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 26.19,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
    }
   },
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 26.55,
-   "pe0": 16.288343,
-   "pb0": 1.0801339,
-   "ev_ebitda0": 0.348,
-   "mcap_to_ev": 5.207037233715872,
+   "price0": 26.96,
+   "pe0": 16.143713,
+   "pb0": 1.0968139,
+   "ev_ebitda0": 0.376,
+   "mcap_to_ev": 4.88842455718924,
    "fcf_to_ni": 0.2448678111150731,
    "period": "FY2025",
    "sector": "retail-ecommerce"
   }
  },
  "BIDU": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "it-saas",
   "metrics": {
    "roe_pct": {
@@ -7622,7 +7658,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": -2.67,
+    "value": -2.31,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -7683,15 +7719,21 @@
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": -16.0,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
    }
   },
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 62.31,
-   "pe0": 19.65615,
-   "pb0": 0.51808035,
-   "ev_ebitda0": -1.061,
+   "price0": 62.84,
+   "pe0": 19.276073,
+   "pb0": 0.52248704,
+   "ev_ebitda0": -1.054,
    "mcap_to_ev": null,
    "fcf_to_ni": -3.523482736435771,
    "period": "FY2025",
@@ -7699,7 +7741,7 @@
   }
  },
  "NTES": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "it-saas",
   "metrics": {
    "roe_pct": {
@@ -7708,7 +7750,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": -0.98,
+    "value": -2.36,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -7764,23 +7806,29 @@
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 19.31,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
    }
   },
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 108.61,
-   "pe0": 14.960054,
-   "pb0": 13.375854,
-   "ev_ebitda0": 4.081,
-   "mcap_to_ev": 0.3830327066098528,
+   "price0": 110.7,
+   "pe0": 15.247933,
+   "pb0": 13.633246,
+   "ev_ebitda0": 4.232,
+   "mcap_to_ev": 0.37650346224477976,
    "fcf_to_ni": 1.4421689405742926,
    "period": "FY2025",
    "sector": "it-saas"
   }
  },
  "TCOM": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "aviation-hotels",
   "metrics": {
    "roe_pct": {
@@ -7789,7 +7837,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": 0.54,
+    "value": 6.28,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -7801,12 +7849,12 @@
     "note": "EBIT / (total assets - current liabilities)"
    },
    "opm_pct": {
-    "value": 30.5,
+    "value": 27.42,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
    },
    "gross_margin_pct": {
-    "value": 89.63,
+    "value": 80.58,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
    },
@@ -7816,7 +7864,7 @@
     "period": "FY2025"
    },
    "fcf_margin_pct": {
-    "value": 24.21,
+    "value": 21.76,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
    },
@@ -7846,7 +7894,13 @@
     "period": "FY2025"
    },
    "revenue_cagr_5y_pct": {
-    "value": 47.37,
+    "value": 46.04,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 181.37,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year CAGR (5y proxy)"
@@ -7855,10 +7909,10 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 42.91,
-   "pe0": 22.118555,
-   "pb0": 1.1181883,
-   "ev_ebitda0": -1.83,
+   "price0": 42.96,
+   "pe0": 22.030767,
+   "pb0": 1.1194911,
+   "ev_ebitda0": -1.828,
    "mcap_to_ev": null,
    "fcf_to_ni": 0.4079413708175647,
    "period": "FY2025",
@@ -7866,7 +7920,7 @@
   }
  },
  "YUMC": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "fmcg-consumer",
   "metrics": {
    "roe_pct": {
@@ -7875,7 +7929,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": -15.48,
+    "value": -12.71,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -7887,12 +7941,12 @@
     "note": "EBIT / (total assets - current liabilities)"
    },
    "opm_pct": {
-    "value": 11.39,
+    "value": 11.24,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
    },
    "gross_margin_pct": {
-    "value": 17.51,
+    "value": 17.28,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
    },
@@ -7902,7 +7956,7 @@
     "period": "FY2025"
    },
    "fcf_margin_pct": {
-    "value": 7.21,
+    "value": 7.12,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
    },
@@ -7927,7 +7981,13 @@
     "period": "FY2025"
    },
    "revenue_cagr_5y_pct": {
-    "value": 7.1,
+    "value": 7.23,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 34.14,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year CAGR (5y proxy)"
@@ -7936,18 +7996,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 52.43,
-   "pe0": 18.20486,
-   "pb0": 3.3154168,
-   "ev_ebitda0": 10.554,
-   "mcap_to_ev": 0.856227198336801,
+   "price0": 52.55,
+   "pe0": 18.246527,
+   "pb0": 3.323005,
+   "ev_ebitda0": 10.575,
+   "mcap_to_ev": 0.8554447917935231,
    "fcf_to_ni": 0.9041980624327234,
    "period": "FY2025",
    "sector": "fmcg-consumer"
   }
  },
  "SONY": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "generic",
   "metrics": {
    "roe_pct": {
@@ -7956,7 +8016,7 @@
     "period": "FY2026"
    },
    "dilution_5y_pct": {
-    "value": -4.29,
+    "value": -3.12,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026",
     "note": "3-year share-count change (5y proxy)"
@@ -8022,18 +8082,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 25.16,
-   "pe0": 19.060606,
-   "pb0": 2.7177153,
-   "ev_ebitda0": 0.295,
-   "mcap_to_ev": 0.21603116272844136,
+   "price0": 26.38,
+   "pe0": 19.686565,
+   "pb0": 2.8494964,
+   "ev_ebitda0": 0.298,
+   "mcap_to_ev": 0.2241497277377324,
    "fcf_to_ni": null,
    "period": "FY2026",
    "sector": "generic"
   }
  },
  "MUFG": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -8042,7 +8102,7 @@
     "period": "FY2026"
    },
    "dilution_5y_pct": {
-    "value": -6.11,
+    "value": -7.47,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026",
     "note": "3-year share-count change (5y proxy)"
@@ -8062,9 +8122,9 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 18.08,
-   "pe0": 11.664516,
-   "pb0": 1.4118364,
+   "price0": 18.98,
+   "pe0": 12.245161,
+   "pb0": 1.4821159,
    "ev_ebitda0": null,
    "mcap_to_ev": null,
    "fcf_to_ni": -9.77969322218876,
@@ -8073,7 +8133,7 @@
   }
  },
  "SMFG": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -8082,7 +8142,7 @@
     "period": "FY2026"
    },
    "dilution_5y_pct": {
-    "value": -5.38,
+    "value": -6.16,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026",
     "note": "3-year share-count change (5y proxy)"
@@ -8102,9 +8162,9 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 20.86,
-   "pe0": 12.642425,
-   "pb0": 1.316022,
+   "price0": 22.09,
+   "pe0": 13.387879,
+   "pb0": 1.3936206,
    "ev_ebitda0": null,
    "mcap_to_ev": null,
    "fcf_to_ni": -6.797752709616652,
@@ -8113,7 +8173,7 @@
   }
  },
  "MFG": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -8122,7 +8182,7 @@
     "period": "FY2026"
    },
    "dilution_5y_pct": {
-    "value": -3.78,
+    "value": -2.04,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026",
     "note": "3-year share-count change (5y proxy)"
@@ -8142,9 +8202,9 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 8.56,
-   "pe0": 11.263159,
-   "pb0": 1.4602821,
+   "price0": 9.34,
+   "pe0": 12.453334,
+   "pb0": 1.5933452,
    "ev_ebitda0": null,
    "mcap_to_ev": null,
    "fcf_to_ni": -4.130507627547588,
@@ -8153,7 +8213,7 @@
   }
  },
  "HMC": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "auto",
   "metrics": {
    "roe_pct": {
@@ -8162,7 +8222,7 @@
     "period": "FY2026"
    },
    "dilution_5y_pct": {
-    "value": -22.04,
+    "value": -21.45,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026",
     "note": "3-year share-count change (5y proxy)"
@@ -8223,18 +8283,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 33.98,
+   "price0": 36.04,
    "pe0": null,
-   "pb0": 0.57937,
-   "ev_ebitda0": 8.704,
-   "mcap_to_ev": 0.004884244718000883,
+   "pb0": 0.6144937,
+   "ev_ebitda0": 8.707,
+   "mcap_to_ev": 0.005178812850000424,
    "fcf_to_ni": null,
    "period": "FY2026",
    "sector": "auto"
   }
  },
  "INFY": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "people-businesses",
   "metrics": {
    "roe_pct": {
@@ -8243,7 +8303,7 @@
     "period": "FY2026"
    },
    "dilution_5y_pct": {
-    "value": -2.16,
+    "value": -1.61,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026",
     "note": "3-year share-count change (5y proxy)"
@@ -8304,23 +8364,29 @@
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026",
     "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 4.06,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
    }
   },
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 12.48,
-   "pe0": 15.407407,
-   "pb0": 9.784397,
-   "ev_ebitda0": 20.022,
-   "mcap_to_ev": 0.5154919213171821,
+   "price0": 11.97,
+   "pe0": 14.777778,
+   "pb0": 9.384555,
+   "ev_ebitda0": 19.178,
+   "mcap_to_ev": 0.5161717072782755,
    "fcf_to_ni": 1.1267733172351344,
    "period": "FY2026",
    "sector": "people-businesses"
   }
  },
  "HDB": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -8329,7 +8395,7 @@
     "period": "FY2026"
    },
    "dilution_5y_pct": {
-    "value": 37.94,
+    "value": 37.87,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026",
     "note": "3-year share-count change (5y proxy)"
@@ -8349,18 +8415,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 28.86,
-   "pe0": 18.619356,
-   "pb0": 11.489371,
+   "price0": 28.23,
+   "pe0": 18.212904,
+   "pb0": 11.238564,
    "ev_ebitda0": null,
-   "mcap_to_ev": 0.03468715510831321,
+   "mcap_to_ev": 0.034061580134579855,
    "fcf_to_ni": 1.5121825771921247,
    "period": "FY2026",
    "sector": "banks"
   }
  },
  "IBN": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -8369,7 +8435,7 @@
     "period": "FY2026"
    },
    "dilution_5y_pct": {
-    "value": 2.54,
+    "value": 1.86,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026",
     "note": "3-year share-count change (5y proxy)"
@@ -8389,18 +8455,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 37.0,
-   "pe0": 21.022728,
-   "pb0": 3.2062192,
+   "price0": 36.82,
+   "pe0": 20.920454,
+   "pb0": 3.191724,
    "ev_ebitda0": null,
-   "mcap_to_ev": 0.2496604225601001,
+   "mcap_to_ev": 0.24873349437161651,
    "fcf_to_ni": 1.1731805761007088,
    "period": "FY2026",
    "sector": "banks"
   }
  },
  "RDY": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "pharma-healthcare",
   "metrics": {
    "roe_pct": {
@@ -8409,7 +8475,7 @@
     "period": "FY2026"
    },
    "dilution_5y_pct": {
-    "value": 0.23,
+    "value": 0.17,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026",
     "note": "3-year share-count change (5y proxy)"
@@ -8470,23 +8536,29 @@
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2026",
     "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": -1.72,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2026",
+    "note": "3-year CAGR (5y proxy)"
    }
   },
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 15.17,
-   "pe0": 42.13889,
-   "pb0": 18.48138,
-   "ev_ebitda0": 1.504,
-   "mcap_to_ev": 0.16882863144030633,
+   "price0": 14.74,
+   "pe0": 40.944443,
+   "pb0": 17.957518,
+   "ev_ebitda0": 1.461,
+   "mcap_to_ev": 0.1688788768819609,
    "fcf_to_ni": 0.4277712952158693,
    "period": "FY2026",
    "sector": "pharma-healthcare"
   }
  },
  "SE": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "retail-ecommerce",
   "metrics": {
    "roe_pct": {
@@ -8495,7 +8567,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": 8.19,
+    "value": 14.35,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -8561,18 +8633,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 73.23,
-   "pe0": 26.341728,
-   "pb0": 3.4144635,
-   "ev_ebitda0": 14.448,
-   "mcap_to_ev": 1.0962596691355129,
+   "price0": 76.22,
+   "pe0": 26.282759,
+   "pb0": 3.5538769,
+   "ev_ebitda0": 15.103,
+   "mcap_to_ev": 1.0915375496501385,
    "fcf_to_ni": 2.851456991703572,
    "period": "FY2025",
    "sector": "retail-ecommerce"
   }
  },
  "CPNG": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "retail-ecommerce",
   "metrics": {
    "roe_pct": {
@@ -8581,7 +8653,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": 2.83,
+    "value": 5.1,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -8593,12 +8665,12 @@
     "note": "EBIT / (total assets - current liabilities)"
    },
    "opm_pct": {
-    "value": 1.8,
+    "value": 1.37,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
    },
    "gross_margin_pct": {
-    "value": 38.54,
+    "value": 29.37,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
    },
@@ -8608,7 +8680,7 @@
     "period": "FY2025"
    },
    "fcf_margin_pct": {
-    "value": 1.98,
+    "value": 1.51,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
    },
@@ -8638,7 +8710,7 @@
     "period": "FY2025"
    },
    "revenue_cagr_5y_pct": {
-    "value": 12.79,
+    "value": 18.83,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year CAGR (5y proxy)"
@@ -8647,18 +8719,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 17.39,
-   "pe0": 136.65318234961538,
-   "pb0": 10.950881,
-   "ev_ebitda0": -78.125,
-   "mcap_to_ev": 1.0125726123520373,
+   "price0": 18.14,
+   "pe0": 142.54679285923078,
+   "pb0": 11.423173,
+   "ev_ebitda0": -81.536,
+   "mcap_to_ev": 1.0120465344920695,
    "fcf_to_ni": 2.5096153846153846,
    "period": "FY2025",
    "sector": "retail-ecommerce"
   }
  },
  "KB": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -8667,7 +8739,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": -7.97,
+    "value": -7.51,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -8687,18 +8759,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 99.95,
-   "pe0": 9.086364,
-   "pb0": 3.2961388,
+   "price0": 107.14,
+   "pe0": 9.041349,
+   "pb0": 3.5332499,
    "ev_ebitda0": null,
-   "mcap_to_ev": 0.002131554628952892,
+   "mcap_to_ev": 0.002283484518645299,
    "fcf_to_ni": 0.6520260620488413,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "CHT": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "telecom-media",
   "metrics": {
    "roe_pct": {
@@ -8707,7 +8779,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": 0.0,
+    "value": 0.14,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -8719,12 +8791,12 @@
     "note": "EBIT / (total assets - current liabilities)"
    },
    "opm_pct": {
-    "value": 20.83,
+    "value": 20.61,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
    },
    "gross_margin_pct": {
-    "value": 36.64,
+    "value": 36.26,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
    },
@@ -8734,7 +8806,7 @@
     "period": "FY2025"
    },
    "fcf_margin_pct": {
-    "value": 21.23,
+    "value": 21.01,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
    },
@@ -8764,7 +8836,13 @@
     "period": "FY2025"
    },
    "revenue_cagr_5y_pct": {
-    "value": 2.89,
+    "value": 2.9,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 2.09,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year CAGR (5y proxy)"
@@ -8773,58 +8851,48 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 52.08,
-   "pe0": 30.27907,
-   "pb0": 13.843278,
-   "ev_ebitda0": 1.885,
-   "mcap_to_ev": 0.23933074649469907,
+   "price0": 52.1,
+   "pe0": 30.290697,
+   "pb0": 13.848594,
+   "ev_ebitda0": 1.886,
+   "mcap_to_ev": 0.23933464338546084,
    "fcf_to_ni": 1.2815915256426818,
    "period": "FY2025",
    "sector": "telecom-media"
   }
  },
  "RY": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "banks",
   "metrics": {
-   "roe_pct": {
-    "value": 14.93,
-    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
-    "period": "FY2025"
-   },
    "dilution_5y_pct": {
-    "value": 1.05,
+    "value": 0.07,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
-    "period": "FY2025",
+    "period": "FY2026",
     "note": "3-year share-count change (5y proxy)"
-   },
-   "roa_pct": {
-    "value": 0.88,
-    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
-    "period": "FY2025"
    },
    "book_value_cagr_5y_pct": {
     "value": 8.78,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
-    "period": "FY2025",
+    "period": "FY2026",
     "note": "3-year CAGR (5y proxy)"
    }
   },
   "flags": {},
-  "period": "FY2025",
+  "period": "FY2026",
   "val_inputs": {
-   "price0": 177.52,
-   "pe0": 15.517484,
-   "pb0": 2.5773613,
+   "price0": 182.52,
+   "pe0": 15.954546,
+   "pb0": 2.6499548,
    "ev_ebitda0": null,
    "mcap_to_ev": null,
-   "fcf_to_ni": 2.6664485604992954,
-   "period": "FY2025",
+   "fcf_to_ni": null,
+   "period": "FY2026",
    "sector": "banks"
   }
  },
  "SHOP": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "it-saas",
   "metrics": {
    "roe_pct": {
@@ -8833,7 +8901,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": 2.26,
+    "value": 3.06,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -8894,18 +8962,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 168.52,
-   "pe0": 100.91019,
-   "pb0": 17.00333,
-   "ev_ebitda0": 82.019,
-   "mcap_to_ev": 1.0213835332329397,
+   "price0": 178.48,
+   "pe0": 109.49693,
+   "pb0": 18.008272,
+   "ev_ebitda0": 86.97,
+   "mcap_to_ev": 1.0201661712074,
    "fcf_to_ni": 1.6303818034118602,
    "period": "FY2025",
    "sector": "it-saas"
   }
  },
  "CNQ": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "oil-gas",
   "metrics": {
    "roe_pct": {
@@ -8914,7 +8982,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": -5.61,
+    "value": -8.72,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -8975,23 +9043,29 @@
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 2.73,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
    }
   },
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 42.46,
-   "pe0": 8.700819,
-   "pb0": 2.5989683,
-   "ev_ebitda0": 4.546,
-   "mcap_to_ev": 0.8515841058841309,
+   "price0": 45.82,
+   "pe0": 9.389344,
+   "pb0": 2.8046334,
+   "ev_ebitda0": 4.852,
+   "mcap_to_ev": 0.8609542231325986,
    "fcf_to_ni": 0.7684842883548983,
    "period": "FY2025",
    "sector": "oil-gas"
   }
  },
  "CP": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "rail-freight",
   "metrics": {
    "roe_pct": {
@@ -9000,7 +9074,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": -3.54,
+    "value": -1.69,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -9061,23 +9135,29 @@
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year CAGR (5y proxy)"
+   },
+   "eps_cagr_5y_pct": {
+    "value": 6.16,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
    }
   },
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 87.9,
-   "pe0": 28.631924,
-   "pb0": 2.3480852,
-   "ev_ebitda0": 12.179,
-   "mcap_to_ev": 0.7437913020208846,
+   "price0": 92.74,
+   "pe0": 29.72436,
+   "pb0": 2.4773767,
+   "ev_ebitda0": 12.677,
+   "mcap_to_ev": 0.7538995366906797,
    "fcf_to_ni": 0.5237865249939628,
    "period": "FY2025",
    "sector": "rail-freight"
   }
  },
  "NU": {
-  "fetched_at": "2026-12-16T09:37:59",
+  "fetched_at": "2026-12-24T13:53:19",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -9086,7 +9166,7 @@
     "period": "FY2025"
    },
    "dilution_5y_pct": {
-    "value": 3.43,
+    "value": 4.93,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025",
     "note": "3-year share-count change (5y proxy)"
@@ -9106,11 +9186,11 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 12.54,
-   "pe0": 15.675,
-   "pb0": 4.230769,
+   "price0": 13.24,
+   "pe0": 16.55,
+   "pb0": 4.4669366,
    "ev_ebitda0": null,
-   "mcap_to_ev": 1.1814651767609416,
+   "mcap_to_ev": 1.1702377455319364,
    "fcf_to_ni": 1.1013642200542928,
    "period": "FY2025",
    "sector": "banks"
