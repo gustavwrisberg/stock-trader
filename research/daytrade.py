@@ -155,6 +155,7 @@ def run_rule(days, tickers, ccy, fx, rule, n, filt, market, costs=True, budget=C
         picks = [(t, e, x) for t, e, x in picks if e == e and x == x and e > 0]
         if value <= 0:
             picks = []
+        if picks:
             per = value / len(picks)
             new = 0.0
             for t, e, x in picks:
