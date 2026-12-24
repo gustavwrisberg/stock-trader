@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T15:13:59Z",
+ "generated_at": "2026-12-24T20:28:54Z",
  "as_of": "2026-12-24",
  "demo": false,
  "config": {
@@ -46,14 +46,14 @@
    "region": "US"
   },
   {
-   "ticker": "AVGO",
-   "name": "Broadcom",
+   "ticker": "BRK-B",
+   "name": "Berkshire Hathaway",
    "mom_pct": 0.0,
    "region": "US"
   },
   {
-   "ticker": "BRK-B",
-   "name": "Berkshire Hathaway",
+   "ticker": "META",
+   "name": "Meta Platforms",
    "mom_pct": 0.0,
    "region": "US"
   },
@@ -64,8 +64,8 @@
    "region": "US"
   },
   {
-   "ticker": "ONC",
-   "name": "BeOne Medicines",
+   "ticker": "SHOP",
+   "name": "Shopify",
    "mom_pct": 0.0,
    "region": "US"
   }
