@@ -45,5 +45,14 @@
     "holdings": 2,
     "keep_while_rank_within": 4,
     "rebalance": "weekly"
+  },
+  "daytrade": {
+    "_note": "The Day trader page: trades every weekday and never holds overnight. Half the money trades European stocks in the European day, half US-listed stocks in the US day. At the end of each session's first hour it buys the stock that has risen most since the open and sells it at the close. This was the rule with the biggest raw edge in research/daytrade.md that needs no look-ahead (29.7% a year over two years with no fees, against 11.3% for holding the markets). After fees no day-trading rule made money: with 10,000 kr the minimum commission alone (1 USD and 3 EUR per trade) costs about 30 kr a trading day, roughly 7,500 kr a year, so the backtest emptied the account. The page shows the same trades without fees too, so you can see the edge and what the fees take.",
+    "label": "Day trader",
+    "rule": "first-hour momentum",
+    "per_session": 1,
+    "filter": false,
+    "capital": 10000,
+    "account": "normal Saxo account, cash held in each currency (no currency charge per trade), 27% share tax"
   }
 }

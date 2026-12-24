@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper trader: day trader</title>
+<meta name="description" content="A daily paper-trading experiment: does the stock-analysis skill's fundamental scoring beat plain momentum and the S&P 500?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317211d'/%3E%3Cpath d='M6 22l6-7 5 4 9-11' stroke='%233987e5' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body data-book="daytrade" data-file="data/dashboard_daytrade.json">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="wordmark">Paper trader</span>
+    <nav class="tabs" aria-label="Pages">
+      <a href="./"><span class="nav-long">Live portfolios </span>America</a>
+      <a href="world.html"><span class="nav-long">Live portfolios </span>Worldwide</a>
+      <a href="max.html">Max return</a>
+      <a href="weekly.html">Weekly</a>
+      <a href="daytrade.html" aria-current="page">Day trader</a>
+      <a href="research.html">Backtests</a>
+    </nav>
+    <span class="stamp" id="stamp">Loading…</span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div id="banner" class="banner" hidden></div>
+
+  <section class="hero" aria-labelledby="verdict">
+    <h1 id="verdict" class="verdict">Waiting for the first trading day.</h1>
+    <p class="lede" id="lede">One portfolio, 10,000 kr, that trades every weekday and never holds a stock overnight. In the European morning it buys the European stock that rose most in the first hour, in the US afternoon the US stock that did, and it sells each one at that market&#39;s close. It is checked every 30 minutes.</p>
+  </section>
+
+  <section aria-label="Day trader against the index fund" class="race">
+    <table class="race-table" id="race">
+      <thead><tr>
+        <th scope="col">Portfolio</th><th scope="col" class="num">Value</th><th scope="col" class="num">Total return</th>
+        <th scope="col" class="num">Today</th><th scope="col" class="num hide-sm">After tax</th>
+        <th scope="col" class="num hide-sm">Fees paid</th><th scope="col" class="num hide-sm">Worst drop</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="panel chart-panel" aria-labelledby="chart-title">
+    <div class="panel-head"><h2 id="chart-title">Value of 10,000 kr</h2></div>
+    <div class="legend" id="legend"></div>
+    <div class="chart" id="chart" role="img" aria-label="Day trader value over time against the S&amp;P 500 index fund"></div>
+  </section>
+
+  <div class="split">
+    <section class="panel" aria-labelledby="hold-title">
+      <div class="panel-head"><h2 id="hold-title">What it holds right now</h2></div>
+      <div class="scroll"><table class="grid" id="holdings"></table></div>
+      <div id="pending" class="pending"></div>
+      <p class="foot" id="cash-line"></p>
+    </section>
+    <section class="panel" aria-labelledby="signal-title">
+      <div class="panel-head"><h2 id="signal-title">Strongest stocks now</h2></div>
+      <p id="signal" class="signal-big"></p>
+      <div class="scroll"><table class="grid" id="signal-table"></table></div>
+      <p class="foot" id="signal-note"></p>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="log-title">
+    <div class="panel-head"><h2 id="log-title">Trade log</h2></div>
+    <div class="scroll"><table class="grid" id="log"></table></div>
+  </section>
+
+  <section class="method" aria-labelledby="how-title">
+    <h2 id="how-title">Why this rule</h2>
+    <p class="plan-lede" id="why"></p>
+    <p class="sub" id="research-intro"></p>
+    <div class="scroll"><table class="grid research" id="research-table"></table></div>
+    <p class="caveat">The backtest says this loses money. Before fees the rule beat holding the markets over the last two years, but every trade pays Saxo&#39;s minimum commission (1 USD in the US, 3 EUR in Europe) plus the spread, about 30 kr a day on 10,000 kr. That is roughly 7,500 kr a year, more than the rule earns, and no day-trading rule in the test survived it even at 100,000 kr. The dashed blue line shows the same trades without fees, so you can see how much the fees take. Prices come from Yahoo Finance hourly bars, delayed up to 15 minutes in Europe. The test is in research/daytrade.md. Paper money only. This is an experiment, not investment advice.</p>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span id="gen"></span>
+  <a href="https://github.com/gustavwrisberg/stock-trader">Source on GitHub</a>
+</footer>
+
+<script src="max.js?v=4"></script>
+</body>
+</html>

@@ -41,7 +41,7 @@
     // the S&P 500 fund from the America page, scaled to start at the same 10,000 kr on the day Max return started
     const rows = D.equity.map((r) => ({ ...r, value: r.value != null ? r.value : r.max })).filter((r) => r.value != null);
     const base = rows.length && rows[0].sp500 ? rows[0].sp500 : null;
-    return rows.map((r) => ({ date: r.date, max: r.value, sp500: base && r.sp500 != null ? r.sp500 / base * D.config.starting_cash : null }));
+    return rows.map((r) => ({ date: r.date, max: r.value, nofee: r.nofee != null ? r.nofee : null, sp500: base && r.sp500 != null ? r.sp500 / base * D.config.starting_cash : null }));
   }
 
   function render() {
@@ -54,7 +54,9 @@
     const spRet = spNow ? (spNow / D.config.starting_cash - 1) * 100 : null;
     const buys = s.pending.filter((o) => o.side > 0).map((o) => o.name || o.ticker);
     const mode = buys.length ? buys.join(" and ") : (s.holdings[0] || {}).name || "the top-ranked stock";
-    $("#verdict").textContent = !st.days || st.days < 2
+    $("#verdict").textContent = D.strategy.id === "daytrade" && (!st.days || st.days < 2)
+      ? `Day one. The first trade comes at the end of the first trading hour.`
+      : !st.days || st.days < 2
       ? `Day one. All ${money(D.config.starting_cash)} goes into ${mode}.`
       : `${s.label} is ${pct(st.total_return_pct)}` + (spRet != null ? `, against ${pct(spRet)} for the S&P 500 fund.` : ".");
 
@@ -83,11 +85,12 @@
   function chart(rows) {
     const host = $("#chart"); host.replaceChildren();
     const series = [{ id: "sp500", label: "S&P 500 index fund", c: "--spy", dash: true }, { id: "max", label: D.strategy.label, c: "--momentum" }];
+    if (rows.some((r) => r.nofee != null)) series.splice(1, 0, { id: "nofee", label: "Same trades without fees", c: "--skill", dash: true });
     $("#legend").replaceChildren(...series.slice().reverse().map((s) => el("span", { class: s.dash ? "dash" : "", style: `--c:var(${s.c})`, text: s.label })));
     if (!rows.length) return;
     const W = host.clientWidth || 800, H = host.clientHeight || 340, m = { l: 56, r: 90, t: 10, b: 26 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b, n = rows.length;
-    const vals = rows.flatMap((r) => [r.max, r.sp500]).filter((v) => v != null);
+    const vals = rows.flatMap((r) => [r.max, r.sp500, r.nofee]).filter((v) => v != null);
     let lo = Math.min(...vals, D.config.starting_cash), hi = Math.max(...vals, D.config.starting_cash);
     const pad = Math.max((hi - lo) * 0.1, 150); lo -= pad; hi += pad;
     const x = (i) => m.l + (n === 1 ? iw / 2 : (i / (n - 1)) * iw), y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * ih;
@@ -113,7 +116,7 @@
       if (last != null) ends.push({ v: last, y: y(last) });
     }
     ends.sort((a, b) => a.y - b.y);
-    if (ends.length === 2 && ends[1].y - ends[0].y < 16) { const mid = (ends[0].y + ends[1].y) / 2; ends[0].y = mid - 8; ends[1].y = mid + 8; }
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 16) ends[i].y = ends[i - 1].y + 16;
     for (const e of ends) { const t = svgEl("text", { class: "end-label", x: m.l + iw + 8, y: e.y + 4 }); t.textContent = money(e.v); svg.append(t); }
     host.append(svg);
   }
@@ -141,12 +144,15 @@
     if (weekly) next.setUTCDate(next.getUTCDate() + ((8 - next.getUTCDay()) % 7 || 7)); else next.setUTCMonth(next.getUTCMonth() + 1, 1);
     const top = D.ranking || [];
     const held = (D.strategy.holdings[0] || {}).ticker;
-    $("#signal").textContent = top.length ? `${top[0].name} leads, ${pct(top[0].mom_pct, 0)} in a year` : (r.trend_filter ? "No stock passes the trend filter" : "No ranking yet");
+    if (D.ranking_title) $("#signal-title").textContent = D.ranking_title;
+    $("#signal").textContent = top.length ? `${top[0].name} leads, ${pct(top[0].mom_pct, D.ranking_label ? 2 : 0)}${D.ranking_label ? "" : " in a year"}`
+      : (D.ranking_title ? "The session hasn't finished its first hour yet" : r.trend_filter ? "No stock passes the trend filter" : "No ranking yet");
     $("#signal-table").replaceChildren(
-      el("thead", {}, el("tr", {}, el("th", { text: "Rank" }), el("th", { text: "Stock" }), el("th", { class: "num", text: "12-1 month, in kr" }))),
+      el("thead", {}, el("tr", {}, el("th", { text: "Rank" }), el("th", { text: "Stock" }), el("th", { class: "num", text: D.ranking_label || "12-1 month, in kr" }))),
       el("tbody", {}, top.map((r, i) => el("tr", {},
         el("td", { text: i + 1 }), el("td", {}, el("span", { class: "tick", text: r.ticker }), el("span", { class: "name", text: (r.name || "") + (r.ticker === held ? " (held)" : "") })),
-        el("td", { class: "num " + cls(r.mom_pct), text: pct(r.mom_pct, 0) })))));
+        el("td", { class: "num " + cls(r.mom_pct), text: pct(r.mom_pct, D.ranking_label ? 2 : 0) })))));
+    if (D.ranking_note) { $("#signal-note").textContent = D.ranking_note; return; }
     const keep = r.keep_while_rank_within && r.holdings && r.keep_while_rank_within > r.holdings
       ? ` A holding is kept while it ranks in the top ${r.keep_while_rank_within}.` : "";
     $("#signal-note").textContent = `Momentum is the price change from 12 months ago to 1 month ago, in kroner` +

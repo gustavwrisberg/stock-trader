@@ -83,12 +83,22 @@ def fee(value_local, ccy):
     return max(value_local * COMM, minimum) + value_local * SLIP
 
 
-def run_rule(days, tickers, ccy, fx, rule, n, filt, market, costs=True, budget=CAPITAL / 2):
-    # the "if value <= 0" guard and max(new, 0) stop an account that the fees have emptied from trading on
-    """Returns a daily series of the session's value in kroner (no tax) and the number of round trips."""
+ENTERS_AT_OPEN = ("gap reversal", "gap momentum")
+
+
+def run_rule(days, tickers, ccy, fx, rule, n, filt, market, costs=True, budget=CAPITAL / 2, log=None, trade_from=None):
+    """Returns a daily series of the session's value in kroner (no tax) and the number of round trips.
+    log: a list that gets one dict per round trip. trade_from: earlier days only provide yesterday's close.
+    An account that the fees have emptied stops trading (value is floored at zero)."""
+    if filt and rule in ENTERS_AT_OPEN:
+        raise ValueError("a first-hour market filter is not known yet at the open: that would be look-ahead")
     value, trips, out = budget, 0, {}
     prev_close = None
     for d in sorted(days):
+        if trade_from is not None and d < trade_from:
+            c0 = days[d]["Close"].reindex(columns=tickers)
+            prev_close = c0.iloc[-1] if len(c0) else prev_close
+            continue
         D = days[d]
         o, h, l, c = (D[f].reindex(columns=tickers) for f in ("Open", "High", "Low", "Close"))
         if len(c) < 4:
@@ -161,10 +171,14 @@ def run_rule(days, tickers, ccy, fx, rule, n, filt, market, costs=True, budget=C
             for t, e, x in picks:
                 local = per / rate[t]
                 gross = local * (x / e)
-                if costs:
-                    gross -= fee(local, ccy[t]) + fee(gross, ccy[t])
+                f = (fee(local, ccy[t]) + fee(gross, ccy[t])) if costs else 0.0
+                gross -= f
                 new += gross * rate[t]
                 trips += 1
+                if log is not None:
+                    log.append({"date": str(d), "ticker": t, "currency": ccy[t], "entry": float(e), "exit": float(x),
+                                "invested_dkk": round(per, 2), "result_dkk": round(gross * rate[t] - per, 2),
+                                "fee_dkk": round(f * rate[t], 2), "return_pct": round((x / e - 1) * 100, 2)})
             value = max(new, 0.0)
         prev_close = c.iloc[-1]
         out[d] = value
@@ -229,7 +243,7 @@ def main():
              "hourly rotation"]
     for rule in rules:
         for n in (1, 2):
-            for filt in ((False,) if rule == "hourly rotation" else (False, True)):
+            for filt in ((False,) if rule == "hourly rotation" or rule in ENTERS_AT_OPEN else (False, True)):
                 for capital in (10_000.0, 100_000.0):
                     for costs in (True, False):
                         if not costs and capital > CAPITAL:
