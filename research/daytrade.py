@@ -84,6 +84,7 @@ def fee(value_local, ccy):
 
 
 def run_rule(days, tickers, ccy, fx, rule, n, filt, market, costs=True, budget=CAPITAL / 2):
+    # the "if value <= 0" guard and max(new, 0) stop an account that the fees have emptied from trading on
     """Returns a daily series of the session's value in kroner (no tax) and the number of round trips."""
     value, trips, out = budget, 0, {}
     prev_close = None
@@ -96,6 +97,17 @@ def run_rule(days, tickers, ccy, fx, rule, n, filt, market, costs=True, budget=C
             continue
         rate = {t: fx(ccy[t], d) for t in tickers}
         day_open, first_close, day_close = o.iloc[0], c.iloc[0], c.iloc[-1]
+        # data checks: a stock is skipped for the day if its bars look broken (pence/pound flips, a missing
+        # first bar, or a move of more than 25% open-to-close or 15% overnight, which in big caps is almost
+        # always a data error or news no rule could trade)
+        ok = day_open.notna() & first_close.notna() & day_close.notna() & (day_open > 0)
+        ok &= ((day_close / day_open - 1).abs() < 0.25) & ((first_close / day_open - 1).abs() < 0.15)
+        if prev_close is not None:
+            gap = day_open / prev_close.reindex(day_open.index) - 1
+            ok &= gap.abs().fillna(0) < 0.15
+        ok &= c.notna().sum() >= len(c) - 1
+        bad = [t for t in tickers if not ok.get(t, False)]
+        day_open, first_close, day_close = (x.drop(index=bad, errors="ignore") for x in (day_open, first_close, day_close))
         if filt and market in D["Close"]:
             m = D["Close"][market]
             mo = D["Open"][market].iloc[0]
@@ -141,7 +153,8 @@ def run_rule(days, tickers, ccy, fx, rule, n, filt, market, costs=True, budget=C
             out[d] = value
             continue
         picks = [(t, e, x) for t, e, x in picks if e == e and x == x and e > 0]
-        if picks:
+        if value <= 0:
+            picks = []
             per = value / len(picks)
             new = 0.0
             for t, e, x in picks:
@@ -151,7 +164,7 @@ def run_rule(days, tickers, ccy, fx, rule, n, filt, market, costs=True, budget=C
                     gross -= fee(local, ccy[t]) + fee(gross, ccy[t])
                 new += gross * rate[t]
                 trips += 1
-            value = new
+            value = max(new, 0.0)
         prev_close = c.iloc[-1]
         out[d] = value
     return pd.Series(out), trips
@@ -179,6 +192,10 @@ def summarize(name, v, trips, costs_on=True):
     v = after_tax(v) if costs_on else v
     v.index = pd.to_datetime(v.index)
     yrs = max((v.index[-1] - v.index[0]).days / 365.25, 0.1)
+    v = v.clip(lower=0.0)
+    if v.iloc[-1] <= 0:
+        return {"name": name, "cagr_pct": -100.0, "total_pct": -100.0, "max_drawdown_pct": -100.0,
+                "trips_per_day": round(trips / max(1, len(v)), 2), "from": str(v.index[0].date()), "to": str(v.index[-1].date())}
     dd = float((v / v.cummax() - 1).min()) * 100
     return {"name": name, "cagr_pct": round(((v.iloc[-1] / v.iloc[0]) ** (1 / yrs) - 1) * 100, 1),
             "total_pct": round((v.iloc[-1] / v.iloc[0] - 1) * 100, 1), "max_drawdown_pct": round(dd, 1),
@@ -210,20 +227,24 @@ def main():
     rules = ["first-hour momentum", "first-hour reversal", "gap reversal", "gap momentum", "opening-range break",
              "hourly rotation"]
     for rule in rules:
-        for n in (1, 2, 3):
-            for filt in (False, True):
-                if rule == "hourly rotation" and filt:
-                    continue
-                for costs in (True, False):
-                    parts, trips = [], 0
-                    for sess, (days, tickers) in sess_data.items():
-                        v, k = run_rule(days, tickers, ccy, fx, rule, n, filt, MARKET[sess], costs)
-                        parts.append(v)
-                        trips += k
-                    both = pd.concat(parts, axis=1).sort_index().ffill().dropna().sum(axis=1)
-                    name = f"{rule}, {n} per session" + (", market filter" if filt else "") + ("" if costs else ", NO COSTS")
-                    rows.append({**summarize(name, both, trips, costs), "rule": rule, "n": n, "filter": filt, "costs": costs})
-                    print(f"  {name:<58} {rows[-1]['cagr_pct']:>7}%/yr  dd {rows[-1]['max_drawdown_pct']}%  trips/day {rows[-1]['trips_per_day']}")
+        for n in (1, 2):
+            for filt in ((False,) if rule == "hourly rotation" else (False, True)):
+                for capital in (10_000.0, 100_000.0):
+                    for costs in (True, False):
+                        if not costs and capital > CAPITAL:
+                            continue  # without costs the account size doesn't matter
+                        parts, trips, sess_rows = [], 0, {}
+                        for sess, (days, tickers) in sess_data.items():
+                            v, k = run_rule(days, tickers, ccy, fx, rule, n, filt, MARKET[sess], costs, capital / 2)
+                            parts.append(v)
+                            trips += k
+                            sess_rows[sess] = summarize(sess, v, k, costs)["cagr_pct"]
+                        both = pd.concat(parts, axis=1).sort_index().ffill().dropna().sum(axis=1)
+                        name = (f"{rule}, {n} per session" + (", market filter" if filt else "")
+                                + (", NO COSTS" if not costs else f", {capital:,.0f} kr"))
+                        rows.append({**summarize(name, both, trips, costs), "rule": rule, "n": n, "filter": filt,
+                                     "costs": costs, "capital": capital, "us_cagr_pct": sess_rows["US"], "eu_cagr_pct": sess_rows["EU"]})
+                        print(f"  {name:<62} {rows[-1]['cagr_pct']:>7}%/yr  US {sess_rows['US']}  EU {sess_rows['EU']}  dd {rows[-1]['max_drawdown_pct']}%")
     # buy and hold yardstick over the same days: half in each market gauge
     parts = []
     for sess, (days, _t) in sess_data.items():
@@ -232,7 +253,7 @@ def main():
         s = pd.Series(closes).sort_index().dropna()
         parts.append(s / s.iloc[0] * CAPITAL / 2 * pd.Series([fx(ccy[m], d) for d in s.index], index=s.index) / fx(ccy[m], s.index[0]))
     hold = pd.concat(parts, axis=1).sort_index().ffill().dropna().sum(axis=1)
-    rows.append({**summarize("Buy and hold: half S&P 500, half STOXX Europe 600 (not day trading)", hold, 0, False),
+    rows.append({**summarize("Buy and hold: half S&P 500, half STOXX Europe 600 (not day trading)", hold, 0, True),
                  "rule": "hold", "n": 0, "filter": False, "costs": True})
     rows.sort(key=lambda r: -r["cagr_pct"])
     (OUT / "daytrade.json").write_text(json.dumps(rows, indent=1))
@@ -240,8 +261,8 @@ def main():
           "Two years of hourly bars, 10,000 kr split between a European and a US session, normal Saxo account (no "
           "currency charge per trade), commission with minimums, 0.03% spread each way, 27% Danish share tax on yearly "
           "net gains. Nothing held overnight. Paper research, not investment advice.", "",
-          "| Rule | Per year | Total | Worst drop | Round trips a day |", "|---|---|---|---|---|"]
-    md += [f"| {r['name']} | {r['cagr_pct']}% | {r['total_pct']}% | {r['max_drawdown_pct']}% | {r['trips_per_day']} |" for r in rows]
+          "| Rule | Per year | US session | EU session | Worst drop | Round trips a day |", "|---|---|---|---|---|---|"]
+    md += [f"| {r['name']} | {r['cagr_pct']}% | {r.get('us_cagr_pct', '')} | {r.get('eu_cagr_pct', '')} | {r['max_drawdown_pct']}% | {r['trips_per_day']} |" for r in rows]
     (OUT / "daytrade.md").write_text("\n".join(md) + "\n")
     print("\n".join(md[:40]))
 
