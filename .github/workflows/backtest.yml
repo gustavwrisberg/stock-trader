@@ -6,7 +6,7 @@ on:
       script:
         description: "Which research script to run"
         type: choice
-        options: [backtest, skill_backtest, skill_backtest_2011, max_return, trade_frequency, daytrade]
+        options: [backtest, skill_backtest, skill_backtest_2011, max_return, trade_frequency, daytrade, active_trader]
         default: backtest
 
 permissions:
