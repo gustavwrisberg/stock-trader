@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T14:50:20Z",
+ "generated_at": "2026-12-24T15:00:42Z",
  "as_of": "2026-12-24",
  "demo": false,
  "config": {
@@ -13,7 +13,7 @@
   "capital": 10000,
   "account": "normal Saxo account, cash held in each currency (no currency charge per trade), 27% share tax"
  },
- "why": "The Day trader page: trades every weekday and never holds overnight. Half the money trades European stocks in the European day, half US-listed stocks in the US day. At the end of each session's first hour it buys the stock that has risen most since the open and sells it at the close. This was the rule with the biggest raw edge in research/daytrade.md that needs no look-ahead (29.7% a year over two years with no fees, against 11.3% for holding the markets). After fees no day-trading rule made money: with 10,000 kr the minimum commission alone (1 USD and 3 EUR per trade) costs about 30 kr a trading day, roughly 7,500 kr a year, so the backtest emptied the account. The page shows the same trades without fees too, so you can see the edge and what the fees take.",
+ "why": "The Day trader page: trades every weekday and never holds overnight. Half the money trades European stocks in the European day, half US-listed stocks in the US day. At the end of each session's first hour it buys the stock that has risen most since the open and sells it at the close. In research/daytrade.md this rule made 30.9% a year over two years with no fees, against 11.4% for holding the markets. Buying the stocks that opened furthest down looked even better before fees (81%), but almost all of that came from European stocks (122% a year against 6% in the US), which most likely reflects unreliable opening prices in Yahoo's hourly European data rather than a real edge. After fees no day-trading rule made money: with 10,000 kr the minimum commission alone (1 USD and 3 EUR per trade) costs about 30 kr a trading day, roughly 7,500 kr a year, so the backtest emptied the account. The page shows the same trades without fees too, so you can see the edge and what the fees take.",
  "strategy": {
   "id": "daytrade",
   "label": "Day trader",
@@ -92,7 +92,7 @@
  ],
  "trades": [],
  "research_table": {
-  "intro": "Every rule tested on two years of hourly bars, yearly returns. The first column is the rule with no fees at all: its raw edge. The others pay Saxo's commission with its minimum per trade and the spread, and the 27% tax. Holding the two markets without trading made +11.3% a year.",
+  "intro": "Every rule tested on two years of hourly bars, yearly returns. The first column is the rule with no fees at all: its raw edge. The others pay Saxo's commission with its minimum per trade and the spread, and the 27% tax. Holding the two markets without trading made +11.4% a year.",
   "headers": [
    "Rule",
    "No fees",
@@ -104,38 +104,18 @@
    {
     "cells": [
      "gap reversal, 1 per session",
-     "+88.3%",
-     "-0.1%",
+     "+81.4%",
+     "-3.3%",
      "-100.0%",
      "-100.0%"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "gap reversal, 2 per session, market filter",
-     "+76.5%",
-     "+30.6%",
-     "-100.0%",
-     "-100.0%"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "gap reversal, 1 per session, market filter",
-     "+68.2%",
-     "+26.8%",
-     "-20.5%",
-     "-74.8%"
     ],
     "chosen": false
    },
    {
     "cells": [
      "gap reversal, 2 per session",
-     "+60.9%",
-     "-39.3%",
+     "+58.6%",
+     "-39.6%",
      "-100.0%",
      "-100.0%"
     ],
@@ -144,8 +124,8 @@
    {
     "cells": [
      "first-hour momentum, 1 per session",
-     "+29.7%",
-     "-28.1%",
+     "+30.9%",
+     "-27.1%",
      "-100.0%",
      "-100.0%"
     ],
@@ -154,8 +134,8 @@
    {
     "cells": [
      "opening-range break, 1 per session",
-     "+20.3%",
-     "-32.5%",
+     "+21.2%",
+     "-31.5%",
      "-100.0%",
      "-100.0%"
     ],
@@ -164,8 +144,8 @@
    {
     "cells": [
      "first-hour momentum, 2 per session",
-     "+19.2%",
-     "-46.6%",
+     "+19.3%",
+     "-46.3%",
      "-100.0%",
      "-100.0%"
     ],
@@ -174,8 +154,8 @@
    {
     "cells": [
      "opening-range break, 2 per session",
-     "+11.1%",
-     "-52.9%",
+     "+12.0%",
+     "-51.6%",
      "-100.0%",
      "-100.0%"
     ],
@@ -184,28 +164,8 @@
    {
     "cells": [
      "first-hour momentum, 2 per session, market filter",
-     "+9.8%",
-     "-23.6%",
-     "-100.0%",
-     "-100.0%"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "gap momentum, 1 per session, market filter",
-     "+7.4%",
-     "-19.9%",
-     "-36.2%",
-     "-76.0%"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "opening-range break, 2 per session, market filter",
-     "+6.9%",
-     "-26.2%",
+     "+11.1%",
+     "-22.6%",
      "-100.0%",
      "-100.0%"
     ],
@@ -214,28 +174,38 @@
    {
     "cells": [
      "first-hour momentum, 1 per session, market filter",
-     "+6.4%",
-     "-19.6%",
-     "-61.1%",
-     "-94.3%"
+     "+8.9%",
+     "-17.7%",
+     "-58.6%",
+     "-93.1%"
+    ],
+    "chosen": false
+   },
+   {
+    "cells": [
+     "opening-range break, 2 per session, market filter",
+     "+8.0%",
+     "-25.2%",
+     "-100.0%",
+     "-100.0%"
     ],
     "chosen": false
    },
    {
     "cells": [
      "opening-range break, 1 per session, market filter",
-     "+4.7%",
-     "-20.2%",
-     "-58.6%",
-     "-93.0%"
+     "+5.8%",
+     "-19.4%",
+     "-57.2%",
+     "-92.3%"
     ],
     "chosen": false
    },
    {
     "cells": [
      "first-hour reversal, 2 per session",
-     "+4.4%",
-     "-44.9%",
+     "+4.1%",
+     "-45.4%",
      "-100.0%",
      "-100.0%"
     ],
@@ -244,28 +214,18 @@
    {
     "cells": [
      "first-hour reversal, 1 per session, market filter",
-     "+3.4%",
-     "-22.6%",
-     "-60.4%",
-     "-93.2%"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "gap momentum, 2 per session, market filter",
-     "+2.8%",
-     "-27.5%",
-     "-100.0%",
-     "-100.0%"
+     "+3.9%",
+     "-22.1%",
+     "-59.2%",
+     "-92.6%"
     ],
     "chosen": false
    },
    {
     "cells": [
      "first-hour reversal, 1 per session",
-     "+2.2%",
-     "-46.1%",
+     "+0.9%",
+     "-47.1%",
      "-100.0%",
      "-100.0%"
     ],
@@ -274,8 +234,8 @@
    {
     "cells": [
      "first-hour reversal, 2 per session, market filter",
-     "+0.1%",
-     "-31.9%",
+     "+0.9%",
+     "-31.3%",
      "-100.0%",
      "-100.0%"
     ],
@@ -284,8 +244,8 @@
    {
     "cells": [
      "gap momentum, 1 per session",
-     "-12.0%",
-     "-49.6%",
+     "-10.8%",
+     "-48.9%",
      "-100.0%",
      "-100.0%"
     ],
@@ -294,7 +254,7 @@
    {
     "cells": [
      "hourly rotation, 1 per session",
-     "-16.2%",
+     "-15.9%",
      "-100.0%",
      "-100.0%",
      "-100.0%"
@@ -304,7 +264,7 @@
    {
     "cells": [
      "hourly rotation, 2 per session",
-     "-26.9%",
+     "-26.6%",
      "-100.0%",
      "-100.0%",
      "-100.0%"
@@ -314,8 +274,8 @@
    {
     "cells": [
      "gap momentum, 2 per session",
-     "-31.1%",
-     "-69.3%",
+     "-30.4%",
+     "-68.8%",
      "-100.0%",
      "-100.0%"
     ],
