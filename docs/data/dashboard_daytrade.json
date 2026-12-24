@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T15:00:42Z",
+ "generated_at": "2026-12-24T15:13:59Z",
  "as_of": "2026-12-24",
  "demo": false,
  "config": {
@@ -7,17 +7,17 @@
  },
  "rules": {
   "label": "Day trader",
-  "rule": "first-hour momentum",
-  "per_session": 1,
-  "filter": false,
+  "rule": "breakout",
+  "max_stocks": 2,
   "capital": 10000,
-  "account": "normal Saxo account, cash held in each currency (no currency charge per trade), 27% share tax"
+  "rule_tag": "breakout-v1",
+  "account": "normal Saxo account with dollars held (no currency charge per trade), 27% share tax"
  },
- "why": "The Day trader page: trades every weekday and never holds overnight. Half the money trades European stocks in the European day, half US-listed stocks in the US day. At the end of each session's first hour it buys the stock that has risen most since the open and sells it at the close. In research/daytrade.md this rule made 30.9% a year over two years with no fees, against 11.4% for holding the markets. Buying the stocks that opened furthest down looked even better before fees (81%), but almost all of that came from European stocks (122% a year against 6% in the US), which most likely reflects unreliable opening prices in Yahoo's hourly European data rather than a real edge. After fees no day-trading rule made money: with 10,000 kr the minimum commission alone (1 USD and 3 EUR per trade) costs about 30 kr a trading day, roughly 7,500 kr a year, so the backtest emptied the account. The page shows the same trades without fees too, so you can see the edge and what the fees take.",
+ "why": "The Day trader page: always on, may hold overnight, and trades whenever a signal fires instead of on a calendar. A US-listed stock above its 200-day average that closes at its highest close in 20 days is bought at the next open; it is sold at the next open after it closes below its lowest close of the previous 10 days, so winners run and losers are cut. At most 2 stocks at a time. In research/active_trader.md this was the best always-on rule after fees: 25.0% a year 2012-2026 on today's US-listed stocks (the S&P 500 made 16.5%), with about one trade every two weeks and a worst drop of 52%. The rules that trade more (2-4 times a week, buying oversold stocks and selling the bounce) made more before fees in some tests but lost after them. Today's stock list flatters every rule. US-listed only: the European price data had errors the test could not trust, and dollars held in the account mean no currency charge per trade.",
  "strategy": {
   "id": "daytrade",
   "label": "Day trader",
-  "cash": 10000.0,
+  "cash": 10000,
   "started": "2026-12-24",
   "stats": {
    "value": 10000.0,
@@ -26,15 +26,7 @@
    "max_drawdown_pct": 0.0,
    "days": 1
   },
-  "holdings": [
-   {
-    "ticker": "ABI.BR",
-    "name": "AB InBev (Europe session)",
-    "shares": "in at 70.58",
-    "value": 4990.08,
-    "pnl_pct": -0.2
-   }
-  ],
+  "holdings": [],
   "pending": [],
   "costs": {
    "commission": 0.0,
@@ -42,46 +34,45 @@
    "slippage": 0.0
   },
   "costs_total": 0.0,
-  "tax_paid": 0.0,
   "tax_accrued": 0.0,
   "after_tax_value": 10000.0,
   "nofee_value": 10000.0
  },
  "ranking": [
   {
-   "ticker": "ABI.BR",
-   "name": "AB InBev",
-   "mom_pct": 1.09,
-   "region": "EU"
+   "ticker": "AMZN",
+   "name": "Amazon",
+   "mom_pct": 0.0,
+   "region": "US"
   },
   {
-   "ticker": "BATS.L",
-   "name": "British American Tobacco",
-   "mom_pct": 0.85,
-   "region": "EU"
+   "ticker": "AVGO",
+   "name": "Broadcom",
+   "mom_pct": 0.0,
+   "region": "US"
   },
   {
-   "ticker": "WKL.AS",
-   "name": "Wolters Kluwer",
-   "mom_pct": 0.78,
-   "region": "EU"
+   "ticker": "BRK-B",
+   "name": "Berkshire Hathaway",
+   "mom_pct": 0.0,
+   "region": "US"
   },
   {
-   "ticker": "BP.L",
-   "name": "BP",
-   "mom_pct": 0.72,
-   "region": "EU"
+   "ticker": "V",
+   "name": "Visa",
+   "mom_pct": 0.0,
+   "region": "US"
   },
   {
-   "ticker": "TTE.PA",
-   "name": "TotalEnergies",
-   "mom_pct": 0.62,
-   "region": "EU"
+   "ticker": "ONC",
+   "name": "BeOne Medicines",
+   "mom_pct": 0.0,
+   "region": "US"
   }
  ],
- "ranking_title": "Biggest risers in today's first hour",
- "ranking_label": "Since the open",
- "ranking_note": "The rule buys the top stock of each session at the end of its first hour (10:00 Danish time for Europe, 16:30 for the US) and sells it at that session's close. The list shows the European session.",
+ "ranking_title": "Closest to a buy signal",
+ "ranking_label": "Below 20-day high",
+ "ranking_note": "A stock is bought when it closes at its highest close in 20 days while above its 200-day average (0% in this list), and sold after it closes below its lowest close of the previous 10 days. Signals are read at the US close and traded at the next open; the page is updated every 30 minutes.",
  "equity": [
   {
    "date": "2026-12-24",
@@ -92,192 +83,110 @@
  ],
  "trades": [],
  "research_table": {
-  "intro": "Every rule tested on two years of hourly bars, yearly returns. The first column is the rule with no fees at all: its raw edge. The others pay Saxo's commission with its minimum per trade and the spread, and the 27% tax. Holding the two markets without trading made +11.4% a year.",
+  "intro": "Every rule tested on US-listed stocks from 2012 to 2026, yearly returns after Saxo's fees and the 27% tax, with the same rule without fees beside it. The more a rule trades, the more the fees take: the mean-reversion rules trade 2-4 times a week and lose most of their edge. Holding the S&P 500 made +16.5% a year. Today's stock list flatters every rule.",
   "headers": [
    "Rule",
+   "After fees",
    "No fees",
-   "100,000 kr",
-   "10,000 kr",
-   "Worst drop at 10,000 kr"
+   "2012–2018",
+   "2019–2026",
+   "Worst drop",
+   "Trades a week"
   ],
   "rows": [
    {
     "cells": [
-     "gap reversal, 1 per session",
-     "+81.4%",
-     "-3.3%",
-     "-100.0%",
-     "-100.0%"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "gap reversal, 2 per session",
-     "+58.6%",
-     "-39.6%",
-     "-100.0%",
-     "-100.0%"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "first-hour momentum, 1 per session",
-     "+30.9%",
-     "-27.1%",
-     "-100.0%",
-     "-100.0%"
+     "breakout, max 2 stocks",
+     "+25.0%",
+     "+28.3%",
+     "+33.5%",
+     "+18.1%",
+     "-51.8%",
+     "0.5"
     ],
     "chosen": true
    },
    {
     "cells": [
-     "opening-range break, 1 per session",
-     "+21.2%",
-     "-31.5%",
-     "-100.0%",
-     "-100.0%"
+     "breakout, max 4 stocks",
+     "+19.9%",
+     "+23.6%",
+     "+23.7%",
+     "+16.8%",
+     "-38.9%",
+     "1.0"
     ],
     "chosen": false
    },
    {
     "cells": [
-     "first-hour momentum, 2 per session",
-     "+19.3%",
-     "-46.3%",
-     "-100.0%",
-     "-100.0%"
+     "breakout stop, max 2 stocks",
+     "+17.1%",
+     "+20.4%",
+     "+25.6%",
+     "+9.9%",
+     "-52.1%",
+     "0.5"
     ],
     "chosen": false
    },
    {
     "cells": [
-     "opening-range break, 2 per session",
-     "+12.0%",
-     "-51.6%",
-     "-100.0%",
-     "-100.0%"
+     "breakout stop, max 4 stocks",
+     "+13.5%",
+     "+17.3%",
+     "+18.1%",
+     "+9.5%",
+     "-44.5%",
+     "1.1"
     ],
     "chosen": false
    },
    {
     "cells": [
-     "first-hour momentum, 2 per session, market filter",
-     "+11.1%",
-     "-22.6%",
-     "-100.0%",
-     "-100.0%"
+     "rsi2, max 2 stocks",
+     "+6.8%",
+     "+20.0%",
+     "+10.9%",
+     "+3.5%",
+     "-50.9%",
+     "2.0"
     ],
     "chosen": false
    },
    {
     "cells": [
-     "first-hour momentum, 1 per session, market filter",
-     "+8.9%",
-     "-17.7%",
-     "-58.6%",
-     "-93.1%"
+     "rsi2 bracket, max 2 stocks",
+     "-2.4%",
+     "+7.5%",
+     "+8.7%",
+     "-11.1%",
+     "-70.9%",
+     "1.3"
     ],
     "chosen": false
    },
    {
     "cells": [
-     "opening-range break, 2 per session, market filter",
-     "+8.0%",
-     "-25.2%",
-     "-100.0%",
-     "-100.0%"
+     "rsi2, max 4 stocks",
+     "-34.9%",
+     "+17.4%",
+     "-18.5%",
+     "-46.9%",
+     "-99.9%",
+     "1.9"
     ],
     "chosen": false
    },
    {
     "cells": [
-     "opening-range break, 1 per session, market filter",
-     "+5.8%",
-     "-19.4%",
-     "-57.2%",
-     "-92.3%"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "first-hour reversal, 2 per session",
-     "+4.1%",
-     "-45.4%",
+     "rsi2 bracket, max 4 stocks",
+     "-38.2%",
+     "+11.4%",
+     "+1.2%",
+     "-60.3%",
      "-100.0%",
-     "-100.0%"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "first-hour reversal, 1 per session, market filter",
-     "+3.9%",
-     "-22.1%",
-     "-59.2%",
-     "-92.6%"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "first-hour reversal, 1 per session",
-     "+0.9%",
-     "-47.1%",
-     "-100.0%",
-     "-100.0%"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "first-hour reversal, 2 per session, market filter",
-     "+0.9%",
-     "-31.3%",
-     "-100.0%",
-     "-100.0%"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "gap momentum, 1 per session",
-     "-10.8%",
-     "-48.9%",
-     "-100.0%",
-     "-100.0%"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "hourly rotation, 1 per session",
-     "-15.9%",
-     "-100.0%",
-     "-100.0%",
-     "-100.0%"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "hourly rotation, 2 per session",
-     "-26.6%",
-     "-100.0%",
-     "-100.0%",
-     "-100.0%"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "gap momentum, 2 per session",
-     "-30.4%",
-     "-68.8%",
-     "-100.0%",
-     "-100.0%"
+     "2.3"
     ],
     "chosen": false
    }

@@ -1,20 +1,6 @@
 {
+ "rule_tag": "breakout-v1",
  "started": "2026-12-24",
- "year": 2026,
- "year_start_value": 10000,
- "loss_carry": 0.0,
- "tax_paid": 0.0,
- "fees": 0.0,
- "sessions": {
-  "US": {
-   "value": 5000.0,
-   "nofee": 5000.0,
-   "done": null
-  },
-  "EU": {
-   "value": 5000.0,
-   "nofee": 5000.0,
-   "done": null
-  }
- }
+ "last_run": "2026-12-24T15:13:59+00:00",
+ "value": 10000.0
 }
