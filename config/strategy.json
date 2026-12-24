@@ -47,12 +47,12 @@
     "rebalance": "weekly"
   },
   "daytrade": {
-    "_note": "The Day trader page: trades every weekday and never holds overnight. Half the money trades European stocks in the European day, half US-listed stocks in the US day. At the end of each session's first hour it buys the stock that has risen most since the open and sells it at the close. In research/daytrade.md this rule made 30.9% a year over two years with no fees, against 11.4% for holding the markets. Buying the stocks that opened furthest down looked even better before fees (81%), but almost all of that came from European stocks (122% a year against 6% in the US), which most likely reflects unreliable opening prices in Yahoo's hourly European data rather than a real edge. After fees no day-trading rule made money: with 10,000 kr the minimum commission alone (1 USD and 3 EUR per trade) costs about 30 kr a trading day, roughly 7,500 kr a year, so the backtest emptied the account. The page shows the same trades without fees too, so you can see the edge and what the fees take.",
+    "_note": "The Day trader page: always on, may hold overnight, and trades whenever a signal fires instead of on a calendar. A US-listed stock above its 200-day average that closes at its highest close in 20 days is bought at the next open; it is sold at the next open after it closes below its lowest close of the previous 10 days, so winners run and losers are cut. At most 2 stocks at a time. In research/active_trader.md this was the best always-on rule after fees: 25.0% a year 2012-2026 on today's US-listed stocks (the S&P 500 made 16.5%), with about one trade every two weeks and a worst drop of 52%. The rules that trade more (2-4 times a week, buying oversold stocks and selling the bounce) made more before fees in some tests but lost after them. Today's stock list flatters every rule. US-listed only: the European price data had errors the test could not trust, and dollars held in the account mean no currency charge per trade.",
     "label": "Day trader",
-    "rule": "first-hour momentum",
-    "per_session": 1,
-    "filter": false,
+    "rule": "breakout",
+    "max_stocks": 2,
     "capital": 10000,
-    "account": "normal Saxo account, cash held in each currency (no currency charge per trade), 27% share tax"
+    "rule_tag": "breakout-v1",
+    "account": "normal Saxo account with dollars held (no currency charge per trade), 27% share tax"
   }
 }

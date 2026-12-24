@@ -34,7 +34,7 @@
 
   <section class="hero" aria-labelledby="verdict">
     <h1 id="verdict" class="verdict">Waiting for the first trading day.</h1>
-    <p class="lede" id="lede">One portfolio, 10,000 kr, that trades every weekday and never holds a stock overnight. In the European morning it buys the European stock that rose most in the first hour, in the US afternoon the US stock that did, and it sells each one at that market&#39;s close. It is checked every 30 minutes.</p>
+    <p class="lede" id="lede">One portfolio, 10,000 kr, that is always on: it buys a US-listed stock the moment it breaks out to a 20-day high in an uptrend, holds it as long as it keeps going, overnight too, and sells when it falls below its 10-day low. At most 2 stocks at a time. Checked every 30 minutes.</p>
   </section>
 
   <section aria-label="Day trader against the index fund" class="race">
@@ -56,7 +56,7 @@
 
   <div class="split">
     <section class="panel" aria-labelledby="hold-title">
-      <div class="panel-head"><h2 id="hold-title">What it holds right now</h2></div>
+      <div class="panel-head"><h2 id="hold-title">What it holds</h2></div>
       <div class="scroll"><table class="grid" id="holdings"></table></div>
       <div id="pending" class="pending"></div>
       <p class="foot" id="cash-line"></p>
@@ -79,7 +79,7 @@
     <p class="plan-lede" id="why"></p>
     <p class="sub" id="research-intro"></p>
     <div class="scroll"><table class="grid research" id="research-table"></table></div>
-    <p class="caveat">The backtest says this loses money. Before fees the rule beat holding the markets over the last two years, but every trade pays Saxo&#39;s minimum commission (1 USD in the US, 3 EUR in Europe) plus the spread, about 30 kr a day on 10,000 kr. That is roughly 7,500 kr a year, more than the rule earns, and no day-trading rule in the test survived it even at 100,000 kr. The dashed blue line shows the same trades without fees, so you can see how much the fees take. Prices come from Yahoo Finance hourly bars, delayed up to 15 minutes in Europe. The test is in research/daytrade.md. Paper money only. This is an experiment, not investment advice.</p>
+    <p class="caveat">Trading more is not the same as making more. In the test, the rules that traded 2–4 times a week (buy what just fell, sell the bounce) lost most or all of their edge to fees; this rule trades about once every two weeks and made 25% a year from 2012 against 16.5% for the S&amp;P 500, but it fell 52% at its worst, and it was tested on today&#39;s stock list, which flatters every rule. The dashed blue line shows the same trades without fees. Signals are read at the US close and traded at the next open; prices come from Yahoo Finance. The test is in research/active_trader.md. Paper money only. This is an experiment, not investment advice.</p>
   </section>
 </main>
 

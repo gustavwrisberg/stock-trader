@@ -58,7 +58,6 @@ def indicators(h, l, c):
     out = {k: pd.DataFrame(index=c.index, columns=cols, dtype=float) for k in keys}
     for t in cols:
         cc = c[t].dropna()
-        hh, ll = h[t].reindex(cc.index), l[t].reindex(cc.index)
         vals = {"sma200": cc.rolling(200).mean(), "sma5": cc.rolling(5).mean(), "rsi2": rsi(cc.to_frame()).iloc[:, 0],
                 "hi20": cc.rolling(20).max(), "lo10p": cc.rolling(10).min().shift(1), "mom63": cc / cc.shift(63) - 1}
         for k in keys:
@@ -66,8 +65,11 @@ def indicators(h, l, c):
     return cols, {k: v.to_numpy() for k, v in out.items()}
 
 
-def simulate(px, ccy, fx, rule, K, costs=True, capital=CAPITAL, log=None):
-    """Day by day: fills at the open, stops/take-profits during the day, signals at the close, then the value."""
+def simulate(px, ccy, fx, rule, K, costs=True, capital=CAPITAL, log=None, start=None, closed_last=None, state=None):
+    """Day by day: fills at the open, stops/take-profits during the day, signals at the close, then the value.
+    Live use (daytrader.py): start = first trading day, closed_last = which stocks' markets have closed on the
+    last (possibly unfinished) day, so close signals are only read where the day is over; state, if a dict, gets
+    the open positions and orders at the end."""
     tick, I = indicators(px["High"], px["Low"], px["Close"])
     O, H, L, C = (px[f][tick].to_numpy() for f in ("Open", "High", "Low", "Close"))
     CF = px["Close"][tick].ffill().to_numpy()
@@ -92,7 +94,10 @@ def simulate(px, ccy, fx, rule, K, costs=True, capital=CAPITAL, log=None):
                         "entry": p["entry"], "exit": float(price), "return_pct": round((price / p["entry"] - 1) * 100, 2),
                         "why": why, "result_dkk": round((local - f) * R[i, j] - p["cost_dkk"], 2)})
 
+    first = 0 if start is None else int(np.searchsorted(dates, pd.Timestamp(start)))
     for i in range(len(dates)):
+        if i < first:
+            continue
         o, hi, lo, c = O[i], H[i], L[i], C[i]
         for j in list(pending_sell):
             if j in pos and o[j] == o[j]:
@@ -126,8 +131,10 @@ def simulate(px, ccy, fx, rule, K, costs=True, capital=CAPITAL, log=None):
                 sell(j, float(o[j]), i, "take profit (gap)")
             elif p["tp"] and hi[j] >= p["tp"]:
                 sell(j, p["tp"], i, "take profit")
+        last_open = closed_last is not None and i == len(dates) - 1
+        done = np.array([bool(closed_last.get(t, False)) for t in tick]) if last_open else np.ones(len(tick), bool)
         for j, p in pos.items():
-            if c[j] != c[j]:
+            if c[j] != c[j] or not done[j]:
                 continue
             p["days"] += 1
             if is_rsi and (p["days"] >= 10 or (rule == "rsi2" and c[j] > I["sma5"][i, j])):
@@ -143,10 +150,10 @@ def simulate(px, ccy, fx, rule, K, costs=True, capital=CAPITAL, log=None):
             else:
                 sig = up & (c >= I["hi20"][i])
                 score = -I["mom63"][i]
-            idx = [j for j in np.where(sig)[0] if j not in pos]
+            idx = [j for j in np.where(sig & done)[0] if j not in pos]
             pending_buy = sorted(idx, key=lambda j: score[j])[:free]
         value = cash + sum(p["shares"] * CF[i, j] * R[i, j] for j, p in pos.items())
-        if i and dates[i].year != dates[i - 1].year:
+        if vals and dates[i].year != dates[i - 1].year:
             taxable = vals[-1] - year_start - carry
             tax = max(0.0, taxable) * TAX
             carry = max(0.0, -taxable)
@@ -154,7 +161,16 @@ def simulate(px, ccy, fx, rule, K, costs=True, capital=CAPITAL, log=None):
             value -= tax
             year_start = value
         vals.append(value)
-    return pd.Series(vals, index=dates), fees_paid, trips
+    if state is not None:
+        i = len(dates) - 1
+        state.update({"cash": cash, "fees": fees_paid, "tax_year_start": year_start, "loss_carry": carry,
+                      "positions": [{"ticker": tick[j], "shares": p["shares"], "entry": p["entry"],
+                                     "since": str(dates[p["i"]].date()), "price": float(CF[i, j]),
+                                     "value_dkk": float(p["shares"] * CF[i, j] * R[i, j]), "stop": p["stop"], "tp": p["tp"],
+                                     "currency": ccy[tick[j]]} for j, p in pos.items()],
+                      "orders": [{"ticker": tick[j], "side": -1} for j in pending_sell] +
+                                [{"ticker": tick[j], "side": 1} for j in pending_buy]})
+    return pd.Series(vals[0:], index=dates[first:]), fees_paid, trips
 
 
 def stats(name, v, fees_paid, trips):

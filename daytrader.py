@@ -1,18 +1,19 @@
-"""Paper day trader: runs every 30 minutes on weekdays (Actions -> Day trader) and writes
+"""Paper active trader ("Day trader" page): checked every 30 minutes on weekdays (Actions -> Day trader); writes
 docs/data/dashboard_daytrade.json for docs/daytrade.html.
 
     python daytrader.py            # needs Yahoo Finance
-    python daytrader.py --reset    # start over (the old state is archived in data/daytrade/archive/)
+    python daytrader.py --reset    # start over today (the old state is archived in data/daytrade/archive/)
 
-Rules (config/strategy.json -> daytrade): two sessions with half the money each, European stocks in the European
-day and US-listed stocks in the US day. At the end of each session's first hour it buys the stock that rose most
-since the open and sells it at the close. Nothing is held overnight. Costs as on a normal Saxo account with cash
-kept in each currency: commission 0.08% with each exchange's minimum, 0.03% spread each way, no currency charge;
-27% Danish share tax on each year's net gain.
+Rules (config/strategy.json -> daytrade, tested in research/active_trader.md): it may hold overnight and trades
+whenever a signal fires. A US-listed stock that is above its 200-day average and closes at its highest close in
+20 days is bought at the next open; it is sold at the next open after it closes below its lowest close of the
+previous 10 days. At most 2 stocks at a time; when more qualify, the strongest over 3 months wins.
+Costs as on a normal Saxo account with dollars held in the account: 0.08% commission (at least 1 USD) and 0.05%
+spread each way, no currency charge; 27% Danish share tax on each year's net gain.
 
-A finished session day is booked from the day's hourly bars with the same code as the backtest
-(research/daytrade.py), so a run that GitHub starts late books exactly what a punctual one would have. While a
-session is open, the page shows what the rule holds right now.
+Every run replays the rule from its start date over Yahoo's daily bars with the same code as the backtest
+(research/active_trader.py), so a run GitHub starts late books exactly what a punctual one would have. Close
+signals on the current day are only read after the US close.
 """
 from __future__ import annotations
 
@@ -29,13 +30,11 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "research"))
-import daytrade as bt  # noqa: E402  research/daytrade.py
+import active_trader as at  # noqa: E402  research/active_trader.py
 from trader import markets  # noqa: E402
 
 STATE_DIR = ROOT / "data/daytrade"
 SITE = ROOT / "docs/data/dashboard_daytrade.json"
-CLOSE = {"US": (16, 0), "EU": (17, 35)}  # local close (Xetra 17:30; London 16:30 UK = 17:30 Berlin)
-OPEN = {"US": (9, 30), "EU": (9, 0)}
 
 
 def load(path, default):
@@ -44,7 +43,7 @@ def load(path, default):
 
 def write(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False, default=str) + "\n")
+    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False, default=float) + "\n")
 
 
 def main():
@@ -53,180 +52,140 @@ def main():
     args = ap.parse_args()
     cfg = json.loads((ROOT / "config/strategy.json").read_text())["daytrade"]
     uni = json.loads((ROOT / "config/universe.json").read_text())["tickers"]
-    rule, n = cfg["rule"], cfg["per_session"]
     now = dt.datetime.now(dt.timezone.utc)
+    ny = now.astimezone(ZoneInfo("America/New_York"))
 
     state_path = STATE_DIR / "state.json"
-    if args.reset and state_path.exists():
-        arch = STATE_DIR / "archive" / now.strftime("%Y%m%d-%H%M")
-        arch.mkdir(parents=True, exist_ok=True)
-        for f in STATE_DIR.glob("*.*"):
-            shutil.move(str(f), arch / f.name)
-    half = cfg["capital"] / 2
-    st = load(state_path, None) or {
-        "started": now.date().isoformat(), "year": now.year, "year_start_value": cfg["capital"], "loss_carry": 0.0,
-        "tax_paid": 0.0, "fees": 0.0, "sessions": {s: {"value": half, "nofee": half, "done": None} for s in CLOSE}}
+    st = load(state_path, {})
+    if args.reset or st.get("rule_tag") != cfg["rule_tag"]:
+        if state_path.exists():  # a new rule starts a new paper account; the old one is kept
+            arch = STATE_DIR / "archive" / now.strftime("%Y%m%d-%H%M")
+            arch.mkdir(parents=True, exist_ok=True)
+            for f in STATE_DIR.glob("*.*"):
+                shutil.move(str(f), arch / f.name)
+            print(f"Archived the old day-trader state to {arch.relative_to(ROOT)}")
+        st = {"rule_tag": cfg["rule_tag"], "started": ny.date().isoformat()}
 
-    pool, ccy = bt.pools()
+    ccy = {t: markets.currency(t, m) for t, m in uni.items()}
+    pool = [t for t, m in uni.items() if "." not in t and ccy[t] == "USD"]
     import yfinance as yf
-    fx_syms = markets.fx_symbols({ccy[t] for p in pool.values() for t in p} | {"USD"})
-    fxd = yf.download(fx_syms, period="1mo", interval="1d", auto_adjust=True, progress=False)["Close"]
-    fxd.index = pd.to_datetime(fxd.index).tz_localize(None).normalize()
-    rates = {c: s.ffill() for c, s in markets.dkk_rates(fxd).items()}
+    start_dl = (dt.date.fromisoformat(st["started"]) - dt.timedelta(days=420)).isoformat()
+    parts = {f: [] for f in ("Open", "High", "Low", "Close")}
+    df = yf.download(pool, start=start_dl, auto_adjust=True, progress=False, threads=True)
+    for f in parts:
+        parts[f] = df[f]
+    px = {f: v.copy() for f, v in parts.items()}
+    for f in px:
+        px[f].index = pd.to_datetime(px[f].index).tz_localize(None).normalize()
+    usd = yf.download("DKK=X", start=start_dl, auto_adjust=True, progress=False)["Close"].squeeze()
+    usd.index = pd.to_datetime(usd.index).tz_localize(None).normalize()
+    usd = usd.ffill()
 
-    def fx(c, d):
-        if c == "DKK":
-            return 1.0
-        return float(rates[markets.major(c)].asof(pd.Timestamp(d))) * markets.unit_scale(c)
+    def fx(cur, d):
+        return float(usd.asof(d)) * markets.unit_scale(cur)
 
-    trades_path = STATE_DIR / "trades.csv"
-    trades = pd.read_csv(trades_path) if trades_path.exists() else pd.DataFrame()
-    new_trades, live, movers = [], {}, {}
-    started = dt.date.fromisoformat(st["started"])
-    for sess, tickers in pool.items():
-        tz = ZoneInfo(bt.SESSIONS[sess])
-        px = bt.download(tickers + [bt.MARKET[sess]])
-        days = bt.session_days({f: v.loc[:, ~v.columns.duplicated()] for f, v in px.items()}, bt.SESSIONS[sess])
-        have = [t for t in tickers if t in px["Close"]]
-        local_now = now.astimezone(tz)
-        closed_at = local_now.replace(hour=CLOSE[sess][0], minute=CLOSE[sess][1], second=0, microsecond=0)
-        S = st["sessions"][sess]
-        done = dt.date.fromisoformat(S["done"]) if S["done"] else started - dt.timedelta(days=1)
-        todo = [d for d in sorted(days) if d > done and d >= started and
-                (d < local_now.date() or (d == local_now.date() and local_now >= closed_at + dt.timedelta(minutes=20)))]
-        for d in todo:
-            # year-end tax on the whole account before the first day of a new year is booked
-            if d.year > st["year"]:
-                total = sum(x["value"] for x in st["sessions"].values())
-                taxable = total - st["year_start_value"] - st["loss_carry"]
-                tax = max(0.0, taxable) * bt.TAX
-                st["loss_carry"] = max(0.0, -taxable)
-                for x in st["sessions"].values():  # paid pro rata from both sessions' cash
-                    x["value"] -= tax * x["value"] / total if total else 0
-                st["tax_paid"] += tax
-                st["year"], st["year_start_value"] = d.year, total - tax
-            sub = {k: days[k] for k in sorted(days) if k <= d}
-            log = []
-            v, _ = bt.run_rule(sub, have, ccy, fx, rule, n, cfg.get("filter", False), bt.MARKET[sess], True,
-                               S["value"], log=log, trade_from=d)
-            v0, _ = bt.run_rule(sub, have, ccy, fx, rule, n, cfg.get("filter", False), bt.MARKET[sess], False,
-                                S["nofee"], trade_from=d)
-            S["value"], S["nofee"], S["done"] = float(v.iloc[-1]), float(v0.iloc[-1]), d.isoformat()
-            for t in log:
-                st["fees"] += t["fee_dkk"]
-                new_trades.append({**t, "session": sess, "name": uni.get(t["ticker"], {}).get("name", t["ticker"])})
-            print(f"{sess} {d}: {[(t['ticker'], t['return_pct']) for t in log]} -> {S['value']:,.0f} kr")
-        # today: what the rule holds right now, and the biggest movers since the open
-        today = local_now.date()
-        if today in days and today >= started and today.isoformat() != S["done"]:
-            D = days[today]
-            o, c = D["Open"].reindex(columns=have), D["Close"].reindex(columns=have)
-            # the bar that is still forming is left out: Yahoo stamps hourly bars by their start
-            complete = [ts for ts in c.index if ts + pd.Timedelta(hours=1) <= local_now]
-            if complete:
-                first = c.loc[complete[0]]
-                r = (first / o.iloc[0] - 1).dropna().sort_values(ascending=False)
-                movers[sess] = [{"ticker": t, "name": uni.get(t, {}).get("name", t), "mom_pct": round(r[t] * 100, 2),
-                                 "region": sess} for t in r.index[:5]]
-                if rule == "first-hour momentum" and len(r):
-                    t = r.index[0]
-                    last = float(c.loc[complete[-1], t])
-                    entry = float(first[t])
-                    live[sess] = {"ticker": t, "name": uni.get(t, {}).get("name", t), "shares": None,
-                                  "value": round(S["value"] * last / entry, 2), "pnl_pct": round((last / entry - 1) * 100, 2),
-                                  "entry": entry, "last": last, "currency": ccy[t]}
-
-    if new_trades:
-        trades = pd.concat([trades, pd.DataFrame(new_trades)], ignore_index=True)
-        trades.to_csv(trades_path, index=False)
+    last_day = px["Close"].index[-1].date()
+    us_closed = last_day < ny.date() or ny.hour * 60 + ny.minute >= 16 * 60 + 15
+    log, state = [], {}
+    v, fees, trips = at.simulate(px, ccy, fx, cfg["rule"], cfg["max_stocks"], True, cfg["capital"], log=log,
+                                 start=st["started"], closed_last={t: us_closed for t in pool}, state=state)
+    v0, _, _ = at.simulate(px, ccy, fx, cfg["rule"], cfg["max_stocks"], False, cfg["capital"],
+                           start=st["started"], closed_last={t: us_closed for t in pool})
+    if v.empty:
+        v = pd.Series([cfg["capital"]], index=[pd.Timestamp(st["started"])])
+        v0 = v.copy()
+    total, nofee = float(v.iloc[-1]), float(v0.iloc[-1])
+    st.update({"last_run": now.isoformat(timespec="seconds"), "value": round(total, 2)})
     write(state_path, st)
+    pd.DataFrame(log).to_csv(STATE_DIR / "trades.csv", index=False)
+    pd.DataFrame({"value": v.round(2), "nofee": v0.reindex(v.index).round(2)}).to_csv(STATE_DIR / "equity.csv", index_label="date")
 
-    # equity: one row per date a session finished
-    eq_path = STATE_DIR / "equity.csv"
-    eq = pd.read_csv(eq_path, index_col="date") if eq_path.exists() else pd.DataFrame(columns=["value", "nofee"])
-    last_done = max((x["done"] for x in st["sessions"].values() if x["done"]), default=None)
-    total = sum(x["value"] for x in st["sessions"].values())
-    nofee = sum(x["nofee"] for x in st["sessions"].values())
-    if last_done:
-        eq.loc[last_done] = [round(total, 2), round(nofee, 2)]
-        eq.sort_index().to_csv(eq_path, index_label="date")
-    elif eq.empty:
-        eq.loc[st["started"]] = [total, nofee]
-
-    # the S&P 500 index fund from the America page, same dates, for comparison
-    main_eq = pd.read_csv(ROOT / "data/equity.csv", index_col="date") if (ROOT / "data/equity.csv").exists() else None
+    # yardstick: the America page's S&P 500 fund on the same dates
+    main_eq = pd.read_csv(ROOT / "data/equity.csv", index_col="date")["index"].dropna() if (ROOT / "data/equity.csv").exists() else None
     equity = []
-    for d, r in eq.sort_index().iterrows():
+    for d, x in v.items():
         sp = None
-        if main_eq is not None and "index" in main_eq:
-            s = main_eq["index"].dropna()
-            s = s[s.index <= d]
+        if main_eq is not None:
+            s = main_eq[main_eq.index <= d.strftime("%Y-%m-%d")]
             sp = float(s.iloc[-1]) if len(s) else None
-        equity.append({"date": d, "value": r["value"], "sp500": sp, "nofee": r["nofee"]})
+        equity.append({"date": d.strftime("%Y-%m-%d"), "value": round(float(x), 2), "sp500": sp,
+                       "nofee": round(float(v0.get(d, x)), 2)})
 
-    vals = [e["value"] for e in equity]
     peak, worst = 0.0, 0.0
-    for v in vals:
-        peak = max(peak, v)
-        worst = min(worst, v / peak - 1 if peak else 0)
-    day_pct = (vals[-1] / vals[-2] - 1) * 100 if len(vals) > 1 else 0.0
-    gain = total - st["year_start_value"]
-    accrued = max(0.0, gain - st["loss_carry"]) * bt.TAX
-    holdings = [{"ticker": h["ticker"], "name": f"{h['name']} ({'Europe' if s == 'EU' else 'US'} session)",
-                 "shares": f"in at {h['entry']:.2f}", "value": h["value"], "pnl_pct": h["pnl_pct"]}
-                for s, h in live.items()]
-    recent = trades.tail(300).iloc[::-1] if not trades.empty else pd.DataFrame()
-    log_rows = []
-    for _, t in recent.iterrows():
-        why = f"{'Europe' if t['session'] == 'EU' else 'US'} session: biggest riser in the first hour"
-        log_rows.append({"date": t["date"], "ticker": t["ticker"], "action": "SELL", "shares": 0, "price": t["exit"],
-                         "currency": t["currency"], "value": round(t["invested_dkk"] + t["result_dkk"], 2),
-                         "fee": round(t["fee_dkk"] / 2, 2), "reason": f"Sold at the close: {t['return_pct']:+.2f}% on the day"})
-        log_rows.append({"date": t["date"], "ticker": t["ticker"], "action": "BUY", "shares": 0, "price": t["entry"],
-                         "currency": t["currency"], "value": t["invested_dkk"], "fee": round(t["fee_dkk"] / 2, 2), "reason": why})
-    research = load(ROOT / "research/daytrade.json", None)
+    for x in v:
+        peak = max(peak, x)
+        worst = min(worst, x / peak - 1)
+    day_pct = (v.iloc[-1] / v.iloc[-2] - 1) * 100 if len(v) > 1 else 0.0
+    gain = total - state.get("tax_year_start", cfg["capital"])
+    accrued = max(0.0, gain - state.get("loss_carry", 0.0)) * at.TAX
+    name = lambda t: uni.get(t, {}).get("name", t)  # noqa: E731
+    holdings = [{"ticker": p["ticker"], "name": f"{name(p['ticker'])}, since {p['since']}", "shares": round(p["shares"], 2),
+                 "value": round(p["value_dkk"], 2), "pnl_pct": round((p["price"] / p["entry"] - 1) * 100, 2)}
+                for p in state.get("positions", [])]
+    pending = [{"ticker": o["ticker"], "name": name(o["ticker"]), "side": o["side"],
+                "budget_dkk": round(total / cfg["max_stocks"], 2) if o["side"] > 0 else None,
+                "reason": "Closed at its highest close in 20 days, above its 200-day average" if o["side"] > 0
+                else "Closed below its lowest close of the previous 10 days"} for o in state.get("orders", [])]
+    rows = []
+    for t in reversed(log):
+        rows.append({"date": t["exit_date"], "ticker": t["ticker"], "action": "SELL", "shares": 0, "price": t["exit"],
+                     "currency": "USD", "value": None, "fee": None,
+                     "reason": f"{t['why'].capitalize()}: {t['return_pct']:+.1f}% since {t['entry_date']}, {t['result_dkk']:+,.0f} kr"})
+        rows.append({"date": t["entry_date"], "ticker": t["ticker"], "action": "BUY", "shares": 0, "price": t["entry"],
+                     "currency": "USD", "value": None, "fee": None, "reason": "20-day high above the 200-day average"})
+    for p in state.get("positions", []):
+        rows.insert(0, {"date": p["since"], "ticker": p["ticker"], "action": "BUY", "shares": round(p["shares"], 2),
+                        "price": p["entry"], "currency": "USD", "value": None, "fee": None,
+                        "reason": "20-day high above the 200-day average (still held)"})
+    rows.sort(key=lambda r: r["date"], reverse=True)
+
+    # the stocks nearest a buy signal now: above the 200-day average, ranked by how close they are to a 20-day high
+    c = px["Close"].ffill()
+    sma200, hi20 = c.rolling(200).mean().iloc[-1], c.rolling(20).max().iloc[-1]
+    near = ((c.iloc[-1] / hi20 - 1) * 100)[(c.iloc[-1] > sma200)].dropna().sort_values(ascending=False)
+    ranking = [{"ticker": t, "name": name(t), "mom_pct": round(float(near[t]), 2), "region": "US"} for t in near.index[:5]]
+
+    research = load(ROOT / "research/active_trader.json", None)
     table = None
     if research:
-        by = {}
+        nof = {r["name"].replace(", NO COSTS", ""): r for r in research if not r["costs"]}
+        cell = lambda x: "–" if x is None else f"{x:+.1f}%"  # noqa: E731
+        trs = []
         for r in research:
-            if r["rule"] == "hold":
+            if not r["costs"] or r["list"] != "US-listed":
                 continue
-            key = (r["rule"], r["n"], r["filter"])
-            by.setdefault(key, {})["nofee" if not r["costs"] else int(r.get("capital", 10000))] = r
-        rows = []
-        for (rl, k, f), d in sorted(by.items(), key=lambda kv: -(kv[1].get("nofee", {}).get("cagr_pct", -999))):
-            name = f"{rl}, {k} per session" + (", market filter" if f else "")
-            cell = lambda x: "–" if x is None else f"{x:+.1f}%"  # noqa: E731
-            rows.append({"cells": [name, cell(d.get("nofee", {}).get("cagr_pct")), cell(d.get(100000, {}).get("cagr_pct")),
-                                   cell(d.get(10000, {}).get("cagr_pct")), cell(d.get(10000, {}).get("max_drawdown_pct"))],
-                         "chosen": rl == rule and k == n and f == cfg.get("filter", False)})
+            trs.append({"cells": [r["name"].replace(", US-listed", ""), cell(r["cagr_pct"]), cell(nof.get(r["name"], {}).get("cagr_pct")),
+                                  cell(r["cagr_2012_2018_pct"]), cell(r["cagr_2019_now_pct"]), cell(r["max_drawdown_pct"]),
+                                  f"{r['trades_per_week']:.1f}"],
+                        "chosen": r["rule"] == cfg["rule"] and r["K"] == cfg["max_stocks"]})
         hold = next((r for r in research if r["rule"] == "hold"), None)
-        table = {"intro": "Every rule tested on two years of hourly bars, yearly returns. The first column is the rule "
-                          "with no fees at all: its raw edge. The others pay Saxo's commission with its minimum per "
-                          "trade and the spread, and the 27% tax."
-                          + (f" Holding the two markets without trading made {hold['cagr_pct']:+.1f}% a year." if hold else ""),
-                 "headers": ["Rule", "No fees", "100,000 kr", "10,000 kr", "Worst drop at 10,000 kr"], "rows": rows}
+        table = {"intro": "Every rule tested on US-listed stocks from 2012 to 2026, yearly returns after Saxo's fees and "
+                          "the 27% tax, with the same rule without fees beside it. The more a rule trades, the more the "
+                          "fees take: the mean-reversion rules trade 2-4 times a week and lose most of their edge."
+                          + (f" Holding the S&P 500 made {hold['cagr_pct']:+.1f}% a year." if hold else "")
+                          + " Today's stock list flatters every rule.",
+                 "headers": ["Rule", "After fees", "No fees", "2012–2018", "2019–2026", "Worst drop", "Trades a week"],
+                 "rows": trs}
+
     site = {
-        "generated_at": now.isoformat(timespec="seconds").replace("+00:00", "Z"), "as_of": last_done or st["started"],
-        "demo": False, "config": {"starting_cash": cfg["capital"]}, "rules": {k: v for k, v in cfg.items() if not k.startswith("_")},
+        "generated_at": now.isoformat(timespec="seconds").replace("+00:00", "Z"), "as_of": str(last_day), "demo": False,
+        "config": {"starting_cash": cfg["capital"]}, "rules": {k: x for k, x in cfg.items() if not k.startswith("_")},
         "why": cfg.get("_note"),
-        "strategy": {"id": "daytrade", "label": cfg["label"], "cash": round(total, 2), "started": st["started"],
+        "strategy": {"id": "daytrade", "label": cfg["label"], "cash": round(state.get("cash", total), 2), "started": st["started"],
                      "stats": {"value": round(total, 2), "total_return_pct": round((total / cfg["capital"] - 1) * 100, 2),
-                               "day_pct": round(day_pct, 2), "max_drawdown_pct": round(worst * 100, 1), "days": len(vals)},
-                     "holdings": holdings, "pending": [],
-                     "costs": {"commission": round(st["fees"], 2), "fx": 0.0, "slippage": 0.0},
-                     "costs_total": round(st["fees"], 2), "tax_paid": round(st["tax_paid"], 2),
+                               "day_pct": round(day_pct, 2), "max_drawdown_pct": round(worst * 100, 1), "days": len(v)},
+                     "holdings": holdings, "pending": pending,
+                     "costs": {"commission": round(fees, 2), "fx": 0.0, "slippage": 0.0}, "costs_total": round(fees, 2),
                      "tax_accrued": round(accrued, 2), "after_tax_value": round(total - accrued, 2), "nofee_value": round(nofee, 2)},
-        "ranking": movers.get("US") or movers.get("EU") or [],
-        "ranking_title": "Biggest risers in today's first hour",
-        "ranking_label": "Since the open",
-        "ranking_note": ("The rule buys the top stock of each session at the end of its first hour (10:00 Danish time "
-                         "for Europe, 16:30 for the US) and sells it at that session's close. The list shows the "
-                         + ("US" if movers.get("US") else "European") + " session."),
-        "equity": equity, "trades": log_rows, "research_table": table,
+        "ranking": ranking, "ranking_title": "Closest to a buy signal", "ranking_label": "Below 20-day high",
+        "ranking_note": ("A stock is bought when it closes at its highest close in 20 days while above its 200-day average "
+                         "(0% in this list), and sold after it closes below its lowest close of the previous 10 days. "
+                         "Signals are read at the US close and traded at the next open; the page is updated every 30 minutes."),
+        "equity": equity, "trades": rows, "research_table": table,
     }
     write(SITE, site)
-    print(f"Value {total:,.0f} kr (without fees {nofee:,.0f} kr), {len(new_trades)} new round trips, live: {list(live)}")
+    print(f"Value {total:,.0f} kr (without fees {nofee:,.0f} kr), {trips} trades, holding "
+          f"{[p['ticker'] for p in state.get('positions', [])]}, orders {[(o['ticker'], o['side']) for o in state.get('orders', [])]}")
 
 
 if __name__ == "__main__":
