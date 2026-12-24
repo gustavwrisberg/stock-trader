@@ -1,4 +1,4 @@
-/* Max return page. Reads data/dashboard_max.json written by run.py every weekday. */
+/* One-portfolio pages (Max return, Weekly momentum). <body data-file="..."> names the data file run.py writes. */
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s);
@@ -27,7 +27,7 @@
   const eur = (v) => v == null ? "–" : "€" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   let D;
-  fetch("data/dashboard_max.json?v=" + Date.now())
+  fetch((document.body.dataset.file || "data/dashboard_max.json") + "?v=" + Date.now())
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => { D = d; render(); })
     .catch((e) => {
@@ -39,9 +39,9 @@
 
   function rebased() {
     // the S&P 500 fund from the America page, scaled to start at the same 10,000 kr on the day Max return started
-    const rows = D.equity.filter((r) => r.max != null);
+    const rows = D.equity.map((r) => ({ ...r, value: r.value != null ? r.value : r.max })).filter((r) => r.value != null);
     const base = rows.length && rows[0].sp500 ? rows[0].sp500 : null;
-    return rows.map((r) => ({ date: r.date, max: r.max, sp500: base && r.sp500 != null ? r.sp500 / base * D.config.starting_cash : null }));
+    return rows.map((r) => ({ date: r.date, max: r.value, sp500: base && r.sp500 != null ? r.sp500 / base * D.config.starting_cash : null }));
   }
 
   function render() {
@@ -52,11 +52,11 @@
     const rows = rebased();
     const spNow = rows.length ? rows[rows.length - 1].sp500 : null;
     const spRet = spNow ? (spNow / D.config.starting_cash - 1) * 100 : null;
-    const first = (s.pending.find((o) => o.side > 0) || s.holdings[0] || {});
-    const mode = first.name || first.ticker || "the top-ranked stock";
+    const buys = s.pending.filter((o) => o.side > 0).map((o) => o.name || o.ticker);
+    const mode = buys.length ? buys.join(" and ") : (s.holdings[0] || {}).name || "the top-ranked stock";
     $("#verdict").textContent = !st.days || st.days < 2
       ? `Day one. All ${money(D.config.starting_cash)} goes into ${mode}.`
-      : `Max return is ${pct(st.total_return_pct)}` + (spRet != null ? `, against ${pct(spRet)} for the S&P 500 fund.` : ".");
+      : `${s.label} is ${pct(st.total_return_pct)}` + (spRet != null ? `, against ${pct(spRet)} for the S&P 500 fund.` : ".");
 
     // race
     const tb = $("#race tbody");
@@ -64,7 +64,7 @@
     const dd = (a) => { let pk = -1e9, w = 0; for (const v of a) { pk = Math.max(pk, v); w = Math.min(w, v / pk - 1); } return w * 100; };
     const spDay = spEq.length > 1 ? (spEq[spEq.length - 1] / spEq[spEq.length - 2] - 1) * 100 : 0;
     tb.replaceChildren(
-      el("tr", {}, el("td", {}, el("span", { class: "key", style: "border-color:var(--momentum)" }), "Max return"),
+      el("tr", {}, el("td", {}, el("span", { class: "key", style: "border-color:var(--momentum)" }), D.strategy.label),
         el("td", { class: "num big", text: money(st.value) }), el("td", { class: "num big " + cls(st.total_return_pct), text: pct(st.total_return_pct, 2) }),
         el("td", { class: "num " + cls(st.day_pct), text: pct(st.day_pct, 2) }), el("td", { class: "num hide-sm", text: money(s.after_tax_value) }),
         el("td", { class: "num hide-sm", text: money(s.costs_total) }), el("td", { class: "num hide-sm", text: pct(st.max_drawdown_pct) })),
@@ -82,7 +82,7 @@
 
   function chart(rows) {
     const host = $("#chart"); host.replaceChildren();
-    const series = [{ id: "sp500", label: "S&P 500 index fund", c: "--spy", dash: true }, { id: "max", label: "Max return", c: "--momentum" }];
+    const series = [{ id: "sp500", label: "S&P 500 index fund", c: "--spy", dash: true }, { id: "max", label: D.strategy.label, c: "--momentum" }];
     $("#legend").replaceChildren(...series.slice().reverse().map((s) => el("span", { class: s.dash ? "dash" : "", style: `--c:var(${s.c})`, text: s.label })));
     if (!rows.length) return;
     const W = host.clientWidth || 800, H = host.clientHeight || 340, m = { l: 56, r: 90, t: 10, b: 26 };
@@ -136,16 +136,24 @@
   }
 
   function ranking() {
-    const next = new Date(D.as_of + "T12:00:00Z"); next.setUTCMonth(next.getUTCMonth() + 1, 1);
+    const r = D.rules || {}, weekly = r.rebalance === "weekly";
+    const next = new Date(D.as_of + "T12:00:00Z");
+    if (weekly) next.setUTCDate(next.getUTCDate() + ((8 - next.getUTCDay()) % 7 || 7)); else next.setUTCMonth(next.getUTCMonth() + 1, 1);
     const top = D.ranking || [];
     const held = (D.strategy.holdings[0] || {}).ticker;
-    $("#signal").textContent = top.length ? `${top[0].name} leads, ${pct(top[0].mom_pct, 0)} in a year` : "No stock passes the trend filter";
+    $("#signal").textContent = top.length ? `${top[0].name} leads, ${pct(top[0].mom_pct, 0)} in a year` : (r.trend_filter ? "No stock passes the trend filter" : "No ranking yet");
     $("#signal-table").replaceChildren(
       el("thead", {}, el("tr", {}, el("th", { text: "Rank" }), el("th", { text: "Stock" }), el("th", { class: "num", text: "12-1 month, in kr" }))),
       el("tbody", {}, top.map((r, i) => el("tr", {},
         el("td", { text: i + 1 }), el("td", {}, el("span", { class: "tick", text: r.ticker }), el("span", { class: "name", text: (r.name || "") + (r.ticker === held ? " (held)" : "") })),
         el("td", { class: "num " + cls(r.mom_pct), text: pct(r.mom_pct, 0) })))));
-    $("#signal-note").textContent = `Momentum is the price change from 12 months ago to 1 month ago, in kroner, among stocks above their own 200-day average. The holding switches only at a monthly check; next check: first trading day of ${next.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}.`;
+    const keep = r.keep_while_rank_within && r.holdings && r.keep_while_rank_within > r.holdings
+      ? ` A holding is kept while it ranks in the top ${r.keep_while_rank_within}.` : "";
+    $("#signal-note").textContent = `Momentum is the price change from 12 months ago to 1 month ago, in kroner` +
+      (r.trend_filter ? ", among stocks above their own 200-day average." : ".") + keep +
+      ` It trades only at the ${weekly ? "weekly" : "monthly"} check; next check: ` +
+      (weekly ? `the first trading day of the week of ${next.toLocaleDateString("en-GB", { day: "numeric", month: "long" })}.`
+        : `first trading day of ${next.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}.`);
   }
 
   function log() {
@@ -162,18 +170,13 @@
 
   function research() {
     $("#why").textContent = D.why || "";
-    const R = D.research;
-    if (!R || !R.rows) return;
-    $("#research-intro").textContent = "Every rule tested, from 10,000 kr with Saxo's fees, currency costs and the 17% ASK tax. Yearly returns. Leveraged funds are simulated before they existed. The stock-picking rows only start in 2012, so they miss the 2000 and 2008 crashes.";
-    const chosen = "Top 1 stock, 12-1 month momentum, monthly";
+    const T = D.research_table;
+    if (!T) return;
+    $("#research-intro").textContent = T.intro;
     $("#research-table").replaceChildren(
-      el("thead", {}, el("tr", {}, el("th", { text: "Rule" }), el("th", { class: "num", text: "1986–2026" }), el("th", { class: "num", text: "2000–2010" }),
-        el("th", { class: "num", text: "2011–2026" }), el("th", { class: "num hide-sm", text: "Worst drop" }), el("th", { class: "num hide-sm", text: "Worst year" }))),
-      el("tbody", {}, R.rows.map((r) => el("tr", { class: r.name === chosen ? "chosen" : "" },
-        el("td", {}, r.name, r.name === chosen ? el("span", { class: "pill", text: "Chosen" }) : null,
-          /[23]x/.test(r.name) ? el("span", { class: "pill", text: "Leveraged: left out" }) : null),
-        el("td", { class: "num", text: r.cagr_2000_2010_pct == null ? "–" : pct(r.cagr_pct) }),
-        el("td", { class: "num", text: pct(r.cagr_2000_2010_pct) }), el("td", { class: "num", text: pct(r.cagr_2011_now_pct) }),
-        el("td", { class: "num hide-sm", text: pct(r.max_drawdown_pct, 0) }), el("td", { class: "num hide-sm", text: pct(r.worst_year_pct, 0) })))));
+      el("thead", {}, el("tr", {}, T.headers.map((h, i) => el("th", { class: i ? "num" + (i > 3 ? " hide-sm" : "") : "", text: h })))),
+      el("tbody", {}, T.rows.map((r) => el("tr", { class: r.chosen ? "chosen" : "" },
+        r.cells.map((c, i) => i ? el("td", { class: "num" + (i > 3 ? " hide-sm" : ""), text: c })
+          : el("td", {}, c, r.chosen ? el("span", { class: "pill", text: "Chosen" }) : null, r.tag ? el("span", { class: "pill", text: r.tag }) : null))))));
   }
 })();

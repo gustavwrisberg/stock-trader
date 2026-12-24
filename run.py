@@ -31,10 +31,12 @@ ROOT = Path(__file__).resolve().parent
 SCHEMA = 2
 # Two books of three portfolios each. "America" ranks only American stocks (region Americas) and holds the
 # S&P 500 fund; "Worldwide" ranks every stock on the list and spreads its index money over regional funds.
-STRATS = ("skill", "momentum", "index", "w_skill", "w_momentum", "w_index", "max")
+STRATS = ("skill", "momentum", "index", "w_skill", "w_momentum", "w_index", "max", "weekly")
+# one-portfolio pages: portfolio id -> its section in config/strategy.json
+SINGLES = {"max": "max_return", "weekly": "weekly"}
 LABELS = {"skill": "Skill-scored", "momentum": "Momentum only", "index": "S&P 500 index fund",
           "w_skill": "Skill-scored worldwide", "w_momentum": "Momentum worldwide", "w_index": "World index funds",
-          "max": "Max return"}
+          "max": "Max return", "weekly": "Weekly momentum"}
 BOOKS = {"america": ("skill", "momentum", "index"), "world": ("w_skill", "w_momentum", "w_index")}
 
 
@@ -115,11 +117,12 @@ def world_index_orders(p, total, as_of, day, spec, mk, est_cost_fund):
     return orders
 
 
-def max_orders(p, ranked, rows, mcfg, total, est_cost, as_of, day):
-    """Max return: one stock, the top of the momentum ranking (trend filter on), switched on the first run of
-    each month. Orders left from an earlier rule for something that isn't a ranked stock are dropped."""
+def single_orders(p, ranked, rows, mcfg, total, est_cost, as_of, day, rebalance):
+    """A one-portfolio page: momentum ranking of its own pool, checked on the first run of each week or month
+    (and on day one). Orders for something no longer in the pool are dropped."""
     p["pending"] = [o for o in p["pending"] if o["ticker"] in rows]
-    pk = f"{day.year}-{day.month:02d}"
+    iso = day.isocalendar()
+    pk = f"{iso[0]}-W{iso[1]:02d}" if rebalance == "weekly" else f"{day.year}-{day.month:02d}"
     new_period = p.get("last_period") != pk or not p["positions"]
     if p["pending"] or not new_period:
         return []
@@ -128,6 +131,47 @@ def max_orders(p, ranked, rows, mcfg, total, est_cost, as_of, day):
         o["reason"] = o["reason"].replace("top 1 ", "top ")
     p["last_period"] = pk
     return orders
+
+
+def research_table(sid: str):
+    """The backtest table a one-portfolio page shows, from the research file behind its rule."""
+    pct = lambda v, d=1: "–" if v is None else f"{v:+.{d}f}%"  # noqa: E731
+    if sid == "max":
+        R = load_json(ROOT / "research/max_return.json", None)
+        if not R:
+            return None
+        chosen = "Top 1 stock, 12-1 month momentum, monthly"
+        return {"intro": "Every rule tested, from 10,000 kr with Saxo's fees, currency costs and the 17% ASK tax. Yearly returns. "
+                         "Leveraged funds are simulated before they existed. The stock-picking rows only start in 2012, so they "
+                         "miss the 2000 and 2008 crashes.",
+                "headers": ["Rule", "1986–2026", "2000–2010", "2011–2026", "Worst drop", "Worst year"],
+                "rows": [{"cells": [r["name"], pct(r["cagr_pct"]) if r.get("cagr_2000_2010_pct") is not None else "–",
+                                    pct(r.get("cagr_2000_2010_pct")), pct(r.get("cagr_2011_now_pct")),
+                                    pct(r.get("max_drawdown_pct"), 0), pct(r.get("worst_year_pct"), 0)],
+                          "chosen": r["name"] == chosen,
+                          "tag": "Leveraged: left out" if any(x in r["name"] for x in ("2x", "3x")) else None}
+                         for r in R["rows"]]}
+    if sid == "weekly":
+        R = load_json(ROOT / "research/trade_frequency.json", None)
+        if not R:
+            return None
+        chosen = "2 stocks, weekly, keep top 4, 12-1 month"
+        a = {r["name"]: r for r in R if r["list"] == "2011 S&P 100"}
+        b = {r["name"]: r for r in R if r["list"] != "2011 S&P 100"}
+        avg = {f: sum(r["cagr_pct"] for r in a.values() if r["freq"] == f) / max(1, sum(1 for r in a.values() if r["freq"] == f))
+               for f in ("weekly", "monthly", "quarterly")}
+        names = sorted(a, key=lambda n: -a[n]["cagr_pct"])[:15]
+        if chosen not in names:
+            names.append(chosen)
+        return {"intro": f"72 momentum rules tested from 2012 with Saxo's fees and the 17% ASK tax. On the 2011 S&P 100 list the "
+                         f"average weekly rule made {avg['weekly']:.1f}% a year, monthly {avg['monthly']:.1f}% and quarterly "
+                         f"{avg['quarterly']:.1f}%: trading weekly mostly pays the broker. Below, the 15 best rules and the one used here. "
+                         "Today's American list flatters every rule because today's winners are on it.",
+                "headers": ["Rule", "2011 S&P 100 list", "Today's American list", "Worst drop", "Costs a year"],
+                "rows": [{"cells": [n, pct(a[n]["cagr_pct"]), pct(b.get(n, {}).get("cagr_pct")),
+                                    pct(a[n]["max_drawdown_pct"], 0), f"{a[n]['costs_pct_per_year']:.1f}%"],
+                          "chosen": n == chosen} for n in names]}
+    return None
 
 
 def period_key(day: pd.Timestamp, rebalance: str) -> str:
@@ -157,7 +201,6 @@ def main() -> None:
     site_json = ROOT / ("demo/dashboard.json" if args.demo else "docs/data/dashboard.json")
     site_json_world = site_json.with_name("dashboard_world.json")
     world_funds = broker["world_index"]["funds"]
-    mx = cfg["max_return"]
     state_dir.mkdir(parents=True, exist_ok=True)
 
     # ── 1. Market data ────────────────────────────────────────────────────────
@@ -305,15 +348,20 @@ def main() -> None:
             est_cost[t] = px * r * (1 + cm.fx_pct(ccy[t]) + cm.slippage_pct) + \
                 cm.min_commission_dkk(ccy[t], r, mk.rate("EUR", as_of_ts))
 
-    # Max return: its own ranking of every stock on the list, momentum only, trend filter on
-    mcfg = copy.deepcopy(cfg)
-    mcfg.update({"holdings": mx["holdings"], "keep_while_rank_within": mx["keep_while_rank_within"]})
-    mcfg["momentum"]["trend_filter"] = mx.get("trend_filter", True)
-    max_rows = {t: dict(r) for t, r in rows.items() if t not in mx.get("exclude", {})}
-    max_ranked = rank_universe(max_rows, mcfg)["momentum"]
-    max_pick = [{"ticker": t, "name": max_rows[t].get("name"), "mom_pct": round(max_rows[t]["mom_pct"], 1),
-                 "region": region_of[t], "currency": ccy.get(t)} for t in max_ranked[:5]]
-    print("Max return ranking: " + ", ".join(f"{x['ticker']} {x['mom_pct']:+.0f}%" for x in max_pick))
+    # one-portfolio pages: each ranks its own pool on momentum alone
+    single = {}
+    for sid, key in SINGLES.items():
+        sc = cfg[key]
+        mcfg = copy.deepcopy(cfg)
+        mcfg.update({"holdings": sc["holdings"], "keep_while_rank_within": sc["keep_while_rank_within"]})
+        mcfg["momentum"]["trend_filter"] = sc.get("trend_filter", False)
+        pool = {t: dict(r) for t, r in rows.items() if t not in sc.get("exclude", {})
+                and (sc.get("pool", "all") == "all" or region_of[t] == sc["pool"])}
+        ranked = rank_universe(pool, mcfg)["momentum"]
+        pick = [{"ticker": t, "name": pool[t].get("name"), "mom_pct": round(pool[t]["mom_pct"], 1),
+                 "region": region_of[t], "currency": ccy.get(t)} for t in ranked[:5]]
+        single[sid] = {"cfg": sc, "mcfg": mcfg, "rows": pool, "ranked": ranked, "pick": pick}
+        print(f"{LABELS[sid]} ranking: " + ", ".join(f"{x['ticker']} {x['mom_pct']:+.0f}%" for x in pick))
 
     def est_cost_fund(t):
         px = mk.last_close(t, as_of_ts)
@@ -330,7 +378,7 @@ def main() -> None:
         since = pd.Timestamp(p["last_run"]) if p["last_run"] else as_of_ts
         for e in pf.apply_corporate_actions(p, mk, since, as_of_ts):
             events.append({"strategy": label, **e})
-        if sid == "max":  # orders from the earlier fund rule are not filled
+        if sid in SINGLES:  # orders for something that isn't a stock on the list (an earlier rule's fund) are not filled
             p["pending"] = [o for o in p["pending"] if o["ticker"] in universe["tickers"]]
         events += pf.fill_pending(p, mk, label)
         if as_of_ts.year > p["year"]:
@@ -343,8 +391,10 @@ def main() -> None:
         if cover:
             p["pending"].append(cover)
         total = pf.value(p, mk, as_of_ts)
-        if sid == "max":
-            new = max_orders(p, max_ranked, max_rows, mcfg, total, est_cost, as_of, as_of_ts)  # may drop stale orders
+        if sid in SINGLES:
+            g = single[sid]
+            new = single_orders(p, g["ranked"], g["rows"], g["mcfg"], total, est_cost, as_of, as_of_ts,
+                                g["cfg"].get("rebalance", "monthly"))  # may drop stale orders
             p["pending"] = p["pending"] + new
         elif sid == "w_index":
             p["pending"] += world_index_orders(p, total, as_of, as_of_ts, broker["world_index"], mk, est_cost_fund)
@@ -425,7 +475,7 @@ def main() -> None:
             "costs": costs, "costs_total": round(sum(costs.values()) - costs["tax"], 2), "tax_paid": costs["tax"],
             "dividends_net": round(p["dividends_net"], 2), "tax_accrued": round(accrued, 2),
             "after_tax_value": round(total - accrued, 2),
-            "next_rebalance": "monthly" if sid == "max" else ("yearly" if sid == "w_index" else None) if kind(sid) == "index"
+            "next_rebalance": cfg[SINGLES[sid]].get("rebalance", "monthly") if sid in SINGLES else ("yearly" if sid == "w_index" else None) if kind(sid) == "index"
             else cfg.get("rebalance", "monthly"),
         })
 
@@ -471,18 +521,20 @@ def main() -> None:
         out_path = site_json if book == "america" else site_json_world
         write_json(out_path, dashboard)
         print(f"Wrote {out_path.relative_to(ROOT)}: {len(recent)} trades, {len(book_alerts)} alerts")
-    # Max return page: its own small dashboard
-    ms = next(s for s in strategies if s["id"] == "max")
-    mt = tdf[tdf["strategy"] == LABELS["max"]] if not tdf.empty and "strategy" in tdf else pd.DataFrame()
-    max_research = load_json(ROOT / "research/max_return.json", None)
-    eq_max = eq[["max", "index"]][eq["max"].notna()]
-    write_json(site_json.with_name("dashboard_max.json"), {
-        **base, "book": "max", "strategy": ms, "ranking": max_pick,
-        "rules": {k: v for k, v in mx.items() if not k.startswith("_")}, "why": mx.get("_note"),
-        "equity": [{"date": d, "max": r["max"], "sp500": None if pd.isna(r["index"]) else r["index"]} for d, r in eq_max.iterrows()],
-        "trades": mt.tail(200).iloc[::-1].to_dict(orient="records") if not mt.empty else [],
-        "research": max_research,
-    })
+    # one-portfolio pages: their own small dashboards
+    for sid, key in SINGLES.items():
+        sc = cfg[key]
+        ms = next(x for x in strategies if x["id"] == sid)
+        mt = tdf[tdf["strategy"] == LABELS[sid]] if not tdf.empty and "strategy" in tdf else pd.DataFrame()
+        eq_s = eq[[sid, "index"]][eq[sid].notna()]
+        write_json(site_json.with_name(f"dashboard_{sid}.json"), {
+            **base, "book": sid, "strategy": ms, "ranking": single[sid]["pick"],
+            "rules": {k: v for k, v in sc.items() if not k.startswith("_")}, "why": sc.get("_note"),
+            "equity": [{"date": d, "value": r[sid], "sp500": None if pd.isna(r["index"]) else r["index"]}
+                       for d, r in eq_s.iterrows()],
+            "trades": mt.tail(200).iloc[::-1].to_dict(orient="records") if not mt.empty else [],
+            "research_table": research_table(sid),
+        })
     print(f"{len(events)} events today, {len(alerts)} alerts")
     for s in strategies:
         print(f"  {s['label']:<24} {s['stats'].get('value', 0):>10,.2f} kr  pending {[o['ticker'] for o in s['pending']]}")
