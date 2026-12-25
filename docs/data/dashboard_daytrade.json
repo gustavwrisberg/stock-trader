@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T14:33:12Z",
+ "generated_at": "2026-12-25T20:25:53Z",
  "as_of": "2026-12-24",
  "demo": false,
  "config": {
@@ -55,12 +55,6 @@
  },
  "ranking": [
   {
-   "ticker": "AMZN",
-   "name": "Amazon",
-   "mom_pct": 0.0,
-   "region": "US"
-  },
-  {
    "ticker": "BRK-B",
    "name": "Berkshire Hathaway",
    "mom_pct": 0.0,
@@ -81,6 +75,12 @@
   {
    "ticker": "SHOP",
    "name": "Shopify",
+   "mom_pct": 0.0,
+   "region": "US"
+  },
+  {
+   "ticker": "MA",
+   "name": "Mastercard",
    "mom_pct": 0.0,
    "region": "US"
   }
