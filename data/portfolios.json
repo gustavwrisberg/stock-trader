@@ -30,7 +30,7 @@
   },
   "pending": [],
   "started": "2026-11-23",
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "last_period": "2026-Q4",
   "year": 2026,
   "year_start_value": 10000.0,
@@ -75,7 +75,7 @@
   },
   "pending": [],
   "started": "2026-11-23",
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "last_period": "2026-Q4",
   "year": 2026,
   "year_start_value": 10000.0,
@@ -102,7 +102,7 @@
   },
   "pending": [],
   "started": "2026-11-23",
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "last_period": null,
   "year": 2026,
   "year_start_value": 10000.0,
@@ -147,7 +147,7 @@
   },
   "pending": [],
   "started": "2026-12-09",
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "last_period": "2026-Q4",
   "year": 2026,
   "year_start_value": 10000.0,
@@ -192,7 +192,7 @@
   },
   "pending": [],
   "started": "2026-12-09",
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "last_period": "2026-Q4",
   "year": 2026,
   "year_start_value": 10000.0,
@@ -237,7 +237,7 @@
   },
   "pending": [],
   "started": "2026-12-09",
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "last_period": "2026",
   "year": 2026,
   "year_start_value": 10000.0,
@@ -264,7 +264,7 @@
   },
   "pending": [],
   "started": "2026-12-09",
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "last_period": "2026-12",
   "year": 2026,
   "year_start_value": 10000.0,
@@ -284,22 +284,22 @@
   "positions": {},
   "pending": [
    {
-    "ticker": "KO",
+    "ticker": "SEPL.L",
     "side": 1,
-    "placed": "2026-12-23",
+    "placed": "2026-12-24",
     "budget_dkk": 5000.0,
-    "reason": "New entry: rank #1, +50% 12-1m momentum"
+    "reason": "New entry: rank #1, +210% 12-1m momentum"
    },
    {
-    "ticker": "CNQ",
+    "ticker": "ASX",
     "side": 1,
-    "placed": "2026-12-23",
+    "placed": "2026-12-24",
     "budget_dkk": 5000.0,
-    "reason": "New entry: rank #2, +47% 12-1m momentum"
+    "reason": "New entry: rank #2, +106% 12-1m momentum"
    }
   ],
   "started": "2026-12-23",
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "last_period": "2026-W52",
   "year": 2026,
   "year_start_value": 10000.0,
@@ -312,37 +312,36 @@
    "tax": 0.0
   },
   "dividends_net": 0.0,
-  "deposits": 10000.0
+  "deposits": 10000.0,
+  "rule": "weekly-world-v1"
  },
  "wk_skill": {
-  "cash": 10000.0,
-  "positions": {},
-  "pending": [
-   {
-    "ticker": "8766.T",
-    "side": 1,
-    "placed": "2026-12-23",
-    "budget_dkk": 5000.0,
-    "reason": "New entry: rank #1, skill score 9.4 (Exceptional), +60% 12-1m momentum"
+  "cash": 5.557517732925589,
+  "positions": {
+   "8766.T": {
+    "shares": 202,
+    "cost_dkk": 5090.441036300397,
+    "entry_price": 579.4896122131347,
+    "entry_date": "2026-12-24"
    },
-   {
-    "ticker": "8725.T",
-    "side": 1,
-    "placed": "2026-12-23",
-    "budget_dkk": 5000.0,
-    "reason": "New entry: rank #2, skill score 10.0 (Exceptional), +47% 12-1m momentum"
+   "8725.T": {
+    "shares": 22,
+    "cost_dkk": 4904.001445966677,
+    "entry_price": 5124.561,
+    "entry_date": "2026-12-24"
    }
-  ],
+  },
+  "pending": [],
   "started": "2026-12-23",
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "last_period": "2026-W52",
   "year": 2026,
   "year_start_value": 10000.0,
   "loss_carry": 0.0,
   "costs": {
-   "commission": 0.0,
-   "fx_fee": 0.0,
-   "slippage": 0.0,
+   "commission": 69.10673488676548,
+   "fx_fee": 24.751460716659125,
+   "slippage": 4.947818234213905,
    "withholding": 0.0,
    "tax": 0.0
   },
