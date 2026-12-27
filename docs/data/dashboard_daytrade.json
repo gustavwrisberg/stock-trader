@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T10:58:50Z",
+ "generated_at": "2026-12-27T11:07:37Z",
  "as_of": "2026-12-24",
  "demo": false,
  "config": {
@@ -11,47 +11,48 @@
   "max_stocks": 2,
   "capital": 10000,
   "rule_tag": "breakout-v1",
-  "account": "normal Saxo account with dollars held (no currency charge per trade), 27% share tax"
+  "account": "normal Saxo account with dollars held (no currency charge per trade), 27% share tax",
+  "after_hours_spread_pct": 0.15
  },
- "why": "The Day trader page: always on, may hold overnight, and trades whenever a signal fires instead of on a calendar. A US-listed stock above its 200-day average that closes at its highest close in 20 days is bought at the next open; it is sold at the next open after it closes below its lowest close of the previous 10 days, so winners run and losers are cut. At most 2 stocks at a time. In research/active_trader.md this was the best always-on rule after fees: 25.0% a year 2012-2026 on today's US-listed stocks (the S&P 500 made 16.5%), with about one trade every two weeks and a worst drop of 52%. The rules that trade more (2-4 times a week, buying oversold stocks and selling the bounce) made more before fees in some tests but lost after them. Today's stock list flatters every rule. US-listed only: the European price data had errors the test could not trust, and dollars held in the account mean no currency charge per trade.",
+ "why": "The Day trader page: always on, may hold overnight, and trades whenever a signal fires instead of on a calendar. A US-listed stock above its 200-day average that closes at its highest close in 20 days is bought straight after the close in the after-hours session; it is sold the same way after it closes below its lowest close of the previous 10 days, so winners run and losers are cut. At most 2 stocks at a time. In research/active_trader.md this was the best always-on rule after fees: 25.0% a year 2012-2026 on today's US-listed stocks (the S&P 500 made 16.5%), with about one trade every two weeks and a worst drop of 52%. The rules that trade more (2-4 times a week, buying oversold stocks and selling the bounce) made more before fees in some tests but lost after them. Today's stock list flatters every rule. US-listed only: the European price data had errors the test could not trust, and dollars held in the account mean no currency charge per trade. Since December 2026 US stocks trade 23 hours a day on weekdays, so orders fill at the first after-hours price after the signal (with a wider 0.15% spread) instead of the next morning's open. The backtest filled at the next open, so the after-hours fills are not tested.",
  "strategy": {
   "id": "daytrade",
   "label": "Day trader",
-  "cash": 10000,
+  "cash": 0.0,
   "started": "2026-12-24",
   "stats": {
-   "value": 10000.0,
-   "total_return_pct": 0.0,
+   "value": 9964.19,
+   "total_return_pct": -0.36,
    "day_pct": 0.0,
    "max_drawdown_pct": 0.0,
    "days": 1
   },
-  "holdings": [],
-  "pending": [
+  "holdings": [
    {
     "ticker": "SHOP",
-    "name": "Shopify",
-    "side": 1,
-    "budget_dkk": 5000.0,
-    "reason": "Closed at its highest close in 20 days, above its 200-day average"
+    "name": "Shopify, since 2026-12-24",
+    "shares": 3.95,
+    "value": 4981.2,
+    "pnl_pct": -0.04
    },
    {
     "ticker": "V",
-    "name": "Visa",
-    "side": 1,
-    "budget_dkk": 5000.0,
-    "reason": "Closed at its highest close in 20 days, above its 200-day average"
+    "name": "Visa, since 2026-12-24",
+    "shares": 1.59,
+    "value": 4983.0,
+    "pnl_pct": 0.0
    }
   ],
+  "pending": [],
   "costs": {
-   "commission": 0.0,
+   "commission": 34.01,
    "fx": 0.0,
    "slippage": 0.0
   },
-  "costs_total": 0.0,
+  "costs_total": 34.01,
   "tax_accrued": 0.0,
-  "after_tax_value": 10000.0,
-  "nofee_value": 10000.0
+  "after_tax_value": 9964.19,
+  "nofee_value": 9998.2
  },
  "ranking": [
   {
@@ -67,6 +68,12 @@
    "region": "US"
   },
   {
+   "ticker": "META",
+   "name": "Meta Platforms",
+   "mom_pct": 0.0,
+   "region": "US"
+  },
+  {
    "ticker": "V",
    "name": "Visa",
    "mom_pct": 0.0,
@@ -77,26 +84,43 @@
    "name": "Shopify",
    "mom_pct": 0.0,
    "region": "US"
-  },
-  {
-   "ticker": "MA",
-   "name": "Mastercard",
-   "mom_pct": 0.0,
-   "region": "US"
   }
  ],
  "ranking_title": "Closest to a buy signal",
  "ranking_label": "Below 20-day high",
- "ranking_note": "A stock is bought when it closes at its highest close in 20 days while above its 200-day average (0% in this list), and sold after it closes below its lowest close of the previous 10 days. Signals are read at the US close and traded at the next open; the page is updated every 30 minutes.",
+ "ranking_note": "A stock is bought when it closes at its highest close in 20 days while above its 200-day average (0% in this list), and sold after it closes below its lowest close of the previous 10 days. Signals are read at the US close (22:00 Danish time) and traded straight away in the after-hours session; the page is updated every 30 minutes.",
  "equity": [
   {
    "date": "2026-12-24",
-   "value": 10000.0,
+   "value": 9964.19,
    "sp500": 10276.29,
-   "nofee": 10000.0
+   "nofee": 9998.2
   }
  ],
- "trades": [],
+ "trades": [
+  {
+   "date": "2026-12-24",
+   "ticker": "V",
+   "action": "BUY",
+   "shares": 1.59,
+   "price": 447.41,
+   "currency": "USD",
+   "value": null,
+   "fee": null,
+   "reason": "20-day high above the 200-day average, bought after the close (still held)"
+  },
+  {
+   "date": "2026-12-24",
+   "ticker": "SHOP",
+   "action": "BUY",
+   "shares": 3.95,
+   "price": 180.055,
+   "currency": "USD",
+   "value": null,
+   "fee": null,
+   "reason": "20-day high above the 200-day average, bought after the close (still held)"
+  }
+ ],
  "research_table": {
   "intro": "Every rule tested on US-listed stocks from 2012 to 2026, yearly returns after Saxo's fees and the 27% tax, with the same rule without fees beside it. The more a rule trades, the more the fees take: the mean-reversion rules trade 2-4 times a week and lose most of their edge. Holding the S&P 500 made +16.5% a year. Today's stock list flatters every rule.",
   "headers": [
