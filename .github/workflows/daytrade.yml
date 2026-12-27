@@ -1,8 +1,11 @@
 name: Day trader
-# Paper day trader: every 30 minutes through the European and US trading day, weekdays.
+# Paper day trader (always-on breakout rule): every 30 minutes through the trading day, weekdays.
 on:
   schedule:
-    - cron: "*/30 7-21 * * 1-5"
+    # Odd minutes: GitHub delays or drops many runs scheduled on :00 and :30. Every run replays the rule from
+    # its start, so a dropped run only delays when a fill shows up, not what is booked.
+    - cron: "7,37 7-22 * * 1-5"
+    - cron: "19 23 * * 1-5"
   workflow_dispatch:
 permissions:
   contents: write

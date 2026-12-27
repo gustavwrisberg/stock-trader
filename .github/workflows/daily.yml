@@ -46,6 +46,10 @@ jobs:
       - name: Run the paper trader
         run: python run.py ${{ inputs.refresh_fundamentals && '--refresh-fundamentals' || '' }} ${{ github.event_name == 'schedule' && '--skip-if-done' || '' }}
 
+      - name: Day trader backup (it also runs on its own every 30 minutes, but GitHub often drops those runs)
+        continue-on-error: true
+        run: python daytrader.py
+
       - name: Commit results
         run: |
           git config user.name "paper-trader-bot"
