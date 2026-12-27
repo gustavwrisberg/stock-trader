@@ -65,11 +65,15 @@ def indicators(h, l, c):
     return cols, {k: v.to_numpy() for k, v in out.items()}
 
 
-def simulate(px, ccy, fx, rule, K, costs=True, capital=CAPITAL, log=None, start=None, closed_last=None, state=None):
+def simulate(px, ccy, fx, rule, K, costs=True, capital=CAPITAL, log=None, start=None, closed_last=None, state=None,
+             fill_after_close=None, ext_slip=0.0015):
     """Day by day: fills at the open, stops/take-profits during the day, signals at the close, then the value.
     Live use (daytrader.py): start = first trading day, closed_last = which stocks' markets have closed on the
     last (possibly unfinished) day, so close signals are only read where the day is over; state, if a dict, gets
-    the open positions and orders at the end."""
+    the open positions and orders at the end.
+    fill_after_close(ticker, day) -> price or None: when given, an order from a day's close fills right away in
+    the after-hours session at that price (paying ext_slip spread instead of the normal one) instead of waiting
+    for the next open; None leaves it for the next open."""
     tick, I = indicators(px["High"], px["Low"], px["Close"])
     O, H, L, C = (px[f][tick].to_numpy() for f in ("Open", "High", "Low", "Close"))
     CF = px["Close"][tick].ffill().to_numpy()
@@ -81,11 +85,11 @@ def simulate(px, ccy, fx, rule, K, costs=True, capital=CAPITAL, log=None, start=
     tp_pct = 0.04 if rule == "rsi2 bracket" else None
     is_rsi = rule.startswith("rsi2")
 
-    def sell(j, price, i, why):
+    def sell(j, price, i, why, extra=0.0):
         nonlocal cash, fees_paid, trips
         p = pos.pop(j)
         local = p["shares"] * price
-        f = fee(local, ccy[tick[j]]) if costs else 0.0
+        f = (fee(local, ccy[tick[j]]) + local * extra) if costs else 0.0
         cash += (local - f) * R[i, j]
         fees_paid += f * R[i, j]
         trips += 1
@@ -93,6 +97,18 @@ def simulate(px, ccy, fx, rule, K, costs=True, capital=CAPITAL, log=None, start=
             log.append({"ticker": tick[j], "entry_date": str(dates[p["i"]].date()), "exit_date": str(dates[i].date()),
                         "entry": p["entry"], "exit": float(price), "return_pct": round((price / p["entry"] - 1) * 100, 2),
                         "why": why, "result_dkk": round((local - f) * R[i, j] - p["cost_dkk"], 2)})
+
+    def buy_after_close(j, pr, i, eq):
+        nonlocal cash, fees_paid
+        budget = min(cash, eq / K)
+        local = budget / R[i, j]
+        f = (fee(local, ccy[tick[j]]) + local * ext_slip) if costs else 0.0
+        if local - f <= 0:
+            return
+        cash -= budget
+        fees_paid += f * R[i, j]
+        pos[j] = {"shares": (local - f) / pr, "entry": float(pr), "i": i, "days": 0, "cost_dkk": budget,
+                  "stop": pr * (1 - stop_pct) if stop_pct else None, "tp": pr * (1 + tp_pct) if tp_pct else None}
 
     first = 0 if start is None else int(np.searchsorted(dates, pd.Timestamp(start)))
     for i in range(len(dates)):
@@ -152,6 +168,22 @@ def simulate(px, ccy, fx, rule, K, costs=True, capital=CAPITAL, log=None, start=
                 score = -I["mom63"][i]
             idx = [j for j in np.where(sig & done)[0] if j not in pos]
             pending_buy = sorted(idx, key=lambda j: score[j])[:free]
+        if fill_after_close is not None:
+            for j in list(pending_sell):
+                pr = fill_after_close(tick[j], dates[i]) if j in pos else None
+                if pr:
+                    sell(j, float(pr), i, "signal exit, sold after the close", ext_slip)
+                    pending_sell.discard(j)
+            if pending_buy:
+                eq = cash + sum(p["shares"] * CF[i, j] * R[i, j] for j, p in pos.items())
+                still = []
+                for j in pending_buy:
+                    pr = fill_after_close(tick[j], dates[i]) if len(pos) < K else None
+                    if pr:
+                        buy_after_close(j, float(pr), i, eq)
+                    else:
+                        still.append(j)
+                pending_buy = still
         value = cash + sum(p["shares"] * CF[i, j] * R[i, j] for j, p in pos.items())
         if vals and dates[i].year != dates[i - 1].year:
             taxable = vals[-1] - year_start - carry

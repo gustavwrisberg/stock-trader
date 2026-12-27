@@ -11,6 +11,11 @@ previous 10 days. At most 2 stocks at a time; when more qualify, the strongest o
 Costs as on a normal Saxo account with dollars held in the account: 0.08% commission (at least 1 USD) and 0.05%
 spread each way, no currency charge; 27% Danish share tax on each year's net gain.
 
+It trades whenever the market is open, extended hours included: an order from a day's close fills straight
+away in the after-hours session (at the first 15-minute after-hours price after the close, paying a wider
+0.15% spread) instead of waiting for the next morning. Those prices are saved in data/daytrade/fills.json,
+because Yahoo only keeps 60 days of 15-minute bars.
+
 Every run replays the rule from its start date over Yahoo's daily bars with the same code as the backtest
 (research/active_trader.py), so a run GitHub starts late books exactly what a punctual one would have. Close
 signals on the current day are only read after the US close.
@@ -44,6 +49,12 @@ def load(path, default):
 def write(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=1, ensure_ascii=False, default=float) + "\n")
+
+
+def early_close(day: dt.date) -> bool:
+    """US half days: 3 July, the day after Thanksgiving, 24 December (13:00 close)."""
+    thanksgiving = max(d for d in (dt.date(day.year, 11, x) for x in range(22, 29)) if d.weekday() == 3)
+    return (day.month, day.day) in ((7, 3), (12, 24)) or day == thanksgiving + dt.timedelta(days=1)
 
 
 def main():
@@ -85,12 +96,40 @@ def main():
         return float(usd.asof(d)) * markets.unit_scale(cur)
 
     last_day = px["Close"].index[-1].date()
-    us_closed = last_day < ny.date() or ny.hour * 60 + ny.minute >= 16 * 60 + 15
+    close_min = (13 if early_close(last_day) else 16) * 60 + 15
+    us_closed = last_day < ny.date() or ny.hour * 60 + ny.minute >= close_min
+
+    # after-hours prices: the first 15-minute bar after each day's close, kept once seen
+    fills_path = STATE_DIR / "fills.json"
+    fills = load(fills_path, {})
+    ext = yf.download(pool, period="60d", interval="15m", prepost=True, auto_adjust=True, progress=False, threads=True)
+    ext_open = ext["Open"] if len(ext) else pd.DataFrame()
+    if len(ext_open):
+        idx = ext_open.index
+        ext_open.index = (idx.tz_convert("America/New_York") if idx.tz is not None
+                          else idx.tz_localize("UTC").tz_convert("America/New_York"))
+
+    def fill_after_close(t, day):
+        d = day.date()
+        key = f"{t}|{d}"
+        if key in fills:
+            return fills[key]
+        if not len(ext_open) or t not in ext_open:
+            return None
+        close_t = pd.Timestamp(dt.datetime.combine(d, dt.time(13 if early_close(d) else 16, 0)), tz="America/New_York")
+        end_t = close_t.normalize() + pd.Timedelta(hours=20)
+        s = ext_open[t][(ext_open.index >= close_t) & (ext_open.index < end_t)].dropna()
+        if s.empty:
+            return None
+        fills[key] = round(float(s.iloc[0]), 4)
+        return fills[key]
     log, state = [], {}
     v, fees, trips = at.simulate(px, ccy, fx, cfg["rule"], cfg["max_stocks"], True, cfg["capital"], log=log,
-                                 start=st["started"], closed_last={t: us_closed for t in pool}, state=state)
+                                 start=st["started"], closed_last={t: us_closed for t in pool}, state=state,
+                                 fill_after_close=fill_after_close, ext_slip=cfg.get("after_hours_spread_pct", 0.15) / 100)
     v0, _, _ = at.simulate(px, ccy, fx, cfg["rule"], cfg["max_stocks"], False, cfg["capital"],
-                           start=st["started"], closed_last={t: us_closed for t in pool})
+                           start=st["started"], closed_last={t: us_closed for t in pool}, fill_after_close=fill_after_close)
+    write(fills_path, fills)
     if v.empty:
         v = pd.Series([cfg["capital"]], index=[pd.Timestamp(st["started"])])
         v0 = v.copy()
@@ -124,19 +163,20 @@ def main():
                 for p in state.get("positions", [])]
     pending = [{"ticker": o["ticker"], "name": name(o["ticker"]), "side": o["side"],
                 "budget_dkk": round(total / cfg["max_stocks"], 2) if o["side"] > 0 else None,
-                "reason": "Closed at its highest close in 20 days, above its 200-day average" if o["side"] > 0
-                else "Closed below its lowest close of the previous 10 days"} for o in state.get("orders", [])]
+                "reason": ("Closed at its highest close in 20 days, above its 200-day average" if o["side"] > 0
+                           else "Closed below its lowest close of the previous 10 days")
+                + ". Fills at the first after-hours price"} for o in state.get("orders", [])]
     rows = []
     for t in reversed(log):
         rows.append({"date": t["exit_date"], "ticker": t["ticker"], "action": "SELL", "shares": 0, "price": t["exit"],
                      "currency": "USD", "value": None, "fee": None,
                      "reason": f"{t['why'].capitalize()}: {t['return_pct']:+.1f}% since {t['entry_date']}, {t['result_dkk']:+,.0f} kr"})
         rows.append({"date": t["entry_date"], "ticker": t["ticker"], "action": "BUY", "shares": 0, "price": t["entry"],
-                     "currency": "USD", "value": None, "fee": None, "reason": "20-day high above the 200-day average"})
+                     "currency": "USD", "value": None, "fee": None, "reason": "20-day high above the 200-day average, bought after the close"})
     for p in state.get("positions", []):
         rows.insert(0, {"date": p["since"], "ticker": p["ticker"], "action": "BUY", "shares": round(p["shares"], 2),
                         "price": p["entry"], "currency": "USD", "value": None, "fee": None,
-                        "reason": "20-day high above the 200-day average (still held)"})
+                        "reason": "20-day high above the 200-day average, bought after the close (still held)"})
     rows.sort(key=lambda r: r["date"], reverse=True)
 
     # the stocks nearest a buy signal now: above the 200-day average, ranked by how close they are to a 20-day high
@@ -180,7 +220,8 @@ def main():
         "ranking": ranking, "ranking_title": "Closest to a buy signal", "ranking_label": "Below 20-day high",
         "ranking_note": ("A stock is bought when it closes at its highest close in 20 days while above its 200-day average "
                          "(0% in this list), and sold after it closes below its lowest close of the previous 10 days. "
-                         "Signals are read at the US close and traded at the next open; the page is updated every 30 minutes."),
+                         "Signals are read at the US close (22:00 Danish time) and traded straight away in the after-hours "
+                         "session; the page is updated every 30 minutes."),
         "equity": equity, "trades": rows, "research_table": table,
     }
     write(SITE, site)

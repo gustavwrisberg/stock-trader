@@ -47,12 +47,13 @@
     "rebalance": "weekly"
   },
   "daytrade": {
-    "_note": "The Day trader page: always on, may hold overnight, and trades whenever a signal fires instead of on a calendar. A US-listed stock above its 200-day average that closes at its highest close in 20 days is bought at the next open; it is sold at the next open after it closes below its lowest close of the previous 10 days, so winners run and losers are cut. At most 2 stocks at a time. In research/active_trader.md this was the best always-on rule after fees: 25.0% a year 2012-2026 on today's US-listed stocks (the S&P 500 made 16.5%), with about one trade every two weeks and a worst drop of 52%. The rules that trade more (2-4 times a week, buying oversold stocks and selling the bounce) made more before fees in some tests but lost after them. Today's stock list flatters every rule. US-listed only: the European price data had errors the test could not trust, and dollars held in the account mean no currency charge per trade.",
+    "_note": "The Day trader page: always on, may hold overnight, and trades whenever a signal fires instead of on a calendar. A US-listed stock above its 200-day average that closes at its highest close in 20 days is bought straight after the close in the after-hours session; it is sold the same way after it closes below its lowest close of the previous 10 days, so winners run and losers are cut. At most 2 stocks at a time. In research/active_trader.md this was the best always-on rule after fees: 25.0% a year 2012-2026 on today's US-listed stocks (the S&P 500 made 16.5%), with about one trade every two weeks and a worst drop of 52%. The rules that trade more (2-4 times a week, buying oversold stocks and selling the bounce) made more before fees in some tests but lost after them. Today's stock list flatters every rule. US-listed only: the European price data had errors the test could not trust, and dollars held in the account mean no currency charge per trade. Since December 2026 US stocks trade 23 hours a day on weekdays, so orders fill at the first after-hours price after the signal (with a wider 0.15% spread) instead of the next morning's open. The backtest filled at the next open, so the after-hours fills are not tested.",
     "label": "Day trader",
     "rule": "breakout",
     "max_stocks": 2,
     "capital": 10000,
     "rule_tag": "breakout-v1",
-    "account": "normal Saxo account with dollars held (no currency charge per trade), 27% share tax"
+    "account": "normal Saxo account with dollars held (no currency charge per trade), 27% share tax",
+    "after_hours_spread_pct": 0.15
   }
 }
