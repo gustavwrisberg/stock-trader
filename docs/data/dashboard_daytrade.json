@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T11:07:37Z",
+ "generated_at": "2026-12-28T08:44:03Z",
  "as_of": "2026-12-24",
  "demo": false,
  "config": {
@@ -7,225 +7,288 @@
  },
  "rules": {
   "label": "Day trader",
-  "rule": "breakout",
+  "rule": "breakout stop",
   "max_stocks": 2,
   "capital": 10000,
-  "rule_tag": "breakout-v1",
-  "account": "normal Saxo account with dollars held (no currency charge per trade), 27% share tax",
-  "after_hours_spread_pct": 0.15
+  "bars": "1h",
+  "rule_tag": "breakout-stop-1h-v1",
+  "account": "normal Saxo account with dollars held (no currency charge per trade), 27% share tax"
  },
- "why": "The Day trader page: always on, may hold overnight, and trades whenever a signal fires instead of on a calendar. A US-listed stock above its 200-day average that closes at its highest close in 20 days is bought straight after the close in the after-hours session; it is sold the same way after it closes below its lowest close of the previous 10 days, so winners run and losers are cut. At most 2 stocks at a time. In research/active_trader.md this was the best always-on rule after fees: 25.0% a year 2012-2026 on today's US-listed stocks (the S&P 500 made 16.5%), with about one trade every two weeks and a worst drop of 52%. The rules that trade more (2-4 times a week, buying oversold stocks and selling the bounce) made more before fees in some tests but lost after them. Today's stock list flatters every rule. US-listed only: the European price data had errors the test could not trust, and dollars held in the account mean no currency charge per trade. Since December 2026 US stocks trade 23 hours a day on weekdays, so orders fill at the first after-hours price after the signal (with a wider 0.15% spread) instead of the next morning's open. The backtest filled at the next open, so the after-hours fills are not tested.",
+ "why": "The Day trader page: trades through the day. Every hour of the US trading day it looks at the US-listed stocks: one that is above its 200-hour average (about a month) and closes the hour at its highest close in 20 hours is bought at the next hour's open; it is sold at the next hour's open after it closes an hour below its lowest close of the previous 10 hours, or straight away if it falls 8% below its buying price. At most 2 stocks at a time, held overnight when the rule says so. In research/intraday_active.md this was the best rule on hourly bars, but it still lost 5.4% a year over two years after fees (29.6% a year before them): with about 4 trades a week the minimum commission and the spread cost about 31% of the money a year. The same rule on daily bars made 19.3% a year over those two years. Pre- and after-market hours made every hourly rule worse, even before fees, so it trades in regular hours only.",
  "strategy": {
   "id": "daytrade",
   "label": "Day trader",
-  "cash": 0.0,
-  "started": "2026-12-24",
+  "cash": 10000,
+  "started": "2026-12-28",
   "stats": {
-   "value": 9964.19,
-   "total_return_pct": -0.36,
+   "value": 10000.0,
+   "total_return_pct": 0.0,
    "day_pct": 0.0,
    "max_drawdown_pct": 0.0,
    "days": 1
   },
-  "holdings": [
-   {
-    "ticker": "SHOP",
-    "name": "Shopify, since 2026-12-24",
-    "shares": 3.95,
-    "value": 4981.2,
-    "pnl_pct": -0.04
-   },
-   {
-    "ticker": "V",
-    "name": "Visa, since 2026-12-24",
-    "shares": 1.59,
-    "value": 4983.0,
-    "pnl_pct": 0.0
-   }
-  ],
+  "holdings": [],
   "pending": [],
   "costs": {
-   "commission": 34.01,
+   "commission": 0.0,
    "fx": 0.0,
    "slippage": 0.0
   },
-  "costs_total": 34.01,
+  "costs_total": 0.0,
   "tax_accrued": 0.0,
-  "after_tax_value": 9964.19,
-  "nofee_value": 9998.2
+  "after_tax_value": 10000.0,
+  "nofee_value": 10000.0
  },
  "ranking": [
   {
-   "ticker": "AMZN",
-   "name": "Amazon",
+   "ticker": "ABBV",
+   "name": "AbbVie",
    "mom_pct": 0.0,
    "region": "US"
   },
   {
-   "ticker": "BRK-B",
-   "name": "Berkshire Hathaway",
+   "ticker": "CAT",
+   "name": "Caterpillar",
    "mom_pct": 0.0,
    "region": "US"
   },
   {
-   "ticker": "META",
-   "name": "Meta Platforms",
+   "ticker": "BN",
+   "name": "Brookfield Corp",
    "mom_pct": 0.0,
    "region": "US"
   },
   {
-   "ticker": "V",
-   "name": "Visa",
+   "ticker": "AVGO",
+   "name": "Broadcom",
    "mom_pct": 0.0,
    "region": "US"
   },
   {
-   "ticker": "SHOP",
-   "name": "Shopify",
+   "ticker": "IBN",
+   "name": "ICICI Bank",
    "mom_pct": 0.0,
    "region": "US"
   }
  ],
  "ranking_title": "Closest to a buy signal",
- "ranking_label": "Below 20-day high",
- "ranking_note": "A stock is bought when it closes at its highest close in 20 days while above its 200-day average (0% in this list), and sold after it closes below its lowest close of the previous 10 days. Signals are read at the US close (22:00 Danish time) and traded straight away in the after-hours session; the page is updated every 30 minutes.",
+ "ranking_label": "Below 20-hour high",
+ "ranking_note": "A stock is bought when it closes at its highest close in 20 hours while above its 200-hour average (0% in this list), and sold after it closes below its lowest close of the previous 10 hours or falls 8% below its buying price. It looks every hour of the US trading day (15:30-22:00 Danish time) and trades at the next hour's open; the page is updated every 30 minutes.",
  "equity": [
   {
-   "date": "2026-12-24",
-   "value": 9964.19,
+   "date": "2026-12-28",
+   "value": 10000.0,
    "sp500": 10276.29,
-   "nofee": 9998.2
+   "nofee": 10000.0
   }
  ],
- "trades": [
-  {
-   "date": "2026-12-24",
-   "ticker": "V",
-   "action": "BUY",
-   "shares": 1.59,
-   "price": 447.41,
-   "currency": "USD",
-   "value": null,
-   "fee": null,
-   "reason": "20-day high above the 200-day average, bought after the close (still held)"
-  },
-  {
-   "date": "2026-12-24",
-   "ticker": "SHOP",
-   "action": "BUY",
-   "shares": 3.95,
-   "price": 180.055,
-   "currency": "USD",
-   "value": null,
-   "fee": null,
-   "reason": "20-day high above the 200-day average, bought after the close (still held)"
-  }
- ],
+ "trades": [],
  "research_table": {
-  "intro": "Every rule tested on US-listed stocks from 2012 to 2026, yearly returns after Saxo's fees and the 27% tax, with the same rule without fees beside it. The more a rule trades, the more the fees take: the mean-reversion rules trade 2-4 times a week and lose most of their edge. Holding the S&P 500 made +16.5% a year. Today's stock list flatters every rule.",
+  "intro": "Every rule tested on two years of hourly bars of US-listed stocks, yearly returns after Saxo's fees and the 27% tax, with the same rule without fees beside it. On hourly bars every rule lost money after fees: the minimum commission and the spread on several trades a week cost more than the rules earn. The daily breakout rule made money over the same two years. Pre- and after-market hours made every rule worse, even before fees. Today's stock list flatters every rule.",
   "headers": [
    "Rule",
    "After fees",
    "No fees",
-   "2012–2018",
-   "2019–2026",
    "Worst drop",
-   "Trades a week"
+   "Trades a day",
+   "Fees a year"
   ],
   "rows": [
    {
     "cells": [
-     "breakout, max 2 stocks",
-     "+25.0%",
-     "+28.3%",
-     "+33.5%",
-     "+18.1%",
-     "-51.8%",
-     "0.5"
+     "Daily breakout, max 2 stocks (the rule before this one)",
+     "+19.3%",
+     "–",
+     "-38.6%",
+     "0.2",
+     "7%"
+    ],
+    "chosen": false
+   },
+   {
+    "cells": [
+     "S&P 500 buy and hold",
+     "+11.3%",
+     "–",
+     "-22.9%",
+     "0.0",
+     "0%"
+    ],
+    "chosen": false
+   },
+   {
+    "cells": [
+     "breakout stop on hourly bars, max 2 stocks, regular hours",
+     "-5.4%",
+     "+29.6%",
+     "-51.5%",
+     "0.8",
+     "31%"
     ],
     "chosen": true
    },
    {
     "cells": [
-     "breakout, max 4 stocks",
-     "+19.9%",
-     "+23.6%",
-     "+23.7%",
-     "+16.8%",
-     "-38.9%",
-     "1.0"
+     "breakout on hourly bars, max 2 stocks, regular hours",
+     "-12.0%",
+     "+22.4%",
+     "-57.4%",
+     "0.8",
+     "32%"
     ],
     "chosen": false
    },
    {
     "cells": [
-     "breakout stop, max 2 stocks",
-     "+17.1%",
-     "+20.4%",
-     "+25.6%",
-     "+9.9%",
-     "-52.1%",
-     "0.5"
+     "rsi2 on hourly bars, max 4 stocks, pre- and after-market too",
+     "-87.7%",
+     "+284.6%",
+     "-99.7%",
+     "1.0",
+     "1230%"
     ],
     "chosen": false
    },
    {
     "cells": [
-     "breakout stop, max 4 stocks",
-     "+13.5%",
-     "+17.3%",
-     "+18.1%",
-     "+9.5%",
-     "-44.5%",
-     "1.1"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "rsi2, max 2 stocks",
-     "+6.8%",
-     "+20.0%",
-     "+10.9%",
-     "+3.5%",
-     "-50.9%",
-     "2.0"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "rsi2 bracket, max 2 stocks",
-     "-2.4%",
-     "+7.5%",
-     "+8.7%",
-     "-11.1%",
-     "-70.9%",
-     "1.3"
-    ],
-    "chosen": false
-   },
-   {
-    "cells": [
-     "rsi2, max 4 stocks",
-     "-34.9%",
-     "+17.4%",
-     "-18.5%",
-     "-46.9%",
+     "rsi2 on hourly bars, max 2 stocks, pre- and after-market too",
+     "-90.8%",
+     "+414.1%",
      "-99.9%",
-     "1.9"
+     "0.9",
+     "801%"
     ],
     "chosen": false
    },
    {
     "cells": [
-     "rsi2 bracket, max 4 stocks",
-     "-38.2%",
+     "breakout stop on hourly bars, max 4 stocks, pre- and after-market too",
+     "-91.0%",
+     "-77.3%",
+     "-99.9%",
+     "0.6",
+     "427%"
+    ],
+    "chosen": false
+   },
+   {
+    "cells": [
+     "breakout on hourly bars, max 4 stocks, regular hours",
+     "-91.7%",
+     "+17.8%",
+     "-99.9%",
+     "1.4",
+     "85%"
+    ],
+    "chosen": false
+   },
+   {
+    "cells": [
+     "rsi2 on hourly bars, max 4 stocks, regular hours",
+     "-92.1%",
      "+11.4%",
-     "+1.2%",
-     "-60.3%",
+     "-99.9%",
+     "1.0",
+     "391%"
+    ],
+    "chosen": false
+   },
+   {
+    "cells": [
+     "rsi2 bracket on hourly bars, max 4 stocks, regular hours",
+     "-92.9%",
+     "+18.9%",
+     "-99.9%",
+     "1.1",
+     "201%"
+    ],
+    "chosen": false
+   },
+   {
+    "cells": [
+     "rsi2 bracket on hourly bars, max 4 stocks, pre- and after-market too",
+     "-93.7%",
+     "+40.9%",
      "-100.0%",
-     "2.3"
+     "1.0",
+     "558%"
+    ],
+    "chosen": false
+   },
+   {
+    "cells": [
+     "breakout stop on hourly bars, max 4 stocks, regular hours",
+     "-100.0%",
+     "+20.2%",
+     "-100.1%",
+     "1.4",
+     "86%"
+    ],
+    "chosen": false
+   },
+   {
+    "cells": [
+     "rsi2 on hourly bars, max 2 stocks, regular hours",
+     "-100.0%",
+     "+15.1%",
+     "-100.0%",
+     "0.9",
+     "241%"
+    ],
+    "chosen": false
+   },
+   {
+    "cells": [
+     "rsi2 bracket on hourly bars, max 2 stocks, regular hours",
+     "-100.0%",
+     "+20.9%",
+     "-100.0%",
+     "1.2",
+     "106%"
+    ],
+    "chosen": false
+   },
+   {
+    "cells": [
+     "breakout on hourly bars, max 2 stocks, pre- and after-market too",
+     "-100.0%",
+     "-38.2%",
+     "-100.0%",
+     "0.6",
+     "250%"
+    ],
+    "chosen": false
+   },
+   {
+    "cells": [
+     "breakout on hourly bars, max 4 stocks, pre- and after-market too",
+     "-100.0%",
+     "-30.1%",
+     "-100.0%",
+     "0.8",
+     "401%"
+    ],
+    "chosen": false
+   },
+   {
+    "cells": [
+     "breakout stop on hourly bars, max 2 stocks, pre- and after-market too",
+     "-100.0%",
+     "-82.2%",
+     "-100.0%",
+     "0.4",
+     "281%"
+    ],
+    "chosen": false
+   },
+   {
+    "cells": [
+     "rsi2 bracket on hourly bars, max 2 stocks, pre- and after-market too",
+     "-100.0%",
+     "+55.5%",
+     "-100.1%",
+     "0.8",
+     "387%"
     ],
     "chosen": false
    }
