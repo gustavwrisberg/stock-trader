@@ -34,7 +34,7 @@
 
   <section class="hero" aria-labelledby="verdict">
     <h1 id="verdict" class="verdict">Waiting for the first trading day.</h1>
-    <p class="lede" id="lede">One portfolio, 10,000 kr, that is always on: it buys a US-listed stock the moment it breaks out to a 20-day high in an uptrend, holds it as long as it keeps going, overnight too, trades in the after-hours session as soon as a signal fires, and sells when it falls below its 10-day low. At most 2 stocks at a time. Checked every 30 minutes.</p>
+    <p class="lede" id="lede">One portfolio, 10,000 kr, that trades through the day. Every hour the US market is open it looks for US-listed stocks breaking out to a 20-hour high in an uptrend, buys the strongest, and sells when one drops below its 10-hour low or 8% below what it paid. At most 2 stocks at a time, held overnight when the rule says so. Checked every 30 minutes.</p>
   </section>
 
   <section aria-label="Day trader against the index fund" class="race">
@@ -79,7 +79,7 @@
     <p class="plan-lede" id="why"></p>
     <p class="sub" id="research-intro"></p>
     <div class="scroll"><table class="grid research" id="research-table"></table></div>
-    <p class="caveat">Trading more is not the same as making more. In the test, the rules that traded 2–4 times a week (buy what just fell, sell the bounce) lost most or all of their edge to fees; this rule trades about once every two weeks and made 25% a year from 2012 against 16.5% for the S&amp;P 500, but it fell 52% at its worst, and it was tested on today&#39;s stock list, which flatters every rule. The dashed blue line shows the same trades without fees. Signals are read at the US close and traded straight away in the after-hours session, as if the account could always trade while the market is open (US stocks trade 23 hours a day on weekdays since December 2026, but check that your Saxo account can trade outside normal hours); after-hours trades pay a wider 0.15% spread, and the backtest filled at the next morning's open instead, so this part is untested. Prices come from Yahoo Finance. The test is in research/active_trader.md. Paper money only. This is an experiment, not investment advice.</p>
+    <p class="caveat">The backtest says this loses money. On two years of hourly bars the rule made 29.6% a year before fees but lost 5.4% a year after them: it trades about 4 times a week, and each trade pays at least 1 USD commission plus the spread, about 31% of the money a year. Every hourly rule tested lost money after fees, and trading in pre- and after-market hours made them worse even before fees, so it trades in regular US hours (15:30–22:00 Danish time). The same rule checked once a day made 19.3% a year over the same two years. The dashed blue line shows the same trades without fees. Prices come from Yahoo Finance hourly bars. The test is in research/intraday_active.md. Paper money only. This is an experiment, not investment advice.</p>
   </section>
 </main>
 
@@ -88,6 +88,6 @@
   <a href="https://github.com/gustavwrisberg/stock-trader">Source on GitHub</a>
 </footer>
 
-<script src="max.js?v=4"></script>
+<script src="max.js?v=5"></script>
 </body>
 </html>

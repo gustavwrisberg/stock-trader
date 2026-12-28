@@ -57,6 +57,14 @@ def early_close(day: dt.date) -> bool:
     return (day.month, day.day) in ((7, 3), (12, 24)) or day == thanksgiving + dt.timedelta(days=1)
 
 
+def dk(stamp: str) -> str:
+    """'2026-12-28 10:30' New York time -> the same moment in Danish time; plain dates pass through."""
+    if " " not in stamp:
+        return stamp
+    t = pd.Timestamp(stamp).tz_localize("America/New_York").tz_convert("Europe/Copenhagen")
+    return t.strftime("%Y-%m-%d %H:%M")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reset", action="store_true")
@@ -80,14 +88,21 @@ def main():
     ccy = {t: markets.currency(t, m) for t, m in uni.items()}
     pool = [t for t, m in uni.items() if "." not in t and ccy[t] == "USD"]
     import yfinance as yf
-    start_dl = (dt.date.fromisoformat(st["started"]) - dt.timedelta(days=420)).isoformat()
-    parts = {f: [] for f in ("Open", "High", "Low", "Close")}
-    df = yf.download(pool, start=start_dl, auto_adjust=True, progress=False, threads=True)
-    for f in parts:
-        parts[f] = df[f]
-    px = {f: v.copy() for f, v in parts.items()}
+    hourly = cfg.get("bars") == "1h"
+    unit = "hour" if hourly else "day"
+    when = "at the next hour's open" if hourly else "straight after the close, in the after-hours session"
+    # enough history for the 200-bar average before the start: 420 days of daily bars, or ~50 days of hourly ones
+    start_dl = (dt.date.fromisoformat(st["started"]) - dt.timedelta(days=50 if hourly else 420)).isoformat()
+    df = yf.download(pool, start=start_dl, interval="1h" if hourly else "1d", prepost=False, auto_adjust=True,
+                     progress=False, threads=True)
+    px = {f: df[f].copy() for f in ("Open", "High", "Low", "Close")}
     for f in px:
-        px[f].index = pd.to_datetime(px[f].index).tz_localize(None).normalize()
+        idx = pd.to_datetime(px[f].index)
+        if hourly:  # New York clock time, without the zone, so the simulation's dates are the market's own
+            idx = (idx.tz_convert("America/New_York") if idx.tz is not None else idx.tz_localize("UTC").tz_convert("America/New_York")).tz_localize(None)
+        else:
+            idx = idx.tz_localize(None).normalize() if idx.tz is not None else idx.normalize()
+        px[f].index = idx
     usd = yf.download("DKK=X", start=start_dl, auto_adjust=True, progress=False)["Close"].squeeze()
     usd.index = pd.to_datetime(usd.index).tz_localize(None).normalize()
     usd = usd.ffill()
@@ -95,14 +110,19 @@ def main():
     def fx(cur, d):
         return float(usd.asof(d)) * markets.unit_scale(cur)
 
-    last_day = px["Close"].index[-1].date()
-    close_min = (13 if early_close(last_day) else 16) * 60 + 15
-    us_closed = last_day < ny.date() or ny.hour * 60 + ny.minute >= close_min
+    last_bar = px["Close"].index[-1]
+    last_day = last_bar.date()
+    if hourly:  # Yahoo stamps an hourly bar with its start; a bar that is still forming gives no signals yet
+        us_closed = last_bar + pd.Timedelta(hours=1) <= ny.replace(tzinfo=None) or last_day < ny.date()
+    else:
+        close_min = (13 if early_close(last_day) else 16) * 60 + 15
+        us_closed = last_day < ny.date() or ny.hour * 60 + ny.minute >= close_min
 
     # after-hours prices: the first 15-minute bar after each day's close, kept once seen
     fills_path = STATE_DIR / "fills.json"
     fills = load(fills_path, {})
-    ext = yf.download(pool, period="60d", interval="15m", prepost=True, auto_adjust=True, progress=False, threads=True)
+    ext = (pd.DataFrame() if hourly else
+           yf.download(pool, period="60d", interval="15m", prepost=True, auto_adjust=True, progress=False, threads=True))
     ext_open = ext["Open"] if len(ext) else pd.DataFrame()
     if len(ext_open):
         idx = ext_open.index
@@ -126,9 +146,11 @@ def main():
     log, state = [], {}
     v, fees, trips = at.simulate(px, ccy, fx, cfg["rule"], cfg["max_stocks"], True, cfg["capital"], log=log,
                                  start=st["started"], closed_last={t: us_closed for t in pool}, state=state,
-                                 fill_after_close=fill_after_close, ext_slip=cfg.get("after_hours_spread_pct", 0.15) / 100)
+                                 fill_after_close=None if hourly else fill_after_close,
+                                 ext_slip=cfg.get("after_hours_spread_pct", 0.15) / 100)
     v0, _, _ = at.simulate(px, ccy, fx, cfg["rule"], cfg["max_stocks"], False, cfg["capital"],
-                           start=st["started"], closed_last={t: us_closed for t in pool}, fill_after_close=fill_after_close)
+                           start=st["started"], closed_last={t: us_closed for t in pool},
+                           fill_after_close=None if hourly else fill_after_close)
     write(fills_path, fills)
     if v.empty:
         v = pd.Series([cfg["capital"]], index=[pd.Timestamp(st["started"])])
@@ -141,42 +163,45 @@ def main():
 
     # yardstick: the America page's S&P 500 fund on the same dates
     main_eq = pd.read_csv(ROOT / "data/equity.csv", index_col="date")["index"].dropna() if (ROOT / "data/equity.csv").exists() else None
+    # one point per day on the chart (the day's last value), even with hourly bars
+    vd = v.groupby(v.index.normalize()).last()
+    v0d = v0.groupby(v0.index.normalize()).last()
     equity = []
-    for d, x in v.items():
+    for d, x in vd.items():
         sp = None
         if main_eq is not None:
             s = main_eq[main_eq.index <= d.strftime("%Y-%m-%d")]
             sp = float(s.iloc[-1]) if len(s) else None
         equity.append({"date": d.strftime("%Y-%m-%d"), "value": round(float(x), 2), "sp500": sp,
-                       "nofee": round(float(v0.get(d, x)), 2)})
+                       "nofee": round(float(v0d.get(d, x)), 2)})
 
     peak, worst = 0.0, 0.0
     for x in v:
         peak = max(peak, x)
         worst = min(worst, x / peak - 1)
-    day_pct = (v.iloc[-1] / v.iloc[-2] - 1) * 100 if len(v) > 1 else 0.0
+    day_pct = (vd.iloc[-1] / vd.iloc[-2] - 1) * 100 if len(vd) > 1 else 0.0
     gain = total - state.get("tax_year_start", cfg["capital"])
     accrued = max(0.0, gain - state.get("loss_carry", 0.0)) * at.TAX
     name = lambda t: uni.get(t, {}).get("name", t)  # noqa: E731
-    holdings = [{"ticker": p["ticker"], "name": f"{name(p['ticker'])}, since {p['since']}", "shares": round(p["shares"], 2),
+    holdings = [{"ticker": p["ticker"], "name": f"{name(p['ticker'])}, since {dk(p['since'])}", "shares": round(p["shares"], 2),
                  "value": round(p["value_dkk"], 2), "pnl_pct": round((p["price"] / p["entry"] - 1) * 100, 2)}
                 for p in state.get("positions", [])]
     pending = [{"ticker": o["ticker"], "name": name(o["ticker"]), "side": o["side"],
                 "budget_dkk": round(total / cfg["max_stocks"], 2) if o["side"] > 0 else None,
-                "reason": ("Closed at its highest close in 20 days, above its 200-day average" if o["side"] > 0
-                           else "Closed below its lowest close of the previous 10 days")
-                + ". Fills at the first after-hours price"} for o in state.get("orders", [])]
+                "reason": (f"Closed at its highest close in 20 {unit}s, above its 200-{unit} average" if o["side"] > 0
+                           else f"Closed below its lowest close of the previous 10 {unit}s")
+                + f". Fills {when}"} for o in state.get("orders", [])]
     rows = []
     for t in reversed(log):
-        rows.append({"date": t["exit_date"], "ticker": t["ticker"], "action": "SELL", "shares": 0, "price": t["exit"],
+        rows.append({"date": dk(t["exit_date"]), "ticker": t["ticker"], "action": "SELL", "shares": 0, "price": t["exit"],
                      "currency": "USD", "value": None, "fee": None,
-                     "reason": f"{t['why'].capitalize()}: {t['return_pct']:+.1f}% since {t['entry_date']}, {t['result_dkk']:+,.0f} kr"})
-        rows.append({"date": t["entry_date"], "ticker": t["ticker"], "action": "BUY", "shares": 0, "price": t["entry"],
-                     "currency": "USD", "value": None, "fee": None, "reason": "20-day high above the 200-day average, bought after the close"})
+                     "reason": f"{t['why'].capitalize()}: {t['return_pct']:+.1f}% since {dk(t['entry_date'])}, {t['result_dkk']:+,.0f} kr"})
+        rows.append({"date": dk(t["entry_date"]), "ticker": t["ticker"], "action": "BUY", "shares": 0, "price": t["entry"],
+                     "currency": "USD", "value": None, "fee": None, "reason": f"20-{unit} high above the 200-{unit} average"})
     for p in state.get("positions", []):
-        rows.insert(0, {"date": p["since"], "ticker": p["ticker"], "action": "BUY", "shares": round(p["shares"], 2),
+        rows.insert(0, {"date": dk(p["since"]), "ticker": p["ticker"], "action": "BUY", "shares": round(p["shares"], 2),
                         "price": p["entry"], "currency": "USD", "value": None, "fee": None,
-                        "reason": "20-day high above the 200-day average, bought after the close (still held)"})
+                        "reason": f"20-{unit} high above the 200-{unit} average (still held)"})
     rows.sort(key=lambda r: r["date"], reverse=True)
 
     # the stocks nearest a buy signal now: above the 200-day average, ranked by how close they are to a 20-day high
@@ -187,7 +212,24 @@ def main():
 
     research = load(ROOT / "research/active_trader.json", None)
     table = None
-    if research:
+    intra = load(ROOT / "research/intraday_active.json", None) if hourly else None
+    if intra:
+        nof = {r["name"].replace(", NO COSTS", ""): r for r in intra if not r["costs"]}
+        cell = lambda x: "–" if x is None else f"{x:+.1f}%"  # noqa: E731
+        trs = []
+        for r in intra:
+            if not r["costs"] or r["session"] not in ("regular hours", "pre- and after-market too", ""):
+                continue
+            trs.append({"cells": [r["name"], cell(r["cagr_pct"]), cell(nof.get(r["name"], {}).get("cagr_pct")),
+                                  cell(r["max_drawdown_pct"]), f"{r['trades_per_day']:.1f}", f"{r['fees_pct_per_year']:.0f}%"],
+                        "chosen": r["rule"] == cfg["rule"] and r["K"] == cfg["max_stocks"] and r["session"] == "regular hours"})
+        table = {"intro": "Every rule tested on two years of hourly bars of US-listed stocks, yearly returns after Saxo's fees "
+                          "and the 27% tax, with the same rule without fees beside it. On hourly bars every rule lost money "
+                          "after fees: the minimum commission and the spread on several trades a week cost more than the "
+                          "rules earn. The daily breakout rule made money over the same two years. Pre- and after-market "
+                          "hours made every rule worse, even before fees. Today's stock list flatters every rule.",
+                 "headers": ["Rule", "After fees", "No fees", "Worst drop", "Trades a day", "Fees a year"], "rows": trs}
+    elif research:
         nof = {r["name"].replace(", NO COSTS", ""): r for r in research if not r["costs"]}
         cell = lambda x: "–" if x is None else f"{x:+.1f}%"  # noqa: E731
         trs = []
@@ -213,15 +255,20 @@ def main():
         "why": cfg.get("_note"),
         "strategy": {"id": "daytrade", "label": cfg["label"], "cash": round(state.get("cash", total), 2), "started": st["started"],
                      "stats": {"value": round(total, 2), "total_return_pct": round((total / cfg["capital"] - 1) * 100, 2),
-                               "day_pct": round(day_pct, 2), "max_drawdown_pct": round(worst * 100, 1), "days": len(v)},
+                               "day_pct": round(day_pct, 2), "max_drawdown_pct": round(worst * 100, 1), "days": len(vd)},
                      "holdings": holdings, "pending": pending,
                      "costs": {"commission": round(fees, 2), "fx": 0.0, "slippage": 0.0}, "costs_total": round(fees, 2),
                      "tax_accrued": round(accrued, 2), "after_tax_value": round(total - accrued, 2), "nofee_value": round(nofee, 2)},
-        "ranking": ranking, "ranking_title": "Closest to a buy signal", "ranking_label": "Below 20-day high",
-        "ranking_note": ("A stock is bought when it closes at its highest close in 20 days while above its 200-day average "
-                         "(0% in this list), and sold after it closes below its lowest close of the previous 10 days. "
-                         "Signals are read at the US close (22:00 Danish time) and traded straight away in the after-hours "
-                         "session; the page is updated every 30 minutes."),
+        "ranking": ranking, "ranking_title": "Closest to a buy signal", "ranking_label": f"Below 20-{unit} high",
+        "ranking_note": (f"A stock is bought when it closes at its highest close in 20 {unit}s while above its "
+                         f"200-{unit} average (0% in this list)"
+                         + (", and sold after it closes below its lowest close of the previous 10 hours or falls 8% "
+                            "below its buying price. It looks every hour of the US trading day (15:30-22:00 Danish "
+                            "time) and trades at the next hour's open; the page is updated every 30 minutes."
+                            if hourly else
+                            ", and sold after it closes below its lowest close of the previous 10 days. Signals are read "
+                            "at the US close and traded straight away in the after-hours session; the page is updated "
+                            "every 30 minutes.")),
         "equity": equity, "trades": rows, "research_table": table,
     }
     write(SITE, site)

@@ -167,7 +167,7 @@
     $("#log").replaceChildren(
       el("thead", {}, el("tr", {}, el("th", { text: "Date" }), el("th", { text: "Trade" }), el("th", { class: "num", text: "Amount" }), el("th", { class: "num", text: "Fees" }), el("th", { class: "num hide-sm", text: "Price" }), el("th", { text: "Reason" }))),
       el("tbody", {}, rows.length ? rows.map((t) => el("tr", {},
-        el("td", { text: fmtDate(t.date, { day: "numeric", month: "short" }) }),
+        el("td", { text: fmtDate(String(t.date).slice(0, 10), { day: "numeric", month: "short" }) + (String(t.date).length > 10 ? " " + String(t.date).slice(11, 16) : "") }),
         el("td", {}, el("b", { text: t.action === "BUY" ? "Buy " : t.action === "SELL" ? "Sell " : t.action + " " }), el("span", { class: "tick", text: t.ticker }), t.shares ? `, ${+t.shares} shares` : ""),
         el("td", { class: "num", text: t.value ? money(t.value) : "–" }), el("td", { class: "num", text: t.fee ? money(t.fee, 2) : "–" }),
         el("td", { class: "num hide-sm", text: t.price ? (+t.price).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + (t.currency || "") : "–" }), el("td", { class: "out", text: t.reason }))) :

@@ -40,6 +40,11 @@ COMM, SLIP, TAX = 0.0008, 0.0005, 0.27
 MIN_FEE = {"USD": 1.0, "EUR": 3.0, "GBP": 3.0, "CHF": 3.0, "SEK": 25.0, "NOK": 25.0, "DKK": 10.0}
 
 
+def ds(ts) -> str:
+    """A bar's date, with the time when the bars are intraday."""
+    return ts.strftime("%Y-%m-%d") if ts.hour == 0 and ts.minute == 0 else ts.strftime("%Y-%m-%d %H:%M")
+
+
 def fee(local, ccy):
     return max(local * COMM, MIN_FEE.get(markets.major(ccy), 3.0) / markets.unit_scale(ccy)) + local * SLIP
 
@@ -94,7 +99,7 @@ def simulate(px, ccy, fx, rule, K, costs=True, capital=CAPITAL, log=None, start=
         fees_paid += f * R[i, j]
         trips += 1
         if log is not None:
-            log.append({"ticker": tick[j], "entry_date": str(dates[p["i"]].date()), "exit_date": str(dates[i].date()),
+            log.append({"ticker": tick[j], "entry_date": ds(dates[p["i"]]), "exit_date": ds(dates[i]),
                         "entry": p["entry"], "exit": float(price), "return_pct": round((price / p["entry"] - 1) * 100, 2),
                         "why": why, "result_dkk": round((local - f) * R[i, j] - p["cost_dkk"], 2)})
 
@@ -197,7 +202,7 @@ def simulate(px, ccy, fx, rule, K, costs=True, capital=CAPITAL, log=None, start=
         i = len(dates) - 1
         state.update({"cash": cash, "fees": fees_paid, "tax_year_start": year_start, "loss_carry": carry,
                       "positions": [{"ticker": tick[j], "shares": p["shares"], "entry": p["entry"],
-                                     "since": str(dates[p["i"]].date()), "price": float(CF[i, j]),
+                                     "since": ds(dates[p["i"]]), "price": float(CF[i, j]),
                                      "value_dkk": float(p["shares"] * CF[i, j] * R[i, j]), "stop": p["stop"], "tp": p["tp"],
                                      "currency": ccy[tick[j]]} for j, p in pos.items()],
                       "orders": [{"ticker": tick[j], "side": -1} for j in pending_sell] +

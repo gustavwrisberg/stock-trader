@@ -47,13 +47,13 @@
     "rebalance": "weekly"
   },
   "daytrade": {
-    "_note": "The Day trader page: always on, may hold overnight, and trades whenever a signal fires instead of on a calendar. A US-listed stock above its 200-day average that closes at its highest close in 20 days is bought straight after the close in the after-hours session; it is sold the same way after it closes below its lowest close of the previous 10 days, so winners run and losers are cut. At most 2 stocks at a time. In research/active_trader.md this was the best always-on rule after fees: 25.0% a year 2012-2026 on today's US-listed stocks (the S&P 500 made 16.5%), with about one trade every two weeks and a worst drop of 52%. The rules that trade more (2-4 times a week, buying oversold stocks and selling the bounce) made more before fees in some tests but lost after them. Today's stock list flatters every rule. US-listed only: the European price data had errors the test could not trust, and dollars held in the account mean no currency charge per trade. Since December 2026 US stocks trade 23 hours a day on weekdays, so orders fill at the first after-hours price after the signal (with a wider 0.15% spread) instead of the next morning's open. The backtest filled at the next open, so the after-hours fills are not tested.",
+    "_note": "The Day trader page: trades through the day. Every hour of the US trading day it looks at the US-listed stocks: one that is above its 200-hour average (about a month) and closes the hour at its highest close in 20 hours is bought at the next hour's open; it is sold at the next hour's open after it closes an hour below its lowest close of the previous 10 hours, or straight away if it falls 8% below its buying price. At most 2 stocks at a time, held overnight when the rule says so. In research/intraday_active.md this was the best rule on hourly bars, but it still lost 5.4% a year over two years after fees (29.6% a year before them): with about 4 trades a week the minimum commission and the spread cost about 31% of the money a year. The same rule on daily bars made 19.3% a year over those two years. Pre- and after-market hours made every hourly rule worse, even before fees, so it trades in regular hours only.",
     "label": "Day trader",
-    "rule": "breakout",
+    "rule": "breakout stop",
     "max_stocks": 2,
     "capital": 10000,
-    "rule_tag": "breakout-v1",
-    "account": "normal Saxo account with dollars held (no currency charge per trade), 27% share tax",
-    "after_hours_spread_pct": 0.15
+    "bars": "1h",
+    "rule_tag": "breakout-stop-1h-v1",
+    "account": "normal Saxo account with dollars held (no currency charge per trade), 27% share tax"
   }
 }
