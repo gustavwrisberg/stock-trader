@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-28T08:44:03Z",
- "as_of": "2026-12-24",
+ "generated_at": "2026-12-29T10:00:19Z",
+ "as_of": "2026-12-28",
  "demo": false,
  "config": {
   "starting_cash": 10000
@@ -18,40 +18,43 @@
  "strategy": {
   "id": "daytrade",
   "label": "Day trader",
-  "cash": 10000,
+  "cash": 0.0,
   "started": "2026-12-28",
   "stats": {
-   "value": 10000.0,
-   "total_return_pct": 0.0,
+   "value": 9980.92,
+   "total_return_pct": -0.19,
    "day_pct": 0.0,
-   "max_drawdown_pct": 0.0,
+   "max_drawdown_pct": -0.4,
    "days": 1
   },
-  "holdings": [],
+  "holdings": [
+   {
+    "ticker": "AMZN",
+    "name": "Amazon, since 2026-12-28 16:30",
+    "shares": 2.6,
+    "value": 4976.44,
+    "pnl_pct": -0.28
+   },
+   {
+    "ticker": "SHEL",
+    "name": "Shell, since 2026-12-28 16:30",
+    "shares": 7.27,
+    "value": 5004.48,
+    "pnl_pct": 0.28
+   }
+  ],
   "pending": [],
   "costs": {
-   "commission": 0.0,
+   "commission": 18.97,
    "fx": 0.0,
    "slippage": 0.0
   },
-  "costs_total": 0.0,
+  "costs_total": 18.97,
   "tax_accrued": 0.0,
-  "after_tax_value": 10000.0,
-  "nofee_value": 10000.0
+  "after_tax_value": 9980.92,
+  "nofee_value": 9999.89
  },
  "ranking": [
-  {
-   "ticker": "ABBV",
-   "name": "AbbVie",
-   "mom_pct": 0.0,
-   "region": "US"
-  },
-  {
-   "ticker": "CAT",
-   "name": "Caterpillar",
-   "mom_pct": 0.0,
-   "region": "US"
-  },
   {
    "ticker": "BN",
    "name": "Brookfield Corp",
@@ -65,8 +68,20 @@
    "region": "US"
   },
   {
-   "ticker": "IBN",
-   "name": "ICICI Bank",
+   "ticker": "ASML",
+   "name": "ASML",
+   "mom_pct": 0.0,
+   "region": "US"
+  },
+  {
+   "ticker": "XOM",
+   "name": "ExxonMobil",
+   "mom_pct": 0.0,
+   "region": "US"
+  },
+  {
+   "ticker": "UNP",
+   "name": "Union Pacific",
    "mom_pct": 0.0,
    "region": "US"
   }
@@ -77,12 +92,35 @@
  "equity": [
   {
    "date": "2026-12-28",
-   "value": 10000.0,
-   "sp500": 10276.29,
-   "nofee": 10000.0
+   "value": 9980.92,
+   "sp500": 10367.03,
+   "nofee": 9999.89
   }
  ],
- "trades": [],
+ "trades": [
+  {
+   "date": "2026-12-28 16:30",
+   "ticker": "SHEL",
+   "action": "BUY",
+   "shares": 7.27,
+   "price": 98.2300033569336,
+   "currency": "USD",
+   "value": null,
+   "fee": null,
+   "reason": "20-hour high above the 200-hour average (still held)"
+  },
+  {
+   "date": "2026-12-28 16:30",
+   "ticker": "AMZN",
+   "action": "BUY",
+   "shares": 2.6,
+   "price": 274.7550048828125,
+   "currency": "USD",
+   "value": null,
+   "fee": null,
+   "reason": "20-hour high above the 200-hour average (still held)"
+  }
+ ],
  "research_table": {
   "intro": "Every rule tested on two years of hourly bars of US-listed stocks, yearly returns after Saxo's fees and the 27% tax, with the same rule without fees beside it. On hourly bars every rule lost money after fees: the minimum commission and the spread on several trades a week cost more than the rules earn. The daily breakout rule made money over the same two years. Pre- and after-market hours made every rule worse, even before fees. Today's stock list flatters every rule.",
   "headers": [
