@@ -91,10 +91,11 @@ def main():
     hourly = cfg.get("bars") == "1h"
     unit = "hour" if hourly else "day"
     when = "at the next hour's open" if hourly else "straight after the close, in the after-hours session"
-    # enough history for the 200-bar average before the start: 420 days of daily bars, or ~50 days of hourly ones
-    start_dl = (dt.date.fromisoformat(st["started"]) - dt.timedelta(days=50 if hourly else 420)).isoformat()
+    # enough history before the start for the 200-bar average (and the 260 bars a stock needs to be ranked):
+    # 420 calendar days of daily bars, or 80 calendar days of hourly ones (7 bars a trading day)
+    start_dl = (dt.date.fromisoformat(st["started"]) - dt.timedelta(days=80 if hourly else 420)).isoformat()
     df = yf.download(pool, start=start_dl, interval="1h" if hourly else "1d", prepost=False, auto_adjust=True,
-                     progress=False, threads=True)
+                     progress=False, threads=False)  # threads make yfinance's cache fail ("database is locked")
     px = {f: df[f].copy() for f in ("Open", "High", "Low", "Close")}
     for f in px:
         idx = pd.to_datetime(px[f].index)

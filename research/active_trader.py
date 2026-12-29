@@ -62,7 +62,7 @@ def indicators(h, l, c):
     keys = ("sma200", "sma5", "rsi2", "hi20", "lo10p", "mom63")
     out = {k: pd.DataFrame(index=c.index, columns=cols, dtype=float) for k in keys}
     for t in cols:
-        cc = c[t].dropna()
+        cc = pd.to_numeric(c[t], errors="coerce").dropna()
         vals = {"sma200": cc.rolling(200).mean(), "sma5": cc.rolling(5).mean(), "rsi2": rsi(cc.to_frame()).iloc[:, 0],
                 "hi20": cc.rolling(20).max(), "lo10p": cc.rolling(10).min().shift(1), "mom63": cc / cc.shift(63) - 1}
         for k in keys:
@@ -80,8 +80,9 @@ def simulate(px, ccy, fx, rule, K, costs=True, capital=CAPITAL, log=None, start=
     the after-hours session at that price (paying ext_slip spread instead of the normal one) instead of waiting
     for the next open; None leaves it for the next open."""
     tick, I = indicators(px["High"], px["Low"], px["Close"])
-    O, H, L, C = (px[f][tick].to_numpy() for f in ("Open", "High", "Low", "Close"))
-    CF = px["Close"][tick].ffill().to_numpy()
+    # float arrays: a stock whose download failed comes back as an all-empty column of type object
+    O, H, L, C = (px[f][tick].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float) for f in ("Open", "High", "Low", "Close"))
+    CF = px["Close"][tick].apply(pd.to_numeric, errors="coerce").ffill().to_numpy(dtype=float)
     dates = px["Close"].index
     R = np.array([[fx(ccy[t], d) for t in tick] for d in dates]) if True else None
     cash, pos, pending_buy, pending_sell = capital, {}, [], set()
@@ -171,7 +172,7 @@ def simulate(px, ccy, fx, rule, K, costs=True, capital=CAPITAL, log=None, start=
             else:
                 sig = up & (c >= I["hi20"][i])
                 score = -I["mom63"][i]
-            idx = [j for j in np.where(sig & done)[0] if j not in pos]
+            idx = [j for j in np.where(np.asarray(sig, dtype=bool) & done)[0] if j not in pos]
             pending_buy = sorted(idx, key=lambda j: score[j])[:free]
         if fill_after_close is not None:
             for j in list(pending_sell):
