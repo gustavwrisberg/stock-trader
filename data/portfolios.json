@@ -30,7 +30,7 @@
   },
   "pending": [],
   "started": "2026-11-23",
-  "last_run": "2026-12-24",
+  "last_run": "2026-12-28",
   "last_period": "2026-Q4",
   "year": 2026,
   "year_start_value": 10000.0,
@@ -75,7 +75,7 @@
   },
   "pending": [],
   "started": "2026-11-23",
-  "last_run": "2026-12-24",
+  "last_run": "2026-12-28",
   "last_period": "2026-Q4",
   "year": 2026,
   "year_start_value": 10000.0,
@@ -102,7 +102,7 @@
   },
   "pending": [],
   "started": "2026-11-23",
-  "last_run": "2026-12-24",
+  "last_run": "2026-12-28",
   "last_period": null,
   "year": 2026,
   "year_start_value": 10000.0,
@@ -147,7 +147,7 @@
   },
   "pending": [],
   "started": "2026-12-09",
-  "last_run": "2026-12-24",
+  "last_run": "2026-12-28",
   "last_period": "2026-Q4",
   "year": 2026,
   "year_start_value": 10000.0,
@@ -192,7 +192,7 @@
   },
   "pending": [],
   "started": "2026-12-09",
-  "last_run": "2026-12-24",
+  "last_run": "2026-12-28",
   "last_period": "2026-Q4",
   "year": 2026,
   "year_start_value": 10000.0,
@@ -237,7 +237,7 @@
   },
   "pending": [],
   "started": "2026-12-09",
-  "last_run": "2026-12-24",
+  "last_run": "2026-12-28",
   "last_period": "2026",
   "year": 2026,
   "year_start_value": 10000.0,
@@ -264,7 +264,7 @@
   },
   "pending": [],
   "started": "2026-12-09",
-  "last_run": "2026-12-24",
+  "last_run": "2026-12-28",
   "last_period": "2026-12",
   "year": 2026,
   "year_start_value": 10000.0,
@@ -280,8 +280,15 @@
   "deposits": 10000.0
  },
  "weekly": {
-  "cash": 10000.0,
-  "positions": {},
+  "cash": 3642.4915964094525,
+  "positions": {
+   "ASX": {
+    "shares": 30,
+    "cost_dkk": 6357.5084035905475,
+    "entry_price": 30.22510408401489,
+    "entry_date": "2026-12-28"
+   }
+  },
   "pending": [
    {
     "ticker": "SEPL.L",
@@ -289,25 +296,18 @@
     "placed": "2026-12-24",
     "budget_dkk": 5000.0,
     "reason": "New entry: rank #1, +210% 12-1m momentum"
-   },
-   {
-    "ticker": "ASX",
-    "side": 1,
-    "placed": "2026-12-24",
-    "budget_dkk": 5000.0,
-    "reason": "New entry: rank #2, +106% 12-1m momentum"
    }
   ],
   "started": "2026-12-23",
-  "last_run": "2026-12-24",
-  "last_period": "2026-W52",
+  "last_run": "2026-12-28",
+  "last_period": "2026-W53",
   "year": 2026,
   "year_start_value": 10000.0,
   "loss_carry": 0.0,
   "costs": {
-   "commission": 0.0,
-   "fx_fee": 0.0,
-   "slippage": 0.0,
+   "commission": 7.003565447330475,
+   "fx_fee": 15.836670419309769,
+   "slippage": 3.1657512082574972,
    "withholding": 0.0,
    "tax": 0.0
   },
@@ -333,8 +333,8 @@
   },
   "pending": [],
   "started": "2026-12-23",
-  "last_run": "2026-12-24",
-  "last_period": "2026-W52",
+  "last_run": "2026-12-28",
+  "last_period": "2026-W53",
   "year": 2026,
   "year_start_value": 10000.0,
   "loss_carry": 0.0,
