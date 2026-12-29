@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T15:44:00Z",
+ "generated_at": "2026-12-29T22:08:59Z",
  "as_of": "2026-12-29",
  "demo": false,
  "config": {
@@ -21,40 +21,58 @@
   "cash": 0.0,
   "started": "2026-12-28",
   "stats": {
-   "value": 10040.93,
-   "total_return_pct": 0.41,
-   "day_pct": 0.6,
+   "value": 10061.41,
+   "total_return_pct": 0.61,
+   "day_pct": 0.81,
    "max_drawdown_pct": -0.4,
    "days": 2
   },
   "holdings": [
    {
-    "ticker": "AMZN",
-    "name": "Amazon, since 2026-12-28 16:30",
-    "shares": 2.6,
-    "value": 4976.84,
-    "pnl_pct": -0.52
-   },
-   {
     "ticker": "SHEL",
     "name": "Shell, since 2026-12-28 16:30",
     "shares": 7.27,
-    "value": 5064.09,
-    "pnl_pct": 1.22
+    "value": 5076.33,
+    "pnl_pct": 1.04
+   },
+   {
+    "ticker": "ABBV",
+    "name": "AbbVie, since 2026-12-29 18:30",
+    "shares": 2.4,
+    "value": 4985.08,
+    "pnl_pct": 0.27
    }
   ],
   "pending": [],
   "costs": {
-   "commission": 18.97,
+   "commission": 38.02,
    "fx": 0.0,
    "slippage": 0.0
   },
-  "costs_total": 18.97,
-  "tax_accrued": 11.05,
-  "after_tax_value": 10029.88,
-  "nofee_value": 10060.02
+  "costs_total": 38.02,
+  "tax_accrued": 16.58,
+  "after_tax_value": 10044.83,
+  "nofee_value": 10099.68
  },
  "ranking": [
+  {
+   "ticker": "CHT",
+   "name": "Chunghwa Telecom",
+   "mom_pct": 0.0,
+   "region": "US"
+  },
+  {
+   "ticker": "UNP",
+   "name": "Union Pacific",
+   "mom_pct": 0.0,
+   "region": "US"
+  },
+  {
+   "ticker": "MCD",
+   "name": "McDonald's",
+   "mom_pct": 0.0,
+   "region": "US"
+  },
   {
    "ticker": "SPOT",
    "name": "Spotify",
@@ -62,27 +80,9 @@
    "region": "US"
   },
   {
-   "ticker": "AVGO",
-   "name": "Broadcom",
-   "mom_pct": -0.05,
-   "region": "US"
-  },
-  {
-   "ticker": "UNP",
-   "name": "Union Pacific",
-   "mom_pct": -0.06,
-   "region": "US"
-  },
-  {
-   "ticker": "XOM",
-   "name": "ExxonMobil",
-   "mom_pct": -0.14,
-   "region": "US"
-  },
-  {
-   "ticker": "SHEL",
-   "name": "Shell",
-   "mom_pct": -0.18,
+   "ticker": "BRK-B",
+   "name": "Berkshire Hathaway",
+   "mom_pct": -0.0,
    "region": "US"
   }
  ],
@@ -98,12 +98,34 @@
   },
   {
    "date": "2026-12-29",
-   "value": 10040.93,
+   "value": 10061.41,
    "sp500": 10367.03,
-   "nofee": 10060.02
+   "nofee": 10099.68
   }
  ],
  "trades": [
+  {
+   "date": "2026-12-29 18:30",
+   "ticker": "ABBV",
+   "action": "BUY",
+   "shares": 2.4,
+   "price": 294.2699890136719,
+   "currency": "USD",
+   "value": null,
+   "fee": null,
+   "reason": "20-hour high above the 200-hour average (still held)"
+  },
+  {
+   "date": "2026-12-29 18:30",
+   "ticker": "AMZN",
+   "action": "SELL",
+   "shares": 0,
+   "price": 272.92999267578125,
+   "currency": "USD",
+   "value": null,
+   "fee": null,
+   "reason": "Signal exit: -0.7% since 2026-12-28 16:30, -19 kr"
+  },
   {
    "date": "2026-12-28 16:30",
    "ticker": "SHEL",
@@ -119,12 +141,12 @@
    "date": "2026-12-28 16:30",
    "ticker": "AMZN",
    "action": "BUY",
-   "shares": 2.6,
+   "shares": 0,
    "price": 274.7550048828125,
    "currency": "USD",
    "value": null,
    "fee": null,
-   "reason": "20-hour high above the 200-hour average (still held)"
+   "reason": "20-hour high above the 200-hour average"
   }
  ],
  "research_table": {
