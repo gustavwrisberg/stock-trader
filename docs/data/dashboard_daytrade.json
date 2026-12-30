@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T14:59:34Z",
+ "generated_at": "2026-12-30T21:14:53Z",
  "as_of": "2026-12-30",
  "demo": false,
  "config": {
@@ -18,71 +18,56 @@
  "strategy": {
   "id": "daytrade",
   "label": "Day trader",
-  "cash": 0.0,
+  "cash": 10007.24,
   "started": "2026-12-28",
   "stats": {
-   "value": 10053.07,
-   "total_return_pct": 0.53,
-   "day_pct": 0.35,
-   "max_drawdown_pct": -0.4,
+   "value": 10007.24,
+   "total_return_pct": 0.07,
+   "day_pct": -0.1,
+   "max_drawdown_pct": -0.7,
    "days": 3
   },
-  "holdings": [
-   {
-    "ticker": "SHEL",
-    "name": "Shell, since 2026-12-28 16:30",
-    "shares": 7.27,
-    "value": 5068.47,
-    "pnl_pct": 0.75
-   },
-   {
-    "ticker": "ABBV",
-    "name": "AbbVie, since 2026-12-29 18:30",
-    "shares": 2.4,
-    "value": 4984.6,
-    "pnl_pct": 0.13
-   }
-  ],
+  "holdings": [],
   "pending": [],
   "costs": {
-   "commission": 37.94,
+   "commission": 57.06,
    "fx": 0.0,
    "slippage": 0.0
   },
-  "costs_total": 37.94,
-  "tax_accrued": 14.33,
-  "after_tax_value": 10038.74,
-  "nofee_value": 10091.31
+  "costs_total": 57.06,
+  "tax_accrued": 1.95,
+  "after_tax_value": 10005.29,
+  "nofee_value": 10064.45
  },
  "ranking": [
   {
-   "ticker": "BN",
-   "name": "Brookfield Corp",
+   "ticker": "TSLA",
+   "name": "Tesla",
    "mom_pct": 0.0,
    "region": "US"
   },
   {
-   "ticker": "ONC",
-   "name": "BeOne Medicines",
-   "mom_pct": 0.0,
-   "region": "US"
-  },
-  {
-   "ticker": "YUMC",
-   "name": "Yum China",
+   "ticker": "TM",
+   "name": "Toyota",
    "mom_pct": 0.0,
    "region": "US"
   },
   {
    "ticker": "CHT",
    "name": "Chunghwa Telecom",
-   "mom_pct": 0.0,
+   "mom_pct": -0.11,
+   "region": "US"
+  },
+  {
+   "ticker": "ONC",
+   "name": "BeOne Medicines",
+   "mom_pct": -0.15,
    "region": "US"
   },
   {
    "ticker": "BRK-B",
    "name": "Berkshire Hathaway",
-   "mom_pct": -0.04,
+   "mom_pct": -0.17,
    "region": "US"
   }
  ],
@@ -98,28 +83,50 @@
   },
   {
    "date": "2026-12-29",
-   "value": 10017.64,
+   "value": 10017.13,
    "sp500": 10366.98,
-   "nofee": 10055.74
+   "nofee": 10055.22
   },
   {
    "date": "2026-12-30",
-   "value": 10053.07,
+   "value": 10007.24,
    "sp500": 10366.98,
-   "nofee": 10091.31
+   "nofee": 10064.45
   }
  ],
  "trades": [
   {
+   "date": "2026-12-30 20:30",
+   "ticker": "SHEL",
+   "action": "SELL",
+   "shares": 0,
+   "price": 98.80999755859375,
+   "currency": "USD",
+   "value": null,
+   "fee": null,
+   "reason": "Signal exit: +0.6% since 2026-12-28 16:30, +59 kr"
+  },
+  {
+   "date": "2026-12-30 20:30",
+   "ticker": "ABBV",
+   "action": "SELL",
+   "shares": 0,
+   "price": 292.55999755859375,
+   "currency": "USD",
+   "value": null,
+   "fee": null,
+   "reason": "Signal exit: -0.6% since 2026-12-29 18:30, -12 kr"
+  },
+  {
    "date": "2026-12-29 18:30",
    "ticker": "ABBV",
    "action": "BUY",
-   "shares": 2.4,
+   "shares": 0,
    "price": 294.2699890136719,
    "currency": "USD",
    "value": null,
    "fee": null,
-   "reason": "20-hour high above the 200-hour average (still held)"
+   "reason": "20-hour high above the 200-hour average"
   },
   {
    "date": "2026-12-29 18:30",
@@ -136,12 +143,12 @@
    "date": "2026-12-28 16:30",
    "ticker": "SHEL",
    "action": "BUY",
-   "shares": 7.27,
+   "shares": 0,
    "price": 98.2300033569336,
    "currency": "USD",
    "value": null,
    "fee": null,
-   "reason": "20-hour high above the 200-hour average (still held)"
+   "reason": "20-hour high above the 200-hour average"
   },
   {
    "date": "2026-12-28 16:30",
