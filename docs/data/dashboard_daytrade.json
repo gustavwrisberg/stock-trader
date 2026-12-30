@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T22:08:59Z",
+ "generated_at": "2026-12-30T02:14:48Z",
  "as_of": "2026-12-29",
  "demo": false,
  "config": {
@@ -21,9 +21,9 @@
   "cash": 0.0,
   "started": "2026-12-28",
   "stats": {
-   "value": 10061.41,
-   "total_return_pct": 0.61,
-   "day_pct": 0.81,
+   "value": 10017.13,
+   "total_return_pct": 0.17,
+   "day_pct": 0.36,
    "max_drawdown_pct": -0.4,
    "days": 2
   },
@@ -32,27 +32,27 @@
     "ticker": "SHEL",
     "name": "Shell, since 2026-12-28 16:30",
     "shares": 7.27,
-    "value": 5076.33,
-    "pnl_pct": 1.04
+    "value": 5053.73,
+    "pnl_pct": 1.03
    },
    {
     "ticker": "ABBV",
     "name": "AbbVie, since 2026-12-29 18:30",
     "shares": 2.4,
-    "value": 4985.08,
+    "value": 4963.39,
     "pnl_pct": 0.27
    }
   ],
   "pending": [],
   "costs": {
-   "commission": 38.02,
+   "commission": 37.94,
    "fx": 0.0,
    "slippage": 0.0
   },
-  "costs_total": 38.02,
-  "tax_accrued": 16.58,
-  "after_tax_value": 10044.83,
-  "nofee_value": 10099.68
+  "costs_total": 37.94,
+  "tax_accrued": 4.62,
+  "after_tax_value": 10012.5,
+  "nofee_value": 10055.22
  },
  "ranking": [
   {
@@ -98,9 +98,9 @@
   },
   {
    "date": "2026-12-29",
-   "value": 10061.41,
+   "value": 10017.13,
    "sp500": 10367.03,
-   "nofee": 10099.68
+   "nofee": 10055.22
   }
  ],
  "trades": [
@@ -124,7 +124,7 @@
    "currency": "USD",
    "value": null,
    "fee": null,
-   "reason": "Signal exit: -0.7% since 2026-12-28 16:30, -19 kr"
+   "reason": "Signal exit: -0.7% since 2026-12-28 16:30, -40 kr"
   },
   {
    "date": "2026-12-28 16:30",
