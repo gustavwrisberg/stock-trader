@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30T12:47:35Z",
- "as_of": "2026-12-29",
+ "generated_at": "2026-12-30T14:59:34Z",
+ "as_of": "2026-12-30",
  "demo": false,
  "config": {
   "starting_cash": 10000
@@ -21,26 +21,26 @@
   "cash": 0.0,
   "started": "2026-12-28",
   "stats": {
-   "value": 10017.13,
-   "total_return_pct": 0.17,
-   "day_pct": 0.36,
+   "value": 10053.07,
+   "total_return_pct": 0.53,
+   "day_pct": 0.35,
    "max_drawdown_pct": -0.4,
-   "days": 2
+   "days": 3
   },
   "holdings": [
    {
     "ticker": "SHEL",
     "name": "Shell, since 2026-12-28 16:30",
     "shares": 7.27,
-    "value": 5053.73,
-    "pnl_pct": 1.03
+    "value": 5068.47,
+    "pnl_pct": 0.75
    },
    {
     "ticker": "ABBV",
     "name": "AbbVie, since 2026-12-29 18:30",
     "shares": 2.4,
-    "value": 4963.39,
-    "pnl_pct": 0.27
+    "value": 4984.6,
+    "pnl_pct": 0.13
    }
   ],
   "pending": [],
@@ -50,11 +50,29 @@
    "slippage": 0.0
   },
   "costs_total": 37.94,
-  "tax_accrued": 4.62,
-  "after_tax_value": 10012.5,
-  "nofee_value": 10055.22
+  "tax_accrued": 14.33,
+  "after_tax_value": 10038.74,
+  "nofee_value": 10091.31
  },
  "ranking": [
+  {
+   "ticker": "BN",
+   "name": "Brookfield Corp",
+   "mom_pct": 0.0,
+   "region": "US"
+  },
+  {
+   "ticker": "ONC",
+   "name": "BeOne Medicines",
+   "mom_pct": 0.0,
+   "region": "US"
+  },
+  {
+   "ticker": "YUMC",
+   "name": "Yum China",
+   "mom_pct": 0.0,
+   "region": "US"
+  },
   {
    "ticker": "CHT",
    "name": "Chunghwa Telecom",
@@ -62,27 +80,9 @@
    "region": "US"
   },
   {
-   "ticker": "UNP",
-   "name": "Union Pacific",
-   "mom_pct": 0.0,
-   "region": "US"
-  },
-  {
-   "ticker": "MCD",
-   "name": "McDonald's",
-   "mom_pct": 0.0,
-   "region": "US"
-  },
-  {
-   "ticker": "SPOT",
-   "name": "Spotify",
-   "mom_pct": 0.0,
-   "region": "US"
-  },
-  {
    "ticker": "BRK-B",
    "name": "Berkshire Hathaway",
-   "mom_pct": -0.0,
+   "mom_pct": -0.04,
    "region": "US"
   }
  ],
@@ -98,9 +98,15 @@
   },
   {
    "date": "2026-12-29",
-   "value": 10017.13,
+   "value": 10017.64,
    "sp500": 10366.98,
-   "nofee": 10055.22
+   "nofee": 10055.74
+  },
+  {
+   "date": "2026-12-30",
+   "value": 10053.07,
+   "sp500": 10366.98,
+   "nofee": 10091.31
   }
  ],
  "trades": [
