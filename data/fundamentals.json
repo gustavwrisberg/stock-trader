@@ -9197,7 +9197,7 @@
   }
  },
  "ARM": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "semiconductors",
   "metrics": {
    "roe_pct": {
@@ -9273,18 +9273,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 187.6,
-   "pe0": 215.63219,
-   "pb0": 22.08878,
-   "ev_ebitda0": 175.234,
-   "mcap_to_ev": 1.0157936785488828,
+   "price0": 175.4,
+   "pe0": 201.60919,
+   "pb0": 20.652302,
+   "ev_ebitda0": 163.658,
+   "mcap_to_ev": 1.0169107898155838,
    "fcf_to_ni": 1.049778761061947,
    "period": "FY2026",
    "sector": "semiconductors"
   }
  },
  "RMS.PA": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "fmcg-consumer",
   "metrics": {
    "roe_pct": {
@@ -9365,18 +9365,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 1193.5,
-   "pe0": 28.009857,
-   "pb0": 6.5714855,
-   "ev_ebitda0": 16.296,
-   "mcap_to_ev": 1.083198808534674,
+   "price0": 1200.5,
+   "pe0": 28.174137,
+   "pb0": 6.610028,
+   "ev_ebitda0": 16.399,
+   "mcap_to_ev": 1.082648210551161,
    "fcf_to_ni": 0.9312555260831122,
    "period": "FY2025",
    "sector": "fmcg-consumer"
   }
  },
  "BATS.L": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "fmcg-consumer",
   "metrics": {
    "roe_pct": {
@@ -9452,18 +9452,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 4565.0,
-   "pe0": 15.687285,
-   "pb0": 2.1260247,
-   "ev_ebitda0": 11.749,
-   "mcap_to_ev": 0.7442872211442331,
+   "price0": 4567.0,
+   "pe0": 15.694157,
+   "pb0": 2.126956,
+   "ev_ebitda0": 11.753,
+   "mcap_to_ev": 0.7440777679384759,
    "fcf_to_ni": 0.7344014589032174,
    "period": "FY2025",
    "sector": "fmcg-consumer"
   }
  },
  "SPOT": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "it-saas",
   "metrics": {
    "roe_pct": {
@@ -9538,18 +9538,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 612.74,
-   "pe0": 36.889824,
-   "pb0": 12.824449,
-   "ev_ebitda0": 43.116,
-   "mcap_to_ev": 1.0555813051891898,
+   "price0": 622.88,
+   "pe0": 37.980488,
+   "pb0": 13.036675,
+   "ev_ebitda0": 43.869,
+   "mcap_to_ev": 1.0546270571327072,
    "fcf_to_ni": 1.298372513562387,
    "period": "FY2025",
    "sector": "it-saas"
   }
  },
  "BBVA.MC": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -9578,18 +9578,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 21.68,
-   "pe0": 11.061224,
-   "pb0": 2.0575118,
+   "price0": 21.89,
+   "pe0": 11.168366,
+   "pb0": 2.0774415,
    "ev_ebitda0": null,
-   "mcap_to_ev": 0.7692216867806563,
+   "mcap_to_ev": 0.7709141926165393,
    "fcf_to_ni": 1.3013644453233142,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "UCG.MI": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -9618,18 +9618,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 81.77,
-   "pe0": 10.745071,
-   "pb0": 1.6484889,
+   "price0": 83.4,
+   "pe0": 11.0904255,
+   "pb0": 1.6813499,
    "ev_ebitda0": null,
-   "mcap_to_ev": 0.8333307701540281,
+   "mcap_to_ev": 0.8360761740972508,
    "fcf_to_ni": 0.6778410682603417,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "INVE-B.ST": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "holdco-assetmgr",
   "metrics": {
    "roe_pct": {
@@ -9657,18 +9657,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 426.15,
-   "pe0": 6.0446806,
-   "pb0": 1.1879143,
-   "ev_ebitda0": 6.278,
-   "mcap_to_ev": 0.9218764200488547,
+   "price0": 426.25,
+   "pe0": 6.076265,
+   "pb0": 1.1881931,
+   "ev_ebitda0": 6.28,
+   "mcap_to_ev": 0.9218934060413847,
    "fcf_to_ni": 0.12055697359899424,
    "period": "FY2025",
    "sector": "holdco-assetmgr"
   }
  },
  "ENR.DE": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "infra-capitalgoods",
   "metrics": {
    "roe_pct": {
@@ -9743,18 +9743,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 136.84,
-   "pe0": 31.313501,
-   "pb0": 10.259409,
-   "ev_ebitda0": 16.558,
-   "mcap_to_ev": 1.0714958755154604,
+   "price0": 139.96,
+   "pe0": 32.027462,
+   "pb0": 10.493327,
+   "ev_ebitda0": 16.962,
+   "mcap_to_ev": 1.0697909243074175,
    "fcf_to_ni": 2.111551678561988,
    "period": "FY2026",
    "sector": "infra-capitalgoods"
   }
  },
  "BP.L": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "oil-gas",
   "metrics": {
    "roe_pct": {
@@ -9829,18 +9829,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 564.1,
-   "pe0": 13.118604,
-   "pb0": 1.8903346,
-   "ev_ebitda0": 2.797,
-   "mcap_to_ev": 0.6617892188322433,
+   "price0": 575.7,
+   "pe0": 13.707143,
+   "pb0": 1.9292072,
+   "ev_ebitda0": 2.835,
+   "mcap_to_ev": 0.6662716301073807,
    "fcf_to_ni": 208.74074074074073,
    "period": "FY2025",
    "sector": "oil-gas"
   }
  },
  "LISN.SW": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "fmcg-consumer",
   "metrics": {
    "roe_pct": {
@@ -9921,18 +9921,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 86400.0,
-   "pe0": 27.254574,
-   "pb0": 4.5082307,
-   "ev_ebitda0": 18.067,
-   "mcap_to_ev": 4.4181795865656746,
+   "price0": 86300.0,
+   "pe0": 27.22303,
+   "pb0": 4.5030127,
+   "ev_ebitda0": 18.047,
+   "mcap_to_ev": 4.41783372060857,
    "fcf_to_ni": 0.26113861386138615,
    "period": "FY2025",
    "sector": "fmcg-consumer"
   }
  },
  "CS.PA": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "insurance",
   "metrics": {
    "roe_pct": {
@@ -9961,18 +9961,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 48.5,
-   "pe0": 13.072776,
-   "pb0": 2.1954644,
+   "price0": 49.08,
+   "pe0": 13.229111,
+   "pb0": 2.2217193,
    "ev_ebitda0": null,
-   "mcap_to_ev": 1.4989503109002118,
+   "mcap_to_ev": 1.490315413402281,
    "fcf_to_ni": 2.278291593058298,
    "period": "FY2025",
    "sector": "insurance"
   }
  },
  "EQNR.OL": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "oil-gas",
   "metrics": {
    "roe_pct": {
@@ -10053,18 +10053,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 384.1,
-   "pe0": 8.2160425,
-   "pb0": 2.167539,
-   "ev_ebitda0": 19.269,
-   "mcap_to_ev": 0.9794045013991707,
+   "price0": 395.1,
+   "pe0": 8.424307,
+   "pb0": 2.2296138,
+   "ev_ebitda0": 19.63,
+   "mcap_to_ev": 0.9883832962244185,
    "fcf_to_ni": 1.1852072179258377,
    "period": "FY2025",
    "sector": "oil-gas"
   }
  },
  "ATCO-A.ST": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "infra-capitalgoods",
   "metrics": {
    "roe_pct": {
@@ -10145,18 +10145,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 195.65,
-   "pe0": 34.9375,
-   "pb0": 8.043827,
-   "ev_ebitda0": 22.058,
-   "mcap_to_ev": 0.9861056515446602,
+   "price0": 194.6,
+   "pe0": 34.20035,
+   "pb0": 8.000658,
+   "ev_ebitda0": 21.942,
+   "mcap_to_ev": 0.9860317974402425,
    "fcf_to_ni": 0.998448145344436,
    "period": "FY2025",
    "sector": "infra-capitalgoods"
   }
  },
  "CABK.MC": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -10185,18 +10185,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 10.785,
-   "pe0": 11.851647,
-   "pb0": 1.8845011,
+   "price0": 10.84,
+   "pe0": 11.782609,
+   "pb0": 1.8941115,
    "ev_ebitda0": null,
-   "mcap_to_ev": 0.8088520062680365,
+   "mcap_to_ev": 0.8093708597288263,
    "fcf_to_ni": 0.6126848387671477,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "ENI.MI": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "oil-gas",
   "metrics": {
    "roe_pct": {
@@ -10277,18 +10277,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 24.47,
-   "pe0": 16.533783,
-   "pb0": 1.2958059,
-   "ev_ebitda0": 6.391,
-   "mcap_to_ev": 0.7416908519832397,
+   "price0": 25.1,
+   "pe0": 17.19178,
+   "pb0": 1.3291675,
+   "ev_ebitda0": 6.504,
+   "mcap_to_ev": 0.7476577015316661,
    "fcf_to_ni": 1.7073272273105746,
    "period": "FY2025",
    "sector": "oil-gas"
   }
  },
  "ARGX.BR": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "pharma-healthcare",
   "metrics": {
    "roe_pct": {
@@ -10308,8 +10308,23 @@
     "period": "FY2025",
     "note": "EBIT / (total assets - current liabilities)"
    },
+   "opm_pct": {
+    "value": 25.4,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "gross_margin_pct": {
+    "value": 89.2,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
    "cfo_to_pat_3y": {
     "value": 0.1,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025"
+   },
+   "fcf_margin_pct": {
+    "value": 13.82,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
    },
@@ -10337,6 +10352,12 @@
     "value": 5.23,
     "source": "Yahoo Finance via yfinance (aggregator, unverified)",
     "period": "FY2025"
+   },
+   "revenue_cagr_5y_pct": {
+    "value": 116.21,
+    "source": "Yahoo Finance via yfinance (aggregator, unverified)",
+    "period": "FY2025",
+    "note": "3-year CAGR (5y proxy)"
    }
   },
   "flags": {
@@ -10347,18 +10368,18 @@
   },
   "period": "FY2025",
   "val_inputs": {
-   "price0": 1081.0,
-   "pe0": 43.501007,
-   "pb0": 9.023086,
-   "ev_ebitda0": 32.859,
-   "mcap_to_ev": 1.088260934366621,
+   "price0": 1088.5,
+   "pe0": 43.802814,
+   "pb0": 9.085688,
+   "ev_ebitda0": 33.105,
+   "mcap_to_ev": 1.0876446189580438,
    "fcf_to_ni": 0.44388271215563047,
    "period": "FY2025",
    "sector": "pharma-healthcare"
   }
  },
  "MRK.DE": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "pharma-healthcare",
   "metrics": {
    "roe_pct": {
@@ -10439,18 +10460,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 154.25,
-   "pe0": 34.89819,
-   "pb0": 2.1298482,
-   "ev_ebitda0": 12.315,
-   "mcap_to_ev": 0.8992193627047155,
+   "price0": 154.95,
+   "pe0": 35.05656,
+   "pb0": 2.1395137,
+   "ev_ebitda0": 12.365,
+   "mcap_to_ev": 0.8996465185214033,
    "fcf_to_ni": 0.7569018404907976,
    "period": "FY2025",
    "sector": "pharma-healthcare"
   }
  },
  "GLEN.L": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "metals-mining",
   "metrics": {
    "roe_pct": {
@@ -10531,18 +10552,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 485.2,
-   "pe0": 14.270589,
-   "pb0": 1.8280917,
-   "ev_ebitda0": 7.433,
-   "mcap_to_ev": 0.6021430776795419,
+   "price0": 491.25,
+   "pe0": 14.886363,
+   "pb0": 1.8508863,
+   "ev_ebitda0": 7.489,
+   "mcap_to_ev": 0.6050820173778667,
    "fcf_to_ni": -0.7988980716253443,
    "period": "FY2025",
    "sector": "metals-mining"
   }
  },
  "DHL.DE": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "shipping-logistics",
   "metrics": {
    "roe_pct": {
@@ -10623,18 +10644,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 58.56,
-   "pe0": 17.638556,
-   "pb0": 2.7783842,
-   "ev_ebitda0": 10.122,
-   "mcap_to_ev": 0.7438750648033067,
+   "price0": 59.36,
+   "pe0": 17.879519,
+   "pb0": 2.8163402,
+   "ev_ebitda0": 10.223,
+   "mcap_to_ev": 0.7465399031503342,
    "fcf_to_ni": 1.8063410454155955,
    "period": "FY2025",
    "sector": "shipping-logistics"
   }
  },
  "ENGI.PA": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "utilities-power",
   "metrics": {
    "roe_pct": {
@@ -10715,18 +10736,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 26.54,
-   "pe0": 16.084848,
-   "pb0": 1.9783825,
-   "ev_ebitda0": 9.666,
-   "mcap_to_ev": 0.518152760707308,
+   "price0": 26.58,
+   "pe0": 16.30675,
+   "pb0": 1.9813641,
+   "ev_ebitda0": 9.731,
+   "mcap_to_ev": 0.5154676952012648,
    "fcf_to_ni": -2.370661605206074,
    "period": "FY2025",
    "sector": "utilities-power"
   }
  },
  "G.MI": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "insurance",
   "metrics": {
    "roe_pct": {
@@ -10755,18 +10776,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 45.91,
-   "pe0": 15.562712,
-   "pb0": 2.1624038,
-   "ev_ebitda0": 13.003,
-   "mcap_to_ev": 0.655839769672375,
+   "price0": 46.13,
+   "pe0": 15.637288,
+   "pb0": 2.1727662,
+   "ev_ebitda0": 13.164,
+   "mcap_to_ev": 0.6509236465346998,
    "fcf_to_ni": 4.608820709491851,
    "period": "FY2025",
    "sector": "insurance"
   }
  },
  "BARC.L": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -10795,18 +10816,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 408.15,
-   "pe0": 8.163,
-   "pb0": 0.8583596,
+   "price0": 410.15,
+   "pe0": 8.203,
+   "pb0": 0.8625657,
    "ev_ebitda0": null,
-   "mcap_to_ev": 1.0889271115530124,
+   "mcap_to_ev": 1.086662822057618,
    "fcf_to_ni": 2.733603238866397,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "LLOY.L": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -10835,9 +10856,9 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 94.14,
-   "pe0": 9.414,
-   "pb0": 1.1752809,
+   "price0": 94.96,
+   "pe0": 9.495999,
+   "pb0": 1.1855181,
    "ev_ebitda0": null,
    "mcap_to_ev": null,
    "fcf_to_ni": -0.14823641563393708,
@@ -10846,7 +10867,7 @@
   }
  },
  "VOLV-B.ST": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "infra-capitalgoods",
   "metrics": {
    "roe_pct": {
@@ -10927,18 +10948,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 353.2,
-   "pe0": 18.707628,
-   "pb0": 3.754172,
-   "ev_ebitda0": 16.037,
-   "mcap_to_ev": 0.7695163639652353,
+   "price0": 354.2,
+   "pe0": 18.760595,
+   "pb0": 3.764801,
+   "ev_ebitda0": 16.072,
+   "mcap_to_ev": 0.7700174264413878,
    "fcf_to_ni": 0.5649233805433016,
    "period": "FY2025",
    "sector": "infra-capitalgoods"
   }
  },
  "UCB.BR": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "pharma-healthcare",
   "metrics": {
    "roe_pct": {
@@ -11019,18 +11040,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 298.9,
-   "pe0": 26.404594,
-   "pb0": 4.8900595,
-   "ev_ebitda0": 19.06,
-   "mcap_to_ev": 0.9528181338494163,
+   "price0": 301.5,
+   "pe0": 26.634275,
+   "pb0": 4.932596,
+   "ev_ebitda0": 19.218,
+   "mcap_to_ev": 0.9532059694915506,
    "fcf_to_ni": 1.1822849807445444,
    "period": "FY2025",
    "sector": "pharma-healthcare"
   }
  },
  "CRH": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "chemicals-cement",
   "metrics": {
    "roe_pct": {
@@ -11111,18 +11132,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 87.7,
-   "pe0": 16.516006,
-   "pb0": 2.3334396,
-   "ev_ebitda0": 9.817,
-   "mcap_to_ev": 0.7652072617887056,
+   "price0": 86.26,
+   "pe0": 16.244822,
+   "pb0": 2.2951257,
+   "ev_ebitda0": 9.694,
+   "mcap_to_ev": 0.7622196955402649,
    "fcf_to_ni": 0.7806970509383379,
    "period": "FY2025",
    "sector": "chemicals-cement"
   }
  },
  "DBK.DE": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -11151,9 +11172,9 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 30.52,
-   "pe0": 8.976471,
-   "pb0": 0.71263456,
+   "price0": 31.25,
+   "pe0": 9.191176,
+   "pb0": 0.7296799,
    "ev_ebitda0": null,
    "mcap_to_ev": null,
    "fcf_to_ni": 7.554853346297197,
@@ -11162,7 +11183,7 @@
   }
  },
  "NWG.L": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -11191,9 +11212,9 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 597.4,
-   "pe0": 7.965334,
-   "pb0": 1.2284598,
+   "price0": 600.8,
+   "pe0": 8.118918,
+   "pb0": 1.2354513,
    "ev_ebitda0": null,
    "mcap_to_ev": null,
    "fcf_to_ni": 1.0567621828800875,
@@ -11202,7 +11223,7 @@
   }
  },
  "NDA-FI.HE": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -11231,18 +11252,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 15.985,
-   "pe0": 11.667883,
-   "pb0": 1.7327912,
+   "price0": 16.225,
+   "pe0": 11.843066,
+   "pb0": 1.7588075,
    "ev_ebitda0": null,
-   "mcap_to_ev": 0.24014663129445582,
+   "mcap_to_ev": 0.24287696523427293,
    "fcf_to_ni": -0.7935189031990029,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "BAYN.DE": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "pharma-healthcare",
   "metrics": {
    "roe_pct": {
@@ -11307,18 +11328,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 55.84,
+   "price0": 55.74,
    "pe0": null,
-   "pb0": 1.8803246,
-   "ev_ebitda0": 7.755,
-   "mcap_to_ev": 0.6177186018711982,
+   "pb0": 1.8769573,
+   "ev_ebitda0": 7.746,
+   "mcap_to_ev": 0.6172952595511129,
    "fcf_to_ni": null,
    "period": "FY2025",
    "sector": "pharma-healthcare"
   }
  },
  "HO.PA": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "infra-capitalgoods",
   "metrics": {
    "roe_pct": {
@@ -11399,18 +11420,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 283.2,
-   "pe0": 38.688526,
-   "pb0": 7.2671285,
-   "ev_ebitda0": 18.945,
-   "mcap_to_ev": 1.0015479613247167,
+   "price0": 288.1,
+   "pe0": 39.84786,
+   "pb0": 7.392866,
+   "ev_ebitda0": 19.468,
+   "mcap_to_ev": 0.9915368671965064,
    "fcf_to_ni": 1.5318602567930726,
    "period": "FY2025",
    "sector": "infra-capitalgoods"
   }
  },
  "STAN.L": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -11439,9 +11460,9 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 1914.0,
-   "pe0": 10.81356,
-   "pb0": 1.2630684,
+   "price0": 1905.5,
+   "pe0": 10.765537,
+   "pb0": 1.2574592,
    "ev_ebitda0": null,
    "mcap_to_ev": null,
    "fcf_to_ni": 7.784993418165862,
@@ -11450,7 +11471,7 @@
   }
  },
  "EOAN.DE": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "utilities-power",
   "metrics": {
    "roe_pct": {
@@ -11531,18 +11552,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 19.21,
-   "pe0": 11.434524,
-   "pb0": 2.2339807,
-   "ev_ebitda0": 8.858,
-   "mcap_to_ev": 0.516990272226042,
+   "price0": 19.385,
+   "pe0": 11.538691,
+   "pb0": 2.2543318,
+   "ev_ebitda0": 8.9,
+   "mcap_to_ev": 0.5192547363784215,
    "fcf_to_ni": -0.5403690888119954,
    "period": "FY2025",
    "sector": "utilities-power"
   }
  },
  "SHL.DE": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "pharma-healthcare",
   "metrics": {
    "roe_pct": {
@@ -11618,18 +11639,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 46.03,
-   "pe0": 23.36548,
-   "pb0": 2.5897377,
-   "ev_ebitda0": 15.585,
-   "mcap_to_ev": 0.8073869354525024,
+   "price0": 46.31,
+   "pe0": 23.507614,
+   "pb0": 2.6054912,
+   "ev_ebitda0": 15.662,
+   "mcap_to_ev": 0.808328302896872,
    "fcf_to_ni": 1.1043360433604337,
    "period": "FY2026",
    "sector": "pharma-healthcare"
   }
  },
  "CCEP": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "fmcg-consumer",
   "metrics": {
    "roe_pct": {
@@ -11710,18 +11731,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 115.82,
-   "pe0": 22.533075,
-   "pb0": 5.519348,
-   "ev_ebitda0": 17.562,
-   "mcap_to_ev": 0.8186557420384242,
+   "price0": 115.36,
+   "pe0": 22.313347,
+   "pb0": 5.497427,
+   "ev_ebitda0": 17.504,
+   "mcap_to_ev": 0.8173628194252995,
    "fcf_to_ni": 1.0314109165808445,
    "period": "FY2025",
    "sector": "fmcg-consumer"
   }
  },
  "GLE.PA": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -11750,9 +11771,9 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 69.79,
-   "pe0": 8.490268,
-   "pb0": 0.68178266,
+   "price0": 71.29,
+   "pe0": 8.790382,
+   "pb0": 0.6964363,
    "ev_ebitda0": null,
    "mcap_to_ev": null,
    "fcf_to_ni": -5.492048466489966,
@@ -11761,7 +11782,7 @@
   }
  },
  "ACA.PA": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -11790,9 +11811,9 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 15.65,
-   "pe0": 7.417062,
-   "pb0": 0.5932974,
+   "price0": 15.905,
+   "pe0": 7.683575,
+   "pb0": 0.6029646,
    "ev_ebitda0": null,
    "mcap_to_ev": null,
    "fcf_to_ni": 2.7121855107608366,
@@ -11801,7 +11822,7 @@
   }
  },
  "RWE.DE": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "utilities-power",
   "metrics": {
    "roe_pct": {
@@ -11882,18 +11903,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 60.5,
-   "pe0": 63.68421,
-   "pb0": 1.1328102,
-   "ev_ebitda0": 66.096,
-   "mcap_to_ev": 0.7118084015159014,
+   "price0": 60.6,
+   "pe0": 63.789474,
+   "pb0": 1.1346827,
+   "ev_ebitda0": 66.168,
+   "mcap_to_ev": 0.7122176057645847,
    "fcf_to_ni": -1.6160970935803258,
    "period": "FY2025",
    "sector": "utilities-power"
   }
  },
  "DSV.CO": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "shipping-logistics",
   "metrics": {
    "roe_pct": {
@@ -11974,18 +11995,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 1430.5,
-   "pe0": 42.66329,
-   "pb0": 2.6417701,
-   "ev_ebitda0": 15.641,
-   "mcap_to_ev": 0.8051279192176367,
+   "price0": 1430.0,
+   "pe0": 42.648376,
+   "pb0": 2.6408467,
+   "ev_ebitda0": 15.636,
+   "mcap_to_ev": 0.8046346859261433,
    "fcf_to_ni": 2.3339098208770848,
    "period": "FY2025",
    "sector": "shipping-logistics"
   }
  },
  "HOLN.SW": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "chemicals-cement",
   "metrics": {
    "roe_pct": {
@@ -12066,18 +12087,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 73.14,
-   "pe0": 104.48572,
-   "pb0": 2.5636172,
-   "ev_ebitda0": 16.313,
-   "mcap_to_ev": 0.8299732777600376,
+   "price0": 73.08,
+   "pe0": 104.4,
+   "pb0": 2.5615141,
+   "ev_ebitda0": 16.302,
+   "mcap_to_ev": 0.8298582073945473,
    "fcf_to_ni": 0.1310418089384627,
    "period": "FY2025",
    "sector": "chemicals-cement"
   }
  },
  "SREN.SW": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "insurance",
   "metrics": {
    "roe_pct": {
@@ -12106,18 +12127,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 151.6,
-   "pe0": 11.63469,
-   "pb0": 2.207175,
-   "ev_ebitda0": 7.121,
-   "mcap_to_ev": 0.9468044264951304,
+   "price0": 152.4,
+   "pe0": 11.624714,
+   "pb0": 2.218822,
+   "ev_ebitda0": 7.156,
+   "mcap_to_ev": 0.9471793291503416,
    "fcf_to_ni": 0.6527009783071034,
    "period": "FY2025",
    "sector": "insurance"
   }
  },
  "AAL.L": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "metals-mining",
   "metrics": {
    "roe_pct": {
@@ -12187,18 +12208,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 3157.0,
+   "price0": 3201.0,
    "pe0": null,
-   "pb0": 2.6416874,
-   "ev_ebitda0": 7.12,
-   "mcap_to_ev": 0.6977196514221004,
+   "pb0": 2.6785052,
+   "ev_ebitda0": 7.19,
+   "mcap_to_ev": 0.7006276234998651,
    "fcf_to_ni": null,
    "period": "FY2025",
    "sector": "metals-mining"
   }
  },
  "BAS.DE": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "chemicals-cement",
   "metrics": {
    "roe_pct": {
@@ -12273,18 +12294,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 50.15,
-   "pe0": 22.288889,
-   "pb0": 1.1757398,
-   "ev_ebitda0": 10.015,
-   "mcap_to_ev": 0.7077369000604108,
+   "price0": 50.84,
+   "pe0": 22.595556,
+   "pb0": 1.1919163,
+   "ev_ebitda0": 10.11,
+   "mcap_to_ev": 0.7107499654867048,
    "fcf_to_ni": 0.8295243977764052,
    "period": "FY2025",
    "sector": "chemicals-cement"
   }
  },
  "BN.PA": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "fmcg-consumer",
   "metrics": {
    "roe_pct": {
@@ -12365,18 +12386,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 66.56,
-   "pe0": 22.039734,
-   "pb0": 2.4315932,
-   "ev_ebitda0": 11.524,
-   "mcap_to_ev": 0.8215333263314762,
+   "price0": 66.44,
+   "pe0": 22.0,
+   "pb0": 2.4272094,
+   "ev_ebitda0": 11.507,
+   "mcap_to_ev": 0.8212718606072237,
    "fcf_to_ni": 1.4991744634012107,
    "period": "FY2025",
    "sector": "fmcg-consumer"
   }
  },
  "RKT.L": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "fmcg-consumer",
   "metrics": {
    "roe_pct": {
@@ -12457,18 +12478,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 5100.0,
-   "pe0": 11.486486,
-   "pb0": 5.712365,
-   "ev_ebitda0": 11.643,
-   "mcap_to_ev": 0.7717750279133732,
+   "price0": 5166.0,
+   "pe0": 11.635135,
+   "pb0": 5.78629,
+   "ev_ebitda0": 11.76,
+   "mcap_to_ev": 0.7740014809189071,
    "fcf_to_ni": 0.5285983658076682,
    "period": "FY2025",
    "sector": "fmcg-consumer"
   }
  },
  "KBC.BR": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -12497,18 +12518,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 106.4,
-   "pe0": 11.391863,
-   "pb0": 1.6085628,
+   "price0": 106.85,
+   "pe0": 11.4400425,
+   "pb0": 1.6153659,
    "ev_ebitda0": null,
-   "mcap_to_ev": 0.9695150586400446,
+   "mcap_to_ev": 0.9696408181234867,
    "fcf_to_ni": 0.8183661645422943,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "DNB.OL": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -12537,18 +12558,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 319.4,
-   "pe0": 11.777286,
-   "pb0": 1.7557361,
+   "price0": 321.8,
+   "pe0": 11.865781,
+   "pb0": 1.7689288,
    "ev_ebitda0": null,
-   "mcap_to_ev": 0.3035958825383175,
+   "mcap_to_ev": 0.3051751254919787,
    "fcf_to_ni": 1.6671752813274843,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "AENA.MC": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "aviation-hotels",
   "metrics": {
    "roe_pct": {
@@ -12629,18 +12650,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 28.34,
-   "pe0": 14.099503,
-   "pb0": 4.569494,
-   "ev_ebitda0": 12.499,
-   "mcap_to_ev": 0.8727267070273198,
+   "price0": 28.1,
+   "pe0": 13.9801,
+   "pb0": 4.5307965,
+   "ev_ebitda0": 12.405,
+   "mcap_to_ev": 0.8718705664707953,
    "fcf_to_ni": 0.8088151877027683,
    "period": "FY2025",
    "sector": "aviation-hotels"
   }
  },
  "GIVN.SW": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "chemicals-cement",
   "metrics": {
    "roe_pct": {
@@ -12721,18 +12742,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 4233.0,
-   "pe0": 41.21714,
-   "pb0": 8.876912,
-   "ev_ebitda0": 27.627,
-   "mcap_to_ev": 0.8940857374262503,
+   "price0": 4268.0,
+   "pe0": 41.557938,
+   "pb0": 8.95031,
+   "ev_ebitda0": 27.831,
+   "mcap_to_ev": 0.8948629776649868,
    "fcf_to_ni": 1.126984126984127,
    "period": "FY2025",
    "sector": "chemicals-cement"
   }
  },
  "0700.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "it-saas",
   "metrics": {
    "roe_pct": {
@@ -12813,18 +12834,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 359.6,
-   "pe0": 12.657516,
-   "pb0": 2.276187,
-   "ev_ebitda0": 11.461,
-   "mcap_to_ev": 0.9497017123945145,
+   "price0": 350.6,
+   "pe0": 12.340725,
+   "pb0": 2.219219,
+   "ev_ebitda0": 11.224,
+   "mcap_to_ev": 0.9454220221744084,
    "fcf_to_ni": 0.8457983828644114,
    "period": "FY2025",
    "sector": "it-saas"
   }
  },
  "1398.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -12853,18 +12874,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 7.945,
-   "pe0": 6.6764703,
-   "pb0": 0.6016372,
+   "price0": 8.17,
+   "pe0": 6.8655457,
+   "pb0": 0.61867535,
    "ev_ebitda0": null,
-   "mcap_to_ev": 0.542832540165133,
+   "mcap_to_ev": 0.5510519203350429,
    "fcf_to_ni": 5.025724301474379,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "0939.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -12893,18 +12914,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 10.38,
-   "pe0": 6.8289475,
-   "pb0": 0.62872183,
+   "price0": 10.74,
+   "pe0": 7.1125827,
+   "pb0": 0.65052724,
    "ev_ebitda0": null,
-   "mcap_to_ev": 0.572875389554546,
+   "mcap_to_ev": 0.5824571708123185,
    "fcf_to_ni": 6.130543572554042,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "1288.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -12933,18 +12954,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 6.85,
-   "pe0": 7.1354165,
-   "pb0": 0.70434594,
+   "price0": 7.2,
+   "pe0": 7.578947,
+   "pb0": 0.74033445,
    "ev_ebitda0": null,
-   "mcap_to_ev": 0.49366610847393144,
+   "mcap_to_ev": 0.5098869870694146,
    "fcf_to_ni": 7.165859792950134,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "600519.SS": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "fmcg-consumer",
   "metrics": {
    "roe_pct": {
@@ -13025,18 +13046,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 1530.26,
-   "pe0": 23.217417,
-   "pb0": 7.053515,
-   "ev_ebitda0": 16.649,
-   "mcap_to_ev": 1.018351276608423,
+   "price0": 1568.0,
+   "pe0": 23.880596,
+   "pb0": 7.227472,
+   "ev_ebitda0": 17.006,
+   "mcap_to_ev": 1.0216022715100481,
    "fcf_to_ni": 0.7093605742669309,
    "period": "FY2025",
    "sector": "fmcg-consumer"
   }
  },
  "3988.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -13065,18 +13086,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 6.055,
-   "pe0": 7.123529,
-   "pb0": 0.5949967,
+   "price0": 6.16,
+   "pe0": 7.3333335,
+   "pb0": 0.60531455,
    "ev_ebitda0": null,
-   "mcap_to_ev": 0.21291813862547704,
+   "mcap_to_ev": 0.21543614991029184,
    "fcf_to_ni": 3.1304167129589624,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "0857.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "oil-gas",
   "metrics": {
    "roe_pct": {
@@ -13157,18 +13178,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 9.67,
-   "pe0": 8.336207,
-   "pb0": 0.92294574,
-   "ev_ebitda0": 4.133,
-   "mcap_to_ev": 0.8526977475117863,
+   "price0": 10.07,
+   "pe0": 8.533898,
+   "pb0": 0.9611234,
+   "ev_ebitda0": 4.257,
+   "mcap_to_ev": 0.8621221783491032,
    "fcf_to_ni": 0.7610901323568677,
    "period": "FY2025",
    "sector": "oil-gas"
   }
  },
  "0941.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "telecom-media",
   "metrics": {
    "roe_pct": {
@@ -13249,18 +13270,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 79.1,
-   "pe0": 11.530612,
-   "pb0": 1.0462533,
-   "ev_ebitda0": 6.144,
-   "mcap_to_ev": 1.1485487481704717,
+   "price0": 80.3,
+   "pe0": 11.8962965,
+   "pb0": 1.0621258,
+   "ev_ebitda0": 6.26,
+   "mcap_to_ev": 1.1443832054197827,
    "fcf_to_ni": 0.5541267004631825,
    "period": "FY2025",
    "sector": "telecom-media"
   }
  },
  "3750.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "infra-capitalgoods",
   "metrics": {
    "roe_pct": {
@@ -13341,18 +13362,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 303.6,
-   "pe0": 13.907467,
-   "pb0": 3.0707319,
-   "ev_ebitda0": 9.752,
-   "mcap_to_ev": 1.1791420402982238,
+   "price0": 312.0,
+   "pe0": 14.292258,
+   "pb0": 3.1556928,
+   "ev_ebitda0": 10.053,
+   "mcap_to_ev": 1.1754757500526396,
    "fcf_to_ni": 1.258640033566163,
    "period": "FY2025",
    "sector": "infra-capitalgoods"
   }
  },
  "3968.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -13381,18 +13402,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 53.55,
-   "pe0": 7.9215975,
-   "pb0": 0.9724147,
+   "price0": 55.55,
+   "pe0": 8.391239,
+   "pb0": 1.0087327,
    "ev_ebitda0": null,
-   "mcap_to_ev": 2.405832040756619,
+   "mcap_to_ev": 2.3332088343489716,
    "fcf_to_ni": 2.8187054287826023,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "6501.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "infra-capitalgoods",
   "metrics": {
    "roe_pct": {
@@ -13473,18 +13494,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 5849.0,
-   "pe0": 35.196777,
-   "pb0": 3.9830651,
-   "ev_ebitda0": 13.589,
-   "mcap_to_ev": 1.0363185825256735,
+   "price0": 6008.0,
+   "pe0": 36.15357,
+   "pb0": 4.0913415,
+   "ev_ebitda0": 14.118,
+   "mcap_to_ev": 1.0245800659316404,
    "fcf_to_ni": 1.4584729201563373,
    "period": "FY2026",
    "sector": "infra-capitalgoods"
   }
  },
  "9983.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "retail-ecommerce",
   "metrics": {
    "dilution_5y_pct": {
@@ -13519,18 +13540,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 76430.0,
-   "pe0": 43.28595,
-   "pb0": 8.241085,
-   "ev_ebitda0": 27.871,
-   "mcap_to_ev": 1.0632892293451752,
+   "price0": 76500.0,
+   "pe0": 43.325596,
+   "pb0": 8.248632,
+   "ev_ebitda0": 27.956,
+   "mcap_to_ev": 1.0610157147184685,
    "fcf_to_ni": null,
    "period": "FY2026",
    "sector": "retail-ecommerce"
   }
  },
  "D05.SI": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -13559,18 +13580,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 61.11,
-   "pe0": 15.709512,
-   "pb0": 2.4768968,
+   "price0": 61.63,
+   "pe0": 15.843187,
+   "pb0": 2.4979734,
    "ev_ebitda0": null,
-   "mcap_to_ev": 0.5457108195180332,
+   "mcap_to_ev": 0.5460632493132342,
    "fcf_to_ni": 0.9633877775738667,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "6098.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "people-businesses",
   "metrics": {
    "roe_pct": {
@@ -13651,18 +13672,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 16425.0,
-   "pe0": 35.025803,
-   "pb0": 12.449878,
-   "ev_ebitda0": 24.513,
-   "mcap_to_ev": 1.035333189698609,
+   "price0": 16650.0,
+   "pe0": 35.505608,
+   "pb0": 12.620424,
+   "ev_ebitda0": 24.921,
+   "mcap_to_ev": 1.0322933809155581,
    "fcf_to_ni": 1.0969869916604953,
    "period": "FY2026",
    "sector": "people-businesses"
   }
  },
  "0883.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "oil-gas",
   "metrics": {
    "roe_pct": {
@@ -13743,18 +13764,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 21.88,
-   "pe0": 6.610272,
-   "pb0": 1.0445112,
-   "ev_ebitda0": 2.852,
-   "mcap_to_ev": 1.3309132460610118,
+   "price0": 22.24,
+   "pe0": 6.822086,
+   "pb0": 1.061697,
+   "ev_ebitda0": 2.918,
+   "mcap_to_ev": 1.3222481633108116,
    "fcf_to_ni": 0.7985370488687931,
    "period": "FY2025",
    "sector": "oil-gas"
   }
  },
  "6857.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "semiconductors",
   "metrics": {
    "roe_pct": {
@@ -13835,18 +13856,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 27350.0,
-   "pe0": 34.711647,
-   "pb0": 17.242868,
-   "ev_ebitda0": 25.925,
-   "mcap_to_ev": 1.016092823353844,
+   "price0": 27210.0,
+   "pe0": 34.533085,
+   "pb0": 17.154606,
+   "ev_ebitda0": 25.978,
+   "mcap_to_ev": 1.0088171256840066,
    "fcf_to_ni": 0.7969884348866267,
    "period": "FY2026",
    "sector": "semiconductors"
   }
  },
  "8058.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "holdco-assetmgr",
   "metrics": {
    "roe_pct": {
@@ -13927,18 +13948,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 5057.0,
-   "pe0": 17.738258,
-   "pb0": 1.8912083,
-   "ev_ebitda0": 24.867,
-   "mcap_to_ev": 0.7551514939771397,
+   "price0": 5283.0,
+   "pe0": 18.430141,
+   "pb0": 1.9757274,
+   "ev_ebitda0": 25.522,
+   "mcap_to_ev": 0.7686631795246268,
    "fcf_to_ni": 1.4205506833570696,
    "period": "FY2026",
    "sector": "holdco-assetmgr"
   }
  },
  "8035.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "semiconductors",
   "metrics": {
    "roe_pct": {
@@ -14014,18 +14035,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 8230.0,
-   "pe0": 47.388725,
-   "pb0": 8.488317,
-   "ev_ebitda0": 19.192,
-   "mcap_to_ev": 1.0514356300541503,
+   "price0": 8136.0,
+   "pe0": 45.664253,
+   "pb0": 8.391366,
+   "ev_ebitda0": 19.377,
+   "mcap_to_ev": 1.0295333665996793,
    "fcf_to_ni": 0.5575572630706723,
    "period": "FY2026",
    "sector": "semiconductors"
   }
  },
  "2318.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "insurance",
   "metrics": {
    "roe_pct": {
@@ -14054,18 +14075,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 51.1,
-   "pe0": 8.856153,
-   "pb0": 0.7540527,
-   "ev_ebitda0": 2.792,
-   "mcap_to_ev": 1.8665917066750748,
+   "price0": 52.65,
+   "pe0": 9.30212,
+   "pb0": 0.7769252,
+   "ev_ebitda0": 2.97,
+   "mcap_to_ev": 1.8076572516815965,
    "fcf_to_ni": 4.824800783510662,
    "period": "FY2025",
    "sector": "insurance"
   }
  },
  "6861.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "infra-capitalgoods",
   "metrics": {
    "roe_pct": {
@@ -14141,18 +14162,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 15455.0,
-   "pe0": 35.14417,
-   "pb0": 5.058388,
-   "ev_ebitda0": 22.734,
-   "mcap_to_ev": 1.1026053024146083,
+   "price0": 15575.0,
+   "pe0": 34.724545,
+   "pb0": 5.097664,
+   "ev_ebitda0": 23.187,
+   "mcap_to_ev": 1.0894643303594183,
    "fcf_to_ni": 0.9036894774082684,
    "period": "FY2026",
    "sector": "infra-capitalgoods"
   }
  },
  "600900.SS": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "utilities-power",
   "metrics": {
    "roe_pct": {
@@ -14233,18 +14254,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 30.77,
-   "pe0": 23.135338,
-   "pb0": 3.2965505,
-   "ev_ebitda0": 16.528,
-   "mcap_to_ev": 0.721850117204912,
+   "price0": 31.17,
+   "pe0": 23.43609,
+   "pb0": 3.3394046,
+   "ev_ebitda0": 16.788,
+   "mcap_to_ev": 0.7199183297752367,
    "fcf_to_ni": 1.219450233632316,
    "period": "FY2025",
    "sector": "utilities-power"
   }
  },
  "9984.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "holdco-assetmgr",
   "metrics": {
    "roe_pct": {
@@ -14324,18 +14345,18 @@
   },
   "period": "FY2026",
   "val_inputs": {
-   "price0": 4480.0,
-   "pe0": 19.875776,
-   "pb0": 1.5572058,
-   "ev_ebitda0": 119.766,
-   "mcap_to_ev": 0.4682440957939907,
+   "price0": 4387.0,
+   "pe0": 19.463177,
+   "pb0": 1.5248798,
+   "ev_ebitda0": 119.24,
+   "mcap_to_ev": 0.46054559061767764,
    "fcf_to_ni": -0.4323360329738233,
    "period": "FY2026",
    "sector": "holdco-assetmgr"
   }
  },
  "1088.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "metals-mining",
   "metrics": {
    "roe_pct": {
@@ -14416,18 +14437,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 42.26,
-   "pe0": 13.501596,
-   "pb0": 1.7217903,
-   "ev_ebitda0": 10.504,
-   "mcap_to_ev": 0.8762355536567367,
+   "price0": 43.06,
+   "pe0": 13.757189,
+   "pb0": 1.7543848,
+   "ev_ebitda0": 10.612,
+   "mcap_to_ev": 0.8837360303877492,
    "fcf_to_ni": 0.5044750137183296,
    "period": "FY2025",
    "sector": "metals-mining"
   }
  },
  "8766.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "insurance",
   "metrics": {
    "roe_pct": {
@@ -14456,18 +14477,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 578.1,
-   "pe0": 30.391943752020218,
-   "pb0": 2.0588338,
-   "ev_ebitda0": 18.919,
-   "mcap_to_ev": 1.1331443422897534,
+   "price0": 597.2,
+   "pe0": 31.396071283007224,
+   "pb0": 2.1268563,
+   "ev_ebitda0": 19.586,
+   "mcap_to_ev": 1.130752327417915,
    "fcf_to_ni": 2.3187170003105853,
    "period": "FY2026",
    "sector": "insurance"
   }
  },
  "8001.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "holdco-assetmgr",
   "metrics": {
    "roe_pct": {
@@ -14548,18 +14569,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 2324.5,
-   "pe0": 16.639227,
-   "pb0": 2.3556821,
-   "ev_ebitda0": 22.011,
-   "mcap_to_ev": 0.7579484078382124,
+   "price0": 2393.0,
+   "pe0": 17.129564,
+   "pb0": 2.425101,
+   "ev_ebitda0": 22.444,
+   "mcap_to_ev": 0.7652406373753967,
    "fcf_to_ni": 0.940644219650932,
    "period": "FY2026",
    "sector": "holdco-assetmgr"
   }
  },
  "1299.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "insurance",
   "metrics": {
    "roe_pct": {
@@ -14588,18 +14609,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 72.95,
-   "pe0": 12.05785,
-   "pb0": 2.3548176,
-   "ev_ebitda0": 86.507,
-   "mcap_to_ev": 0.9792250405025518,
+   "price0": 73.7,
+   "pe0": 12.30384,
+   "pb0": 2.3790276,
+   "ev_ebitda0": 87.319,
+   "mcap_to_ev": 0.9800834441763535,
    "fcf_to_ni": 1.0769971126082771,
    "period": "FY2025",
    "sector": "insurance"
   }
  },
  "0300.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "generic",
   "metrics": {
    "roe_pct": {
@@ -14680,18 +14701,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 104.4,
-   "pe0": 14.704226,
-   "pb0": 0.2587227,
-   "ev_ebitda0": 14.076,
-   "mcap_to_ev": 1.0604313880260898,
+   "price0": 105.1,
+   "pe0": 14.781997,
+   "pb0": 2.9782283,
+   "ev_ebitda0": 14.189,
+   "mcap_to_ev": 1.0589821399321069,
    "fcf_to_ni": 0.9603742470402655,
    "period": "FY2025",
    "sector": "generic"
   }
  },
  "3328.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -14720,18 +14741,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 8.66,
-   "pe0": 7.0406504,
-   "pb0": 0.5484277,
+   "price0": 9.015,
+   "pe0": 7.450413,
+   "pb0": 0.57090944,
    "ev_ebitda0": null,
-   "mcap_to_ev": 0.8222955437124103,
+   "mcap_to_ev": 0.838098474809977,
    "fcf_to_ni": 0.9332998682311602,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "O39.SI": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -14760,18 +14781,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 24.82,
-   "pe0": 14.102273,
-   "pb0": 1.8077203,
+   "price0": 24.89,
+   "pe0": 14.2228565,
+   "pb0": 1.8128186,
    "ev_ebitda0": null,
-   "mcap_to_ev": 1.4979261692936143,
+   "mcap_to_ev": 1.4949453073692116,
    "fcf_to_ni": 1.109717868338558,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "9432.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "telecom-media",
   "metrics": {
    "roe_pct": {
@@ -14852,18 +14873,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 180.0,
-   "pe0": 15.679443,
-   "pb0": 1.4698677,
-   "ev_ebitda0": 9.231,
-   "mcap_to_ev": 0.4604182083856688,
+   "price0": 187.5,
+   "pe0": 16.332754,
+   "pb0": 1.5311122,
+   "ev_ebitda0": 9.43,
+   "mcap_to_ev": 0.4694766534523323,
    "fcf_to_ni": -0.7430262518417946,
    "period": "FY2026",
    "sector": "telecom-media"
   }
  },
  "8031.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "holdco-assetmgr",
   "metrics": {
    "roe_pct": {
@@ -14944,18 +14965,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 4786.0,
-   "pe0": 13.675458,
-   "pb0": 1.5050315,
-   "ev_ebitda0": 23.371,
-   "mcap_to_ev": 0.716843686666774,
+   "price0": 4966.0,
+   "pe0": 14.341411,
+   "pb0": 1.5616353,
+   "ev_ebitda0": 23.864,
+   "mcap_to_ev": 0.7284338688571114,
    "fcf_to_ni": -0.18644173478454287,
    "period": "FY2026",
    "sector": "holdco-assetmgr"
   }
  },
  "2899.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "metals-mining",
   "metrics": {
    "roe_pct": {
@@ -15036,18 +15057,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 24.92,
-   "pe0": 8.27907,
-   "pb0": 2.6554174,
-   "ev_ebitda0": 5.851,
-   "mcap_to_ev": 0.8320847244438897,
+   "price0": 26.46,
+   "pe0": 8.90909,
+   "pb0": 2.8195162,
+   "ev_ebitda0": 5.823,
+   "mcap_to_ev": 0.8876644635276792,
    "fcf_to_ni": 0.8584301360155642,
    "period": "FY2025",
    "sector": "metals-mining"
   }
  },
  "1658.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -15076,9 +15097,9 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 5.505,
-   "pe0": 6.7134147,
-   "pb0": 0.5240101,
+   "price0": 5.73,
+   "pe0": 7.0740743,
+   "pb0": 0.5454274,
    "ev_ebitda0": null,
    "mcap_to_ev": null,
    "fcf_to_ni": 4.9636728437371485,
@@ -15087,7 +15108,7 @@
   }
  },
  "2628.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "insurance",
   "metrics": {
    "roe_pct": {
@@ -15116,10 +15137,10 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 22.62,
-   "pe0": 7.320389,
-   "pb0": 0.83480096,
-   "ev_ebitda0": -14.747,
+   "price0": 23.46,
+   "pe0": 7.742574,
+   "pb0": 0.86580145,
+   "ev_ebitda0": -14.499,
    "mcap_to_ev": null,
    "fcf_to_ni": 2.9651799737795144,
    "period": "FY2025",
@@ -15127,7 +15148,7 @@
   }
  },
  "1810.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "generic",
   "metrics": {
    "roe_pct": {
@@ -15208,18 +15229,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 24.6,
-   "pe0": 17.697842,
-   "pb0": 1.9714193,
-   "ev_ebitda0": 25.49,
-   "mcap_to_ev": 1.1109649047068102,
+   "price0": 24.52,
+   "pe0": 17.640287,
+   "pb0": 1.9650083,
+   "ev_ebitda0": 24.824,
+   "mcap_to_ev": 1.136972401062196,
    "fcf_to_ni": 0.5132440589789654,
    "period": "FY2025",
    "sector": "generic"
   }
  },
  "4519.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "pharma-healthcare",
   "metrics": {
    "roe_pct": {
@@ -15300,18 +15321,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 7246.0,
-   "pe0": 23.904724,
-   "pb0": 5.7082405,
-   "ev_ebitda0": 15.575,
-   "mcap_to_ev": 1.0781210391971243,
+   "price0": 7101.0,
+   "pe0": 23.199059,
+   "pb0": 5.5940127,
+   "ev_ebitda0": 15.227,
+   "mcap_to_ev": 1.0806585154594752,
    "fcf_to_ni": 0.6328695980756293,
    "period": "FY2025",
    "sector": "pharma-healthcare"
   }
  },
  "ASX": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "semiconductors",
   "metrics": {
    "roe_pct": {
@@ -15392,18 +15413,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 31.45,
-   "pe0": 30.240387,
-   "pb0": 5.319611,
-   "ev_ebitda0": 2.356,
-   "mcap_to_ev": 0.1785396003770365,
+   "price0": 30.63,
+   "pe0": 29.451923,
+   "pb0": 5.180912,
+   "ev_ebitda0": 2.345,
+   "mcap_to_ev": 0.17469776600824244,
    "fcf_to_ni": -0.5897446143400268,
    "period": "FY2025",
    "sector": "semiconductors"
   }
  },
  "4502.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "pharma-healthcare",
   "metrics": {
    "roe_pct": {
@@ -15473,18 +15494,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 7003.0,
-   "pe0": 317.02127,
-   "pb0": 1.5084486,
-   "ev_ebitda0": 11.705,
-   "mcap_to_ev": 0.6994360818704018,
+   "price0": 7078.0,
+   "pe0": 317.1147,
+   "pb0": 1.5246036,
+   "ev_ebitda0": 11.89,
+   "mcap_to_ev": 0.6959444191980848,
    "fcf_to_ni": null,
    "period": "FY2026",
    "sector": "pharma-healthcare"
   }
  },
  "9434.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "telecom-media",
   "metrics": {
    "roe_pct": {
@@ -15565,18 +15586,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 251.4,
-   "pe0": 21.672413,
-   "pb0": 3.8627005,
-   "ev_ebitda0": 10.588,
-   "mcap_to_ev": 0.6256972192488555,
+   "price0": 258.1,
+   "pe0": 22.211704,
+   "pb0": 3.9656446,
+   "ev_ebitda0": 10.777,
+   "mcap_to_ev": 0.6310640667987146,
    "fcf_to_ni": 1.127923465617448,
    "period": "FY2026",
    "sector": "telecom-media"
   }
  },
  "7182.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -15605,9 +15626,9 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 2819.0,
-   "pe0": 15.092623,
-   "pb0": 1.0789356,
+   "price0": 2866.0,
+   "pe0": 15.344255,
+   "pb0": 1.0969243,
    "ev_ebitda0": null,
    "mcap_to_ev": null,
    "fcf_to_ni": -18.0372310367725,
@@ -15616,7 +15637,7 @@
   }
  },
  "0386.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "oil-gas",
   "metrics": {
    "roe_pct": {
@@ -15697,18 +15718,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 4.62,
-   "pe0": 13.999999,
-   "pb0": 0.5658328,
-   "ev_ebitda0": 5.881,
-   "mcap_to_ev": 0.5311561236965407,
+   "price0": 4.755,
+   "pe0": 14.409091,
+   "pb0": 0.5823669,
+   "ev_ebitda0": 5.959,
+   "mcap_to_ev": 0.5395287555185229,
    "fcf_to_ni": 0.8889949501170095,
    "period": "FY2025",
    "sector": "oil-gas"
   }
  },
  "4063.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "chemicals-cement",
   "metrics": {
    "roe_pct": {
@@ -15789,18 +15810,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 5489.0,
-   "pe0": 20.226252,
-   "pb0": 2.208639,
-   "ev_ebitda0": 9.503,
-   "mcap_to_ev": 1.1284460074560878,
+   "price0": 5590.0,
+   "pe0": 20.598423,
+   "pb0": 2.2492788,
+   "ev_ebitda0": 9.654,
+   "mcap_to_ev": 1.1313065917764735,
    "fcf_to_ni": 0.7518057408543204,
    "period": "FY2026",
    "sector": "chemicals-cement"
   }
  },
  "9633.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "fmcg-consumer",
   "metrics": {
    "roe_pct": {
@@ -15881,18 +15902,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 47.9,
-   "pe0": 28.011696,
-   "pb0": 12.334811,
-   "ev_ebitda0": 20.949,
-   "mcap_to_ev": 1.039799475495638,
+   "price0": 49.42,
+   "pe0": 29.070587,
+   "pb0": 12.726228,
+   "ev_ebitda0": 21.285,
+   "mcap_to_ev": 1.055834479478783,
    "fcf_to_ni": 0.9043915611699431,
    "period": "FY2025",
    "sector": "fmcg-consumer"
   }
  },
  "2914.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "fmcg-consumer",
   "metrics": {
    "roe_pct": {
@@ -15973,18 +15994,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 6049.0,
-   "pe0": 17.706808,
-   "pb0": 2.6060944,
-   "ev_ebitda0": 9.548,
-   "mcap_to_ev": 0.9381087896154617,
+   "price0": 6169.0,
+   "pe0": 18.058077,
+   "pb0": 2.657794,
+   "ev_ebitda0": 9.821,
+   "mcap_to_ev": 0.9301758005563295,
    "fcf_to_ni": 0.6893124908119763,
    "period": "FY2025",
    "sector": "fmcg-consumer"
   }
  },
  "6503.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "infra-capitalgoods",
   "metrics": {
    "roe_pct": {
@@ -16065,18 +16086,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 5309.0,
-   "pe0": 21.20123,
-   "pb0": 2.3140812,
-   "ev_ebitda0": 14.708,
-   "mcap_to_ev": 1.0451540028129853,
+   "price0": 5364.0,
+   "pe0": 21.311932,
+   "pb0": 2.3380547,
+   "ev_ebitda0": 14.964,
+   "mcap_to_ev": 1.0378632903513143,
    "fcf_to_ni": 0.8180244164430863,
    "period": "FY2026",
    "sector": "infra-capitalgoods"
   }
  },
  "9433.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "telecom-media",
   "metrics": {
    "roe_pct": {
@@ -16157,18 +16178,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 2888.5,
-   "pe0": 15.364362,
-   "pb0": 2.1339471,
-   "ev_ebitda0": 8.676,
-   "mcap_to_ev": 0.6991394829208123,
+   "price0": 2940.0,
+   "pe0": 15.638298,
+   "pb0": 2.171994,
+   "ev_ebitda0": 8.828,
+   "mcap_to_ev": 0.6993779664961786,
    "fcf_to_ni": 1.5695490954756814,
    "period": "FY2026",
    "sector": "telecom-media"
   }
  },
  "1211.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "auto",
   "metrics": {
    "roe_pct": {
@@ -16249,18 +16270,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 56.35,
-   "pe0": 14.30203,
-   "pb0": 1.7499777,
-   "ev_ebitda0": 4.294,
-   "mcap_to_ev": 0.9167317248639333,
+   "price0": 59.9,
+   "pe0": 15.203046,
+   "pb0": 1.8602248,
+   "ev_ebitda0": 4.482,
+   "mcap_to_ev": 0.9336203426297651,
    "fcf_to_ni": -2.9943359123397384,
    "period": "FY2025",
    "sector": "auto"
   }
  },
  "7011.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "infra-capitalgoods",
   "metrics": {
    "roe_pct": {
@@ -16341,18 +16362,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 3453.0,
-   "pe0": 37.70474,
-   "pb0": 3.6080222,
-   "ev_ebitda0": 15.298,
-   "mcap_to_ev": 1.0630889525190725,
+   "price0": 3541.0,
+   "pe0": 38.665646,
+   "pb0": 3.699973,
+   "ev_ebitda0": 15.524,
+   "mcap_to_ev": 1.074306810884348,
    "fcf_to_ni": 1.1805685137728308,
    "period": "FY2026",
    "sector": "infra-capitalgoods"
   }
  },
  "6981.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "infra-capitalgoods",
   "metrics": {
    "roe_pct": {
@@ -16433,18 +16454,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 5317.0,
-   "pe0": 33.59237,
-   "pb0": 3.4877856,
-   "ev_ebitda0": 15.382,
-   "mcap_to_ev": 1.0562074645026671,
+   "price0": 5291.0,
+   "pe0": 33.4281,
+   "pb0": 3.4707303,
+   "ev_ebitda0": 15.321,
+   "mcap_to_ev": 1.0552561844175241,
    "fcf_to_ni": 0.739577633378933,
    "period": "FY2026",
    "sector": "infra-capitalgoods"
   }
  },
  "2388.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -16473,9 +16494,9 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 44.6,
-   "pe0": 11.177944,
-   "pb0": 1.3085319,
+   "price0": 45.36,
+   "pe0": 11.396985,
+   "pb0": 1.3308297,
    "ev_ebitda0": null,
    "mcap_to_ev": null,
    "fcf_to_ni": -2.208020737269759,
@@ -16484,7 +16505,7 @@
   }
  },
  "7974.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "telecom-media",
   "metrics": {
    "roe_pct": {
@@ -16565,18 +16586,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 9350.0,
-   "pe0": 24.17895,
-   "pb0": 3.614577,
-   "ev_ebitda0": 19.274,
-   "mcap_to_ev": 1.2383460694383228,
+   "price0": 9707.0,
+   "pe0": 25.214296,
+   "pb0": 3.752588,
+   "ev_ebitda0": 20.512,
+   "mcap_to_ev": 1.2080303665346952,
    "fcf_to_ni": 0.6193049974531666,
    "period": "FY2026",
    "sector": "telecom-media"
   }
  },
  "601166.SS": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -16605,18 +16626,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 19.8,
-   "pe0": 6.2658224,
-   "pb0": 0.49092528,
+   "price0": 20.21,
+   "pe0": 6.4158726,
+   "pb0": 0.5010909,
    "ev_ebitda0": null,
-   "mcap_to_ev": 38.28160310111778,
+   "mcap_to_ev": 17.022902983478446,
    "fcf_to_ni": 8.26396364997612,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "0388.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "exchanges-payments",
   "metrics": {
    "roe_pct": {
@@ -16697,18 +16718,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 357.6,
-   "pe0": 22.93778,
-   "pb0": 8.104433,
-   "ev_ebitda0": 6.707,
-   "mcap_to_ev": 2.784188803159018,
+   "price0": 360.6,
+   "pe0": 23.130213,
+   "pb0": 8.172423,
+   "ev_ebitda0": 6.748,
+   "mcap_to_ev": 2.790148562481201,
    "fcf_to_ni": 1.3458375577334685,
    "period": "FY2025",
    "sector": "exchanges-payments"
   }
  },
  "002475.SZ": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "infra-capitalgoods",
   "metrics": {
    "roe_pct": {
@@ -16789,18 +16810,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 48.03,
-   "pe0": 18.124527,
-   "pb0": 3.0778596,
-   "ev_ebitda0": 16.218,
-   "mcap_to_ev": 0.7943777726663992,
+   "price0": 48.94,
+   "pe0": 20.139917,
+   "pb0": 3.1361742,
+   "ev_ebitda0": 16.046,
+   "mcap_to_ev": 0.8180809381525205,
    "fcf_to_ni": -0.03488049181868076,
    "period": "FY2025",
    "sector": "infra-capitalgoods"
   }
  },
  "0981.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "semiconductors",
   "metrics": {
    "roe_pct": {
@@ -16881,18 +16902,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 43.94,
-   "pe0": 44.83673,
-   "pb0": 1.8521265,
-   "ev_ebitda0": 12.975,
-   "mcap_to_ev": 0.7580401384510695,
+   "price0": 42.6,
+   "pe0": 41.764706,
+   "pb0": 1.7956438,
+   "ev_ebitda0": 12.545,
+   "mcap_to_ev": 0.7601006840344328,
    "fcf_to_ni": -7.603170780478478,
    "period": "FY2025",
    "sector": "semiconductors"
   }
  },
  "7741.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "pharma-healthcare",
   "metrics": {
    "roe_pct": {
@@ -16973,18 +16994,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 24655.0,
-   "pe0": 29.383722,
-   "pb0": 8.094708,
-   "ev_ebitda0": 18.724,
-   "mcap_to_ev": 1.0579513368874387,
+   "price0": 24800.0,
+   "pe0": 29.167206,
+   "pb0": 8.142315,
+   "ev_ebitda0": 18.821,
+   "mcap_to_ev": 1.058688080120586,
    "fcf_to_ni": 0.8766422348222929,
    "period": "FY2026",
    "sector": "pharma-healthcare"
   }
  },
  "Z74.SI": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "telecom-media",
   "metrics": {
    "roe_pct": {
@@ -17065,18 +17086,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 4.24,
-   "pe0": 18.434782,
-   "pb0": 2.6433914,
-   "ev_ebitda0": 21.723,
-   "mcap_to_ev": 0.8809563328365122,
+   "price0": 4.28,
+   "pe0": 18.608696,
+   "pb0": 2.6683292,
+   "ev_ebitda0": 21.678,
+   "mcap_to_ev": 0.8911211111274243,
    "fcf_to_ni": 0.4133176361463406,
    "period": "FY2026",
    "sector": "telecom-media"
   }
  },
  "ONC": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "pharma-healthcare",
   "metrics": {
    "roe_pct": {
@@ -17146,18 +17167,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 450.14,
-   "pe0": 57.489147,
-   "pb0": 8.824371,
-   "ev_ebitda0": 35.897,
-   "mcap_to_ev": 1.077986213318721,
+   "price0": 455.665,
+   "pe0": 58.41859,
+   "pb0": 8.932681,
+   "ev_ebitda0": 36.372,
+   "mcap_to_ev": 1.0769678457215701,
    "fcf_to_ni": 3.0008747686742203,
    "period": "FY2025",
    "sector": "pharma-healthcare"
   }
  },
  "3690.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "retail-ecommerce",
   "metrics": {
    "roe_pct": {
@@ -17222,18 +17243,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 70.8,
+   "price0": 70.05,
    "pe0": null,
-   "pb0": 2.4368584,
-   "ev_ebitda0": -17.717,
-   "mcap_to_ev": 1.201145646336751,
+   "pb0": 2.4110441,
+   "ev_ebitda0": -17.36,
+   "mcap_to_ev": 1.2130466053410434,
    "fcf_to_ni": null,
    "period": "FY2025",
    "sector": "retail-ecommerce"
   }
  },
  "0728.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "telecom-media",
   "metrics": {
    "roe_pct": {
@@ -17314,18 +17335,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 4.435,
-   "pe0": 12.319444,
-   "pb0": 0.7446287,
-   "ev_ebitda0": 3.201,
-   "mcap_to_ev": 1.1471218442485234,
+   "price0": 4.725,
+   "pe0": 13.124999,
+   "pb0": 0.79331917,
+   "ev_ebitda0": 3.466,
+   "mcap_to_ev": 1.1287090278573788,
    "fcf_to_ni": 1.5645623022449902,
    "period": "FY2025",
    "sector": "telecom-media"
   }
  },
  "0019.HK": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "holdco-assetmgr",
   "metrics": {
    "roe_pct": {
@@ -17406,18 +17427,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 105.3,
-   "pe0": 16.027397,
-   "pb0": 0.5332942,
-   "ev_ebitda0": 18.433,
-   "mcap_to_ev": 1.4074752738934522,
+   "price0": 106.9,
+   "pe0": 16.270927,
+   "pb0": 0.5413974,
+   "ev_ebitda0": 18.616,
+   "mcap_to_ev": 1.4148001947529314,
    "fcf_to_ni": 3.011232130701157,
    "period": "FY2025",
    "sector": "holdco-assetmgr"
   }
  },
  "8053.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "holdco-assetmgr",
   "metrics": {
    "roe_pct": {
@@ -17498,18 +17519,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 1648.5,
-   "pe0": 12.3640585,
-   "pb0": 1.6443381,
-   "ev_ebitda0": 21.675,
-   "mcap_to_ev": 0.6378016410550856,
+   "price0": 1723.5,
+   "pe0": 12.698004,
+   "pb0": 1.7191489,
+   "ev_ebitda0": 22.359,
+   "mcap_to_ev": 0.6464354474217977,
    "fcf_to_ni": 1.1785872530957766,
    "period": "FY2026",
    "sector": "holdco-assetmgr"
   }
  },
  "8002.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "holdco-assetmgr",
   "metrics": {
    "roe_pct": {
@@ -17590,18 +17611,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 4650.0,
-   "pe0": 13.19411,
-   "pb0": 1.7125401,
-   "ev_ebitda0": 17.53,
-   "mcap_to_ev": 0.7742634597923812,
+   "price0": 4784.0,
+   "pe0": 13.571246,
+   "pb0": 1.7618908,
+   "ev_ebitda0": 17.895,
+   "mcap_to_ev": 0.7803175958162036,
    "fcf_to_ni": 0.7022278119782588,
    "period": "FY2026",
    "sector": "holdco-assetmgr"
   }
  },
  "8725.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "insurance",
   "metrics": {
    "roe_pct": {
@@ -17630,18 +17651,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 5161.0,
-   "pe0": 11.354586,
-   "pb0": 1.1278172,
-   "ev_ebitda0": 10.357,
-   "mcap_to_ev": 1.096081027615026,
+   "price0": 5382.0,
+   "pe0": 11.840802,
+   "pb0": 1.1761117,
+   "ev_ebitda0": 10.848,
+   "mcap_to_ev": 1.0912663871120758,
    "fcf_to_ni": 0.8531547402072043,
    "period": "FY2026",
    "sector": "insurance"
   }
  },
  "U11.SI": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "banks",
   "metrics": {
    "roe_pct": {
@@ -17670,18 +17691,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 34.03,
-   "pe0": 11.857142,
-   "pb0": 1.1348629,
+   "price0": 34.17,
+   "pe0": 11.905923,
+   "pb0": 1.1395317,
    "ev_ebitda0": null,
-   "mcap_to_ev": 1.7639750094903812,
+   "mcap_to_ev": 1.744928683751701,
    "fcf_to_ni": 0.010023970363913707,
    "period": "FY2025",
    "sector": "banks"
   }
  },
  "6752.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "generic",
   "metrics": {
    "roe_pct": {
@@ -17762,18 +17783,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 2933.0,
-   "pe0": 21.103756,
-   "pb0": 1.2761463,
-   "ev_ebitda0": 8.346,
-   "mcap_to_ev": 0.8723896641261046,
+   "price0": 3023.0,
+   "pe0": 21.781109,
+   "pb0": 1.3153052,
+   "ev_ebitda0": 8.558,
+   "mcap_to_ev": 0.8768597701811168,
    "fcf_to_ni": -0.35500158277936056,
    "period": "FY2026",
    "sector": "generic"
   }
  },
  "000858.SZ": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "fmcg-consumer",
   "metrics": {
    "roe_pct": {
@@ -17854,18 +17875,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 76.29,
-   "pe0": 24.219048,
-   "pb0": 2.5003278,
-   "ev_ebitda0": 12.785,
-   "mcap_to_ev": 1.5804627552373098,
+   "price0": 77.31,
+   "pe0": 24.542856,
+   "pb0": 2.5337572,
+   "ev_ebitda0": 12.899,
+   "mcap_to_ev": 1.5874524111757617,
    "fcf_to_ni": 3.0978396058351354,
    "period": "FY2025",
    "sector": "fmcg-consumer"
   }
  },
  "4578.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "pharma-healthcare",
   "metrics": {
    "roe_pct": {
@@ -17946,18 +17967,18 @@
   "flags": {},
   "period": "FY2025",
   "val_inputs": {
-   "price0": 12330.0,
-   "pe0": 16.862692,
-   "pb0": 2.0080934,
-   "ev_ebitda0": 10.305,
-   "mcap_to_ev": 1.057349754722889,
+   "price0": 12185.0,
+   "pe0": 16.637537,
+   "pb0": 1.9844782,
+   "ev_ebitda0": 10.129,
+   "mcap_to_ev": 1.0630995570789468,
    "fcf_to_ni": 0.7212171279085777,
    "period": "FY2025",
    "sector": "pharma-healthcare"
   }
  },
  "6701.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "people-businesses",
   "metrics": {
    "roe_pct": {
@@ -18038,18 +18059,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 5891.0,
-   "pe0": 24.953405,
-   "pb0": 3.4693656,
-   "ev_ebitda0": 14.791,
-   "mcap_to_ev": 0.9783452961501671,
+   "price0": 6198.0,
+   "pe0": 26.253813,
+   "pb0": 3.650166,
+   "ev_ebitda0": 15.986,
+   "mcap_to_ev": 0.9523721631123214,
    "fcf_to_ni": 1.2837566795446809,
    "period": "FY2026",
    "sector": "people-businesses"
   }
  },
  "6367.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "infra-capitalgoods",
   "metrics": {
    "roe_pct": {
@@ -18130,18 +18151,18 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 23460.0,
-   "pe0": 23.697927,
-   "pb0": 2.1871865,
-   "ev_ebitda0": 9.212,
-   "mcap_to_ev": 0.9633061798094071,
+   "price0": 23510.0,
+   "pe0": 23.467524,
+   "pb0": 2.191848,
+   "ev_ebitda0": 9.239,
+   "mcap_to_ev": 0.962592523520104,
    "fcf_to_ni": 0.9329213127977066,
    "period": "FY2026",
    "sector": "infra-capitalgoods"
   }
  },
  "6702.T": {
-  "fetched_at": "2026-12-24T01:55:11",
+  "fetched_at": "2026-12-31T07:55:29",
   "sector": "people-businesses",
   "metrics": {
    "roe_pct": {
@@ -18222,11 +18243,11 @@
   "flags": {},
   "period": "FY2026",
   "val_inputs": {
-   "price0": 4128.0,
-   "pe0": 27.181143,
-   "pb0": 3.4891713,
-   "ev_ebitda0": 13.151,
-   "mcap_to_ev": 1.051701050187694,
+   "price0": 4308.0,
+   "pe0": 27.986748,
+   "pb0": 3.6413152,
+   "ev_ebitda0": 14.025,
+   "mcap_to_ev": 1.029117074890056,
    "fcf_to_ni": 0.5098996902591855,
    "period": "FY2026",
    "sector": "people-businesses"
