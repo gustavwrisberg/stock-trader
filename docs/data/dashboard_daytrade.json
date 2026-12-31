@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-31T13:01:56Z",
- "as_of": "2026-12-30",
+ "generated_at": "2026-12-31T15:14:08Z",
+ "as_of": "2026-12-31",
  "demo": false,
  "config": {
   "starting_cash": 10000
@@ -18,46 +18,46 @@
  "strategy": {
   "id": "daytrade",
   "label": "Day trader",
-  "cash": 9978.3,
+  "cash": 0.0,
   "started": "2026-12-28",
   "stats": {
-   "value": 9978.3,
-   "total_return_pct": -0.22,
-   "day_pct": -0.39,
+   "value": 9975.24,
+   "total_return_pct": -0.25,
+   "day_pct": -0.03,
    "max_drawdown_pct": -0.7,
-   "days": 3
+   "days": 4
   },
-  "holdings": [],
-  "pending": [
+  "holdings": [
    {
     "ticker": "TM",
-    "name": "Toyota",
-    "side": 1,
-    "budget_dkk": 4989.15,
-    "reason": "Closed at its highest close in 20 hours, above its 200-hour average. Fills at the next hour's open"
+    "name": "Toyota, since 2026-12-31 15:30",
+    "shares": 3.17,
+    "value": 4989.22,
+    "pnl_pct": 0.19
    },
    {
     "ticker": "TSLA",
-    "name": "Tesla",
-    "side": 1,
-    "budget_dkk": 4989.15,
-    "reason": "Closed at its highest close in 20 hours, above its 200-hour average. Fills at the next hour's open"
+    "name": "Tesla, since 2026-12-31 15:30",
+    "shares": 1.82,
+    "value": 4986.02,
+    "pnl_pct": 0.13
    }
   ],
+  "pending": [],
   "costs": {
-   "commission": 57.01,
+   "commission": 76.13,
    "fx": 0.0,
    "slippage": 0.0
   },
-  "costs_total": 57.01,
+  "costs_total": 76.13,
   "tax_accrued": 0.0,
-  "after_tax_value": 9978.3,
-  "nofee_value": 10035.35
+  "after_tax_value": 9975.24,
+  "nofee_value": 10051.53
  },
  "ranking": [
   {
-   "ticker": "TSLA",
-   "name": "Tesla",
+   "ticker": "ACN",
+   "name": "Accenture",
    "mom_pct": 0.0,
    "region": "US"
   },
@@ -68,21 +68,21 @@
    "region": "US"
   },
   {
-   "ticker": "CHT",
-   "name": "Chunghwa Telecom",
+   "ticker": "XOM",
+   "name": "ExxonMobil",
    "mom_pct": 0.0,
    "region": "US"
   },
   {
    "ticker": "ONC",
    "name": "BeOne Medicines",
-   "mom_pct": -0.15,
+   "mom_pct": 0.0,
    "region": "US"
   },
   {
-   "ticker": "BRK-B",
-   "name": "Berkshire Hathaway",
-   "mom_pct": -0.17,
+   "ticker": "CNQ",
+   "name": "Canadian Natural Resources",
+   "mom_pct": 0.0,
    "region": "US"
   }
  ],
@@ -98,18 +98,46 @@
   },
   {
    "date": "2026-12-29",
-   "value": 10017.64,
+   "value": 10017.13,
    "sp500": 10366.98,
-   "nofee": 10055.74
+   "nofee": 10055.22
   },
   {
    "date": "2026-12-30",
    "value": 9978.3,
    "sp500": 10393.09,
    "nofee": 10035.35
+  },
+  {
+   "date": "2026-12-31",
+   "value": 9975.24,
+   "sp500": 10393.09,
+   "nofee": 10051.53
   }
  ],
  "trades": [
+  {
+   "date": "2026-12-31 15:30",
+   "ticker": "TSLA",
+   "action": "BUY",
+   "shares": 1.82,
+   "price": 387.3599853515625,
+   "currency": "USD",
+   "value": null,
+   "fee": null,
+   "reason": "20-hour high above the 200-hour average (still held)"
+  },
+  {
+   "date": "2026-12-31 15:30",
+   "ticker": "TM",
+   "action": "BUY",
+   "shares": 3.17,
+   "price": 222.33999633789062,
+   "currency": "USD",
+   "value": null,
+   "fee": null,
+   "reason": "20-hour high above the 200-hour average (still held)"
+  },
   {
    "date": "2026-12-30 20:30",
    "ticker": "SHEL",
