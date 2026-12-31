@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T15:14:08Z",
+ "generated_at": "2026-12-31T21:30:36Z",
  "as_of": "2026-12-31",
  "demo": false,
  "config": {
@@ -21,38 +21,38 @@
   "cash": 0.0,
   "started": "2026-12-28",
   "stats": {
-   "value": 9975.24,
-   "total_return_pct": -0.25,
-   "day_pct": -0.03,
-   "max_drawdown_pct": -0.7,
+   "value": 9965.36,
+   "total_return_pct": -0.35,
+   "day_pct": -0.13,
+   "max_drawdown_pct": -1.5,
    "days": 4
   },
   "holdings": [
    {
-    "ticker": "TM",
-    "name": "Toyota, since 2026-12-31 15:30",
-    "shares": 3.17,
-    "value": 4989.22,
-    "pnl_pct": 0.19
-   },
-   {
     "ticker": "TSLA",
     "name": "Tesla, since 2026-12-31 15:30",
-    "shares": 1.82,
-    "value": 4986.02,
-    "pnl_pct": 0.13
+    "shares": 1.81,
+    "value": 5010.67,
+    "pnl_pct": 0.62
+   },
+   {
+    "ticker": "ONC",
+    "name": "BeOne Medicines, since 2026-12-31 20:30",
+    "shares": 1.52,
+    "value": 4954.68,
+    "pnl_pct": 0.34
    }
   ],
   "pending": [],
   "costs": {
-   "commission": 76.13,
+   "commission": 95.31,
    "fx": 0.0,
    "slippage": 0.0
   },
-  "costs_total": 76.13,
+  "costs_total": 95.31,
   "tax_accrued": 0.0,
-  "after_tax_value": 9975.24,
-  "nofee_value": 10051.53
+  "after_tax_value": 9965.36,
+  "nofee_value": 10060.97
  },
  "ranking": [
   {
@@ -62,14 +62,8 @@
    "region": "US"
   },
   {
-   "ticker": "TM",
-   "name": "Toyota",
-   "mom_pct": 0.0,
-   "region": "US"
-  },
-  {
-   "ticker": "XOM",
-   "name": "ExxonMobil",
+   "ticker": "CPNG",
+   "name": "Coupang",
    "mom_pct": 0.0,
    "region": "US"
   },
@@ -80,8 +74,14 @@
    "region": "US"
   },
   {
-   "ticker": "CNQ",
-   "name": "Canadian Natural Resources",
+   "ticker": "XOM",
+   "name": "ExxonMobil",
+   "mom_pct": 0.0,
+   "region": "US"
+  },
+  {
+   "ticker": "SE",
+   "name": "Sea Limited",
    "mom_pct": 0.0,
    "region": "US"
   }
@@ -110,17 +110,39 @@
   },
   {
    "date": "2026-12-31",
-   "value": 9975.24,
+   "value": 9965.36,
    "sp500": 10393.09,
-   "nofee": 10051.53
+   "nofee": 10060.97
   }
  ],
  "trades": [
   {
+   "date": "2026-12-31 20:30",
+   "ticker": "ONC",
+   "action": "BUY",
+   "shares": 1.52,
+   "price": 456.739990234375,
+   "currency": "USD",
+   "value": null,
+   "fee": null,
+   "reason": "20-hour high above the 200-hour average (still held)"
+  },
+  {
+   "date": "2026-12-31 19:30",
+   "ticker": "TM",
+   "action": "SELL",
+   "shares": 0,
+   "price": 221.33999633789062,
+   "currency": "USD",
+   "value": null,
+   "fee": null,
+   "reason": "Signal exit: -0.5% since 2026-12-31 15:30, -42 kr"
+  },
+  {
    "date": "2026-12-31 15:30",
    "ticker": "TSLA",
    "action": "BUY",
-   "shares": 1.82,
+   "shares": 1.81,
    "price": 387.3599853515625,
    "currency": "USD",
    "value": null,
@@ -131,12 +153,12 @@
    "date": "2026-12-31 15:30",
    "ticker": "TM",
    "action": "BUY",
-   "shares": 3.17,
+   "shares": 0,
    "price": 222.33999633789062,
    "currency": "USD",
    "value": null,
    "fee": null,
-   "reason": "20-hour high above the 200-hour average (still held)"
+   "reason": "20-hour high above the 200-hour average"
   },
   {
    "date": "2026-12-30 20:30",
