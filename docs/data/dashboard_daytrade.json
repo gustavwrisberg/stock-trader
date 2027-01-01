@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T21:30:36Z",
+ "generated_at": "2027-01-01T02:04:51Z",
  "as_of": "2026-12-31",
  "demo": false,
  "config": {
@@ -21,8 +21,8 @@
   "cash": 0.0,
   "started": "2026-12-28",
   "stats": {
-   "value": 9965.36,
-   "total_return_pct": -0.35,
+   "value": 9965.51,
+   "total_return_pct": -0.34,
    "day_pct": -0.13,
    "max_drawdown_pct": -1.5,
    "days": 4
@@ -31,27 +31,27 @@
    {
     "ticker": "TSLA",
     "name": "Tesla, since 2026-12-31 15:30",
-    "shares": 1.81,
-    "value": 5010.67,
+    "shares": 1.82,
+    "value": 5010.71,
     "pnl_pct": 0.62
    },
    {
     "ticker": "ONC",
     "name": "BeOne Medicines, since 2026-12-31 20:30",
-    "shares": 1.52,
-    "value": 4954.68,
+    "shares": 1.53,
+    "value": 4954.8,
     "pnl_pct": 0.34
    }
   ],
   "pending": [],
   "costs": {
-   "commission": 95.31,
+   "commission": 95.16,
    "fx": 0.0,
    "slippage": 0.0
   },
-  "costs_total": 95.31,
+  "costs_total": 95.16,
   "tax_accrued": 0.0,
-  "after_tax_value": 9965.36,
+  "after_tax_value": 9965.51,
   "nofee_value": 10060.97
  },
  "ranking": [
@@ -98,9 +98,9 @@
   },
   {
    "date": "2026-12-29",
-   "value": 10017.13,
+   "value": 10017.64,
    "sp500": 10366.98,
-   "nofee": 10055.22
+   "nofee": 10055.74
   },
   {
    "date": "2026-12-30",
@@ -110,7 +110,7 @@
   },
   {
    "date": "2026-12-31",
-   "value": 9965.36,
+   "value": 9965.51,
    "sp500": 10393.09,
    "nofee": 10060.97
   }
@@ -120,7 +120,7 @@
    "date": "2026-12-31 20:30",
    "ticker": "ONC",
    "action": "BUY",
-   "shares": 1.52,
+   "shares": 1.53,
    "price": 456.739990234375,
    "currency": "USD",
    "value": null,
@@ -136,13 +136,13 @@
    "currency": "USD",
    "value": null,
    "fee": null,
-   "reason": "Signal exit: -0.5% since 2026-12-31 15:30, -42 kr"
+   "reason": "Signal exit: -0.5% since 2026-12-31 15:30, -41 kr"
   },
   {
    "date": "2026-12-31 15:30",
    "ticker": "TSLA",
    "action": "BUY",
-   "shares": 1.81,
+   "shares": 1.82,
    "price": 387.3599853515625,
    "currency": "USD",
    "value": null,
